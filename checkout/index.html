@@ -1,0 +1,957 @@
+<!--
+╭──────────────────────────────────────────────────────────────╮
+│                                                              │
+│       🍓        (\_/)         🍦         (\_/)       🍫       │
+│                (｡ᵔ ᵕ ᵔ｡)               (｡•ᴗ•｡)                │
+│                 /づ♡                  ♡⊂\                   │
+│                                                              │
+│       ╭───╮  ╭───╮  ╭───╮  ╭───╮  ╭───╮                     │
+│       │ B │  │ U │  │ N │  │ N │  │ Y │                     │
+│       ╰───╯  ╰───╯  ╰───╯  ╰───╯  ╰───╯                     │
+│                                                              │
+│             B U N N Y - F L A V O U R E D                    │
+│                   I C E C R E A M                            │
+│                                                              │
+│               ♡  a duo sweeter than ever  ♡                  │
+│                                                              │
+│             🍓  K A I R I  ×  Z Y I C H E N  🍫              │
+│                                                              │
+│                  strawberry · vanilla · choco                │
+│                                                              │
+│             ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა  made with love ♡                 │
+│                                                              │
+╰──────────────────────────────────────────────────────────────╯
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="page_title_checkout">all night thinking of you ♡ checkout</title>
+
+    <link rel="icon" type="image/png" href="/LOGO.png">
+    <link rel="shortcut icon" type="image/png" href="/LOGO.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-client.js"></script>
+    <script src="/lang-switch.js"></script>
+    <script src="/site-header.js"></script>
+
+    <style>
+        :root {
+            --porcelain: var(--bg-porcelain, #FFF6F0);
+            --cream: #FFFAF2;
+            --blush: #F1DCD9;
+            --blush-soft: #F7E4E1;
+            --blush-deep: #E8C5C2;
+            --mauve: var(--type-dusty-mauve, #90766D);
+            --mauve-dark: #6D554E;
+            --rose: var(--accent-antique-rose, #9E7D7E);
+            --ink: #533F3A;
+        }
+
+        body, button, input, select, textarea, h1, h2, h3, p, span, a {
+            font-family: 'Fredoka', sans-serif !important;
+        }
+
+        body {
+            background-color: var(--porcelain);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(241, 220, 217, 0.72) 0%, transparent 40%),
+                radial-gradient(circle at 88% 18%, rgba(247, 228, 225, 0.62) 0%, transparent 44%),
+                radial-gradient(circle at 50% 85%, rgba(241, 220, 217, 0.35) 0%, transparent 48%);
+            color: var(--mauve);
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .main-container {
+            max-width: 1060px;
+            width: 100%;
+            margin: 0 auto 4.5rem auto;
+            padding: 2rem 1.5rem 0;
+            box-sizing: border-box;
+        }
+
+        .washi-tape {
+            position: absolute;
+            height: 20px;
+            width: 78px;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(241, 220, 217, 0.92) 0px,
+                rgba(241, 220, 217, 0.92) 7px,
+                rgba(255, 250, 242, 0.85) 7px,
+                rgba(255, 250, 242, 0.85) 14px
+            );
+            border-top: 1px dashed rgba(144, 118, 109, 0.45);
+            border-bottom: 1px dashed rgba(144, 118, 109, 0.45);
+            box-shadow: 0 3px 8px rgba(144, 118, 109, 0.12);
+            pointer-events: none;
+            z-index: 4;
+            border-radius: 3px;
+        }
+
+        .checkout-hero-frame {
+            position: relative;
+            background: linear-gradient(155deg, rgba(255, 250, 242, 0.96) 0%, rgba(247, 228, 225, 0.78) 100%);
+            border: 1.5px solid rgba(144, 118, 109, 0.28);
+            border-radius: 26px;
+            padding: 1.35rem 1.65rem;
+            margin-bottom: 1.6rem;
+            box-shadow: 0 12px 28px rgba(144, 118, 109, 0.08);
+        }
+
+        .checkout-hero-frame::before {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 1px dashed rgba(144, 118, 109, 0.28);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--cream);
+            color: var(--ink);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            padding: 0.26rem 0.85rem;
+            border-radius: 999px;
+            border: 1.5px dashed rgba(144, 118, 109, 0.45);
+            margin-bottom: 0.4rem;
+        }
+
+        .editorial-title {
+            font-weight: 700 !important;
+            font-size: 1.85rem;
+            line-height: 1.12;
+            color: var(--ink);
+            margin: 0 0 0.22rem 0;
+        }
+
+        .editorial-title::before {
+            display: none !important;
+        }
+
+        .header-subtext {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--mauve);
+        }
+
+        .hero-stamp-deco {
+            position: absolute;
+            top: -14px;
+            right: 22px;
+            z-index: 3;
+            pointer-events: none;
+            animation: bob 5.5s ease-in-out infinite;
+            filter: drop-shadow(0 6px 10px rgba(109, 85, 78, 0.15));
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0) rotate(6deg); }
+            50% { transform: translateY(-6px) rotate(-4deg); }
+        }
+
+        .invoice-split-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.92fr;
+            gap: 1.8rem;
+            align-items: start;
+        }
+
+        .white-editorial-card {
+            position: relative;
+            background: var(--cream);
+            border: 1.5px solid rgba(144, 118, 109, 0.28);
+            border-radius: 30px;
+            padding: 1.85rem;
+            box-shadow: 0 14px 32px rgba(144, 118, 109, 0.07);
+            box-sizing: border-box;
+        }
+
+        .fine-invoice-card {
+            position: sticky;
+            top: 1.8rem;
+            background: var(--cream);
+            border: 1.5px solid rgba(144, 118, 109, 0.35);
+            border-radius: 30px;
+            box-shadow: 0 18px 38px rgba(109, 85, 78, 0.1);
+            box-sizing: border-box;
+        }
+
+        .ticket-header-band {
+            background: linear-gradient(135deg, var(--mauve) 0%, var(--mauve-dark) 100%);
+            color: var(--cream);
+            border-radius: 28px 28px 0 0;
+            padding: 1.15rem 1.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .ticket-header-band h3 {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--cream);
+        }
+
+        .ticket-route-pill {
+            font-size: 0.68rem;
+            font-weight: 600;
+            background: rgba(255, 250, 242, 0.2);
+            color: var(--cream);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+        }
+
+        .ticket-inner-body {
+            padding: 1.4rem 1.5rem 1.55rem;
+        }
+
+        .card-heading {
+            font-weight: 600;
+            font-size: 1.24rem;
+            margin-top: 0;
+            margin-bottom: 1.25rem;
+            color: var(--ink);
+            border-bottom: 1.5px dashed var(--blush-deep);
+            padding-bottom: 0.65rem;
+            text-align: center;
+        }
+
+        .progress-container {
+            position: relative;
+            margin-bottom: 1.65rem;
+            padding: 0 0.4rem;
+        }
+
+        .progress-track-bg {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            right: 14px;
+            height: 2.5px;
+            background: var(--blush);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .progress-track-fill {
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            height: 2.5px;
+            background: var(--mauve);
+            transform: translateY(-50%);
+            z-index: 2;
+            width: 0%;
+            max-width: calc(100% - 28px);
+            transition: width 0.35s ease;
+        }
+
+        .progress-steps-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            z-index: 3;
+        }
+
+        .progress-step-node {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--cream);
+            border: 1.5px solid rgba(144, 118, 109, 0.35);
+            color: var(--rose);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.76rem;
+            font-weight: 700;
+            transition: all 0.25s ease;
+        }
+
+        .progress-step-node.active {
+            background: var(--mauve);
+            border-color: var(--mauve-dark);
+            color: var(--cream);
+        }
+
+        .step-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+
+        .step-panel.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-image-container {
+            text-align: center;
+            margin: 1.1rem 0;
+        }
+
+        .checkout-img-placeholder {
+            width: 108px;
+            height: 108px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 1.5px solid rgba(144, 118, 109, 0.25);
+        }
+
+        .input-group {
+            margin-bottom: 1.05rem;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0.35rem;
+            display: block;
+        }
+
+        .input-group input[type="text"],
+        .input-group input[type="tel"],
+        .input-group textarea,
+        .input-group select {
+            background: var(--porcelain) !important;
+            border: 1.5px solid rgba(144, 118, 109, 0.3) !important;
+            border-radius: 14px !important;
+            padding: 0.68rem 0.9rem !important;
+            font-family: 'Fredoka', sans-serif !important;
+            color: var(--ink) !important;
+            font-size: 0.88rem;
+            outline: none;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            background: #FFFFFF !important;
+            border-color: var(--mauve) !important;
+            box-shadow: 0 0 0 4px rgba(241, 220, 217, 0.65);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            background: var(--mauve);
+            border: 1.5px solid var(--mauve);
+            color: var(--cream);
+            padding: 0.82rem 1.4rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 999px;
+            box-shadow: 0 4px 0 var(--blush-deep), 0 10px 22px rgba(109, 85, 78, 0.16);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            margin-top: 0.45rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--mauve-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--blush-deep), 0 14px 26px rgba(109, 85, 78, 0.22);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--cream);
+            border: 1.5px solid rgba(144, 118, 109, 0.45);
+            color: var(--ink);
+            padding: 0.62rem 1.2rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 999px;
+            transition: transform 0.2s ease, background 0.2s ease;
+            margin-top: 0.45rem;
+        }
+
+        .btn-secondary:hover {
+            background: var(--blush-soft);
+            transform: translateY(-1px);
+        }
+
+        .upload-dropzone {
+            border: 1.5px dashed var(--mauve);
+            border-radius: 16px;
+            padding: 1.15rem;
+            text-align: center;
+            background: var(--porcelain);
+            cursor: pointer;
+            position: relative;
+            transition: background 0.2s ease;
+        }
+
+        .upload-dropzone:hover {
+            background: var(--blush-soft);
+        }
+
+        .upload-dropzone input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-preview-img {
+            max-width: 100%;
+            max-height: 140px;
+            border-radius: 10px;
+            display: none;
+            margin: 0.5rem auto 0 auto;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.86rem;
+            margin-bottom: 0.72rem;
+            color: var(--mauve);
+            gap: 0.5rem;
+        }
+
+        .breakdown-row span:last-child {
+            font-weight: 600;
+            color: var(--ink);
+            text-align: right;
+        }
+
+        .total-highlight-box {
+            background: linear-gradient(145deg, var(--blush-soft) 0%, var(--blush) 100%);
+            border: 1.5px dashed var(--mauve);
+            border-radius: 20px;
+            padding: 1rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .notice-banners-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+
+        .receipt-disclaimer-box {
+            border: 1.5px dashed rgba(144, 118, 109, 0.35);
+            padding: 0.78rem 0.9rem;
+            background: var(--porcelain);
+            border-radius: 16px;
+        }
+
+        .banner-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--ink);
+            display: block;
+            margin-bottom: 0.22rem;
+            text-align: center;
+        }
+
+        .banner-text {
+            font-size: 0.77rem;
+            line-height: 1.48;
+            margin: 0;
+            color: var(--mauve);
+            text-align: center;
+        }
+
+        .sfx-pill {
+            position: fixed;
+            left: 16px;
+            bottom: 20px;
+            z-index: 9997;
+            background: rgba(255, 250, 242, 0.95);
+            backdrop-filter: blur(8px);
+            color: var(--ink);
+            border: 1.5px solid rgba(144, 118, 109, 0.45);
+            border-radius: 999px;
+            padding: 0.4rem 0.88rem;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(109, 85, 78, 0.14);
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .sfx-pill:hover {
+            transform: translateY(-2px);
+            background: var(--blush-soft);
+        }
+
+        .site-footer {
+            background-color: var(--mauve);
+            padding: 18px 10px;
+            border-top: 1.5px solid var(--mauve);
+            font-size: 12px;
+            text-align: center;
+            position: relative;
+            z-index: 100;
+        }
+
+        .site-footer p {
+            color: var(--blush) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 12px !important;
+        }
+
+        @media (max-width: 860px) {
+            .invoice-split-grid {
+                display: flex;
+                flex-direction: column-reverse;
+                gap: 1.5rem;
+            }
+            .fine-invoice-card { position: static !important; }
+            .editorial-title { font-size: 1.65rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-stamp-deco { animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="global-header" class="site-header"></header>
+
+    <main class="main-container">
+
+        <section class="checkout-hero-frame fade-up delay-1">
+            <span class="washi-tape" style="top: -7px; left: 28px; transform: rotate(-11deg);"></span>
+            <span class="washi-tape" style="bottom: -7px; right: 36px; transform: rotate(9deg);"></span>
+
+            <span class="hero-stamp-deco" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="27" fill="#FFFAF2" stroke="#90766D" stroke-width="2" stroke-dasharray="3.5 2.5"/>
+                    <circle cx="32" cy="32" r="21" fill="#F7E4E1" stroke="#90766D" stroke-width="1.5"/>
+                    <text x="32" y="25" text-anchor="middle" font-size="7.5" font-weight="700" fill="#533F3A" letter-spacing="0.8">ORDER</text>
+                    <text x="32" y="42" text-anchor="middle" font-size="7" font-weight="600" fill="#90766D">DESK ♡</text>
+                </svg>
+            </span>
+
+            <span class="hero-badge">✿ proxy order desk • step-by-step confirmation ✿</span>
+            <h1 class="editorial-title" data-i18n="checkout_main_title">checkout journal</h1>
+            <p class="header-subtext" data-i18n="checkout_main_subtitle">complete your order details below (˶ᵔ ᵕ ᵔ˶)</p>
+        </section>
+
+        <div class="invoice-split-grid fade-up delay-2">
+
+            <div class="white-editorial-card">
+                <span class="washi-tape" style="top: -8px; right: 32px; transform: rotate(8deg);"></span>
+
+                <div class="progress-container">
+                    <div class="progress-track-bg"></div>
+                    <div class="progress-track-fill" id="progress-fill"></div>
+                    <div class="progress-steps-wrapper">
+                        <div class="progress-step-node active" id="node-1">1</div>
+                        <div class="progress-step-node" id="node-2">2</div>
+                        <div class="progress-step-node" id="node-3">3</div>
+                        <div class="progress-step-node" id="node-4">4</div>
+                        <div class="progress-step-node" id="node-5">5</div>
+                    </div>
+                </div>
+
+                <!-- STEP 1: WELCOME -->
+                <div class="step-panel active" id="step-1">
+                    <h3 class="card-heading" data-i18n="checkout_step1_title">♡ welcome to checkout</h3>
+                    <p style="font-size: 0.88rem; color: var(--mauve); text-align:center;" data-i18n="checkout_step1_desc">Follow the guided steps to complete your proxy order.</p>
+
+                    <div class="step-image-container">
+                        <img src="https://i.pinimg.com/736x/e8/d6/74/e8d67403c8afede30e632a08c3e78943.jpg" alt="Hanami Inu" class="checkout-img-placeholder">
+                    </div>
+
+                    <button class="btn-primary sfx-chime" onclick="nextStep(2)" data-i18n="checkout_step1_btn_start">begin order placement ➔</button>
+                    <button class="btn-secondary sfx-soft" onclick="window.location.href='/'" data-i18n="checkout_step1_btn_return">return to shop</button>
+                </div>
+
+                <!-- STEP 2: CART REVIEW -->
+                <div class="step-panel" id="step-2">
+                    <h3 class="card-heading" data-i18n="checkout_step2_title">♡ review items</h3>
+                    <div id="cart-summary-display" style="background: var(--porcelain); border: 1.5px dashed var(--mauve); border-radius: 16px; padding: 1.2rem; margin: 1.2rem 0; font-size: 0.85rem; text-align: left; white-space: pre-wrap; line-height: 1.6; color: var(--ink);" data-i18n="checkout_step2_loading">Loading cart details...</div>
+                    <button class="btn-primary sfx-chime" onclick="nextStep(3)" data-i18n="checkout_step2_btn_next">proceed to terms ➔</button>
+                    <button class="btn-secondary sfx-soft" onclick="nextStep(1)" data-i18n="checkout_btn_back">back</button>
+                </div>
+
+                <!-- STEP 3: TERMS -->
+                <div class="step-panel" id="step-3">
+                    <h3 class="card-heading" data-i18n="checkout_step3_title">♡ terms &amp; conditions</h3>
+                    <div style="background: var(--porcelain); border: 1.5px dashed var(--mauve); border-radius: 16px; padding: 1.2rem; text-align: left; font-size: 0.82rem; line-height: 1.65; max-height: 185px; overflow-y: auto; margin-bottom: 1.2rem; color: var(--ink);" data-i18n="checkout_step3_terms_body">
+                        • Once submitted, proxy purchasing commitments cannot be canceled or refunded.<br>
+                        • International shipping &amp; local delivery fees are calculated separately upon warehouse arrival.<br>
+                        • COD, Half Paid, and Payment Wait plans are temporarily unavailable.
+                    </div>
+                    <div style="text-align: left; font-size: 0.85rem; margin-bottom: 1.2rem;">
+                        <label style="cursor: pointer; display:flex; align-items:center; gap:0.5rem; color: var(--ink);">
+                            <input type="checkbox" id="terms-checkbox" onchange="playPop()"> <span data-i18n="checkout_step3_terms_agree">i agree to all proxy purchasing terms &amp; conditions</span>
+                        </label>
+                    </div>
+                    <button class="btn-primary sfx-chime" onclick="validateTermsAndNext()" data-i18n="checkout_step3_btn_next">continue to address ➔</button>
+                    <button class="btn-secondary sfx-soft" onclick="nextStep(2)" data-i18n="checkout_btn_back">back</button>
+                </div>
+
+                <!-- STEP 4: ADDRESS -->
+                <div class="step-panel" id="step-4">
+                    <h3 class="card-heading" data-i18n="checkout_step4_title">♡ delivery address</h3>
+
+                    <div class="input-group">
+                        <label data-i18n="checkout_step4_saved_address_label">Saved Addresses</label>
+                        <select id="saved-address-select" onchange="handleAddressSelectChange(); playPop();">
+                            <option value="new" data-i18n="checkout_step4_add_new_address">+ Add New Address</option>
+                        </select>
+                    </div>
+
+                    <div id="address-form-fields">
+                        <div class="input-group">
+                            <label data-i18n="checkout_step4_name_label">Recipient Full Name *</label>
+                            <input type="text" id="cust-name" placeholder="Full Name" data-i18n-placeholder="checkout_step4_name_ph" required>
+                        </div>
+
+                        <div style="display: flex; gap: 0.8rem;">
+                            <div class="input-group" style="flex:1;">
+                                <label data-i18n="checkout_step4_province_label">Province / State *</label>
+                                <input type="text" id="cust-province" placeholder="Yangon, Mandalay, etc." data-i18n-placeholder="checkout_step4_province_ph" required>
+                            </div>
+                            <div class="input-group" style="flex:1;">
+                                <label data-i18n="checkout_step4_city_label">City *</label>
+                                <input type="text" id="cust-city" placeholder="City" data-i18n-placeholder="checkout_step4_city_ph" required>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 0.8rem;">
+                            <div class="input-group" style="flex:1;">
+                                <label data-i18n="checkout_step4_township_label">Township *</label>
+                                <input type="text" id="cust-township" placeholder="Township" data-i18n-placeholder="checkout_step4_township_ph" required>
+                            </div>
+                            <div class="input-group" style="flex:1;">
+                                <label data-i18n="checkout_step4_phone_label">Phone Number(s) *</label>
+                                <input type="tel" id="cust-phone" placeholder="09-XXX-XXX-XXX" data-i18n-placeholder="checkout_step4_phone_ph" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label data-i18n="checkout_step4_address_label">Full Delivery Address *</label>
+                            <textarea id="cust-address" rows="2" placeholder="Street name, house number, apartment, landmark" data-i18n-placeholder="checkout_step4_address_ph" required></textarea>
+                        </div>
+
+                        <div class="input-group" id="telegram-input-wrapper">
+                            <label data-i18n="checkout_step4_telegram_label">Telegram Username *</label>
+                            <input type="text" id="cust-telegram" placeholder="@username" data-i18n-placeholder="checkout_step4_telegram_ph" required>
+                        </div>
+
+                        <div style="text-align: left; font-size: 0.82rem; margin-top: -0.4rem; margin-bottom: 1.2rem;">
+                            <label style="cursor: pointer; display:flex; align-items:center; gap:0.5rem; color: var(--ink);">
+                                <input type="checkbox" id="no-telegram-checkbox" onchange="toggleTelegramOption(); playPop();">
+                                <span data-i18n="checkout_step4_no_telegram">i don't have telegram</span>
+                            </label>
+                        </div>
+
+                        <div id="alt-social-wrapper" style="display: none; border: 1.5px dashed var(--mauve); padding: 1.15rem; border-radius: 16px; margin-bottom: 1.2rem; background: var(--porcelain);">
+                            <div class="input-group" style="margin-bottom: 0.6rem;">
+                                <label data-i18n="checkout_step4_alt_social_label">Preferred Social Media Platform &amp; Account Name *</label>
+                                <input type="text" id="cust-alt-social" placeholder="e.g., Instagram: @username / Facebook: Profile Name / Viber: Phone Number">
+                            </div>
+                            <p style="font-size: 0.76rem; color: var(--rose); margin: 0; line-height: 1.4;" data-i18n="checkout_step4_no_tiktok_note">
+                                * Note: We do not accept or check TikTok DMs for order communications. Please provide an active Instagram, Facebook, Viber, or Discord account name.
+                            </p>
+                        </div>
+
+                        <div class="input-group">
+                            <label data-i18n="checkout_step4_notes_label">Delivery Note (Optional)</label>
+                            <input type="text" id="cust-notes" placeholder="e.g., Call before delivery" data-i18n-placeholder="checkout_step4_notes_ph">
+                        </div>
+
+                        <div style="text-align: left; font-size: 0.82rem; margin-bottom: 1.2rem;" id="save-address-checkbox-container">
+                            <label style="cursor: pointer; display:flex; align-items:center; gap:0.5rem; color: var(--ink);">
+                                <input type="checkbox" id="save-address-checkbox" checked onchange="playPop()"> <span data-i18n="checkout_step4_save_address">Save this address to my account for future orders</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary sfx-chime" onclick="validateAddressAndNext()" data-i18n="checkout_step4_btn_next">continue to payment ➔</button>
+                    <button class="btn-secondary sfx-soft" onclick="nextStep(3)" data-i18n="checkout_btn_back">back</button>
+                </div>
+
+                <!-- STEP 5: PAYMENT & UPLOAD -->
+                <div class="step-panel" id="step-5">
+                    <h3 class="card-heading" data-i18n="checkout_step5_title">♡ payment details</h3>
+
+                    <div class="input-group">
+                        <label data-i18n="checkout_step5_promo_label">Discount Code</label>
+                        <div style="display:flex; gap:0.5rem;">
+                            <input type="text" id="promo-code-input" placeholder="Enter promo code" data-i18n-placeholder="checkout_step5_promo_ph">
+                            <button type="button" class="sfx-soft" style="padding:0.6rem 1.2rem; background:var(--blush-soft); color:var(--ink); font-weight:600; border:1.5px solid var(--mauve); border-radius:999px; cursor:pointer;" onclick="applyDiscount(); playChime();" data-i18n="checkout_step5_promo_btn">Apply</button>
+                        </div>
+                        <div id="discount-msg" style="font-size:0.8rem; margin-top:0.35rem; color: var(--ink);"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-i18n="checkout_step5_payment_method_label">Payment Plan / Method *</label>
+                        <select id="payment-method-select" onchange="handlePaymentMethodChange(); playPop();">
+                            <option value="KBZ Pay">Full Payment — KBZ Pay (No Transaction Fee)</option>
+                            <option value="Wave Pay">Full Payment — Wave Pay (+1,000 MMK per 100k MMK)</option>
+                            <option value="AYA Pay">Full Payment — AYA Pay (+1,000 MMK per 100k MMK)</option>
+                            <option value="UAB Pay">Full Payment — UAB Pay (+1,000 MMK per 100k MMK)</option>
+                            <option value="Mobile Banking">Full Payment — Mobile Banking (+1,000 MMK per 100k MMK)</option>
+                            <option value="Half Paid" disabled>Half Paid — Temporarily Unavailable</option>
+                            <option value="Payment Wait" disabled>Payment Wait — Temporarily Unavailable</option>
+                            <option value="COD" disabled>COD — Temporarily Unavailable</option>
+                        </select>
+                        <div id="payment-threshold-note" style="font-size: 0.78rem; color: var(--rose); margin-top: 0.45rem; line-height: 1.4;">
+                            • COD, Half Paid, and Payment Wait are temporarily unavailable.
+                        </div>
+                    </div>
+
+                    <div class="input-group" id="deposit-payment-wrapper" style="display: none;">
+                        <label style="color: var(--ink); font-weight: 600;">Select Deposit Payment Method *</label>
+                        <select id="deposit-payment-select" onchange="updatePaymentInstructions(); playPop();">
+                            <option value="KBZ Pay">KBZ Pay</option>
+                            <option value="Wave Pay">Wave Pay (+1,000 MMK per 100k MMK)</option>
+                            <option value="AYA Pay">AYA Pay (+1,000 MMK per 100k MMK)</option>
+                            <option value="UAB Pay">UAB Pay (+1,000 MMK per 100k MMK)</option>
+                            <option value="Mobile Banking">Mobile Banking (+1,000 MMK per 100k MMK)</option>
+                        </select>
+                    </div>
+
+                    <div id="payment-instruction-box" class="receipt-disclaimer-box" style="margin-bottom: 1.2rem; text-align: center; background: var(--porcelain); padding: 1rem; border: 1.5px dashed var(--mauve); border-radius: 16px;">
+                    </div>
+
+                    <div class="input-group" id="screenshot-upload-group">
+                        <label data-i18n="checkout_step5_upload_label">Upload Payment Screenshot *</label>
+                        <div class="upload-dropzone" onclick="playPop()">
+                            <input type="file" id="payment-screenshot-input" accept="image/*" onchange="handleFileUpload(event); playChime();">
+                            <div id="upload-placeholder-text">
+                                <div style="font-size:1.4rem; margin-bottom:0.3rem;">📸</div>
+                                <span style="font-size:0.85rem; color:var(--ink);" data-i18n="checkout_step5_upload_dropzone_text">Click to select or drag &amp; drop receipt screenshot</span>
+                                <div style="font-size:0.75rem; color:var(--rose); margin-top:0.2rem;" data-i18n="checkout_step5_upload_support_text">Supports PNG, JPG, JPEG (Max 5MB)</div>
+                            </div>
+                            <img id="upload-preview-img" class="upload-preview-img" alt="Payment Proof Preview">
+                        </div>
+                    </div>
+
+                    <button class="btn-primary sfx-chime" id="submit-btn" onclick="submitFinalOrder()" data-i18n="checkout_step5_btn_submit">place order now ➔</button>
+                    <button class="btn-secondary sfx-soft" onclick="nextStep(4)" data-i18n="checkout_btn_back">back</button>
+                </div>
+
+                <!-- STEP 6: CONFIRMATION -->
+                <div class="step-panel" id="step-6">
+                    <h3 class="card-heading" data-i18n="checkout_step6_title">♡ order confirmed!</h3>
+                    <div style="text-align: center; margin-bottom: 1.5rem;">
+                        <p style="font-size: 0.9rem; color: var(--ink);" data-i18n="checkout_step6_desc">Your order has been submitted successfully!</p>
+                        <p style="font-size: 0.85rem; color: var(--rose);">Tracking Code: <strong id="final-tracking-code" style="color: var(--ink);"></strong></p>
+                    </div>
+                    <button class="btn-primary sfx-chime" onclick="window.location.href='/myorder'" data-i18n="checkout_step6_btn_track">view live order status ➔</button>
+                </div>
+
+            </div>
+
+            <!-- SUMMARY PANEL -->
+            <aside class="fine-invoice-card" id="summary-panel">
+                <div class="ticket-header-band">
+                    <h3 data-i18n="checkout_summary_title">♡ order breakdown</h3>
+                    <span class="ticket-route-pill">RECEIPT</span>
+                </div>
+
+                <div class="ticket-inner-body">
+                    <div class="breakdown-row">
+                        <span data-i18n="checkout_summary_subtotal">Items Subtotal</span>
+                        <span id="display-subtotal">0 MMK</span>
+                    </div>
+
+                    <div class="breakdown-row" id="discount-fee-row" style="display:none;">
+                        <span data-i18n="checkout_summary_discount">Discount Applied</span>
+                        <span id="display-discount">-0 MMK</span>
+                    </div>
+
+                    <div class="breakdown-row" id="payment-fee-row" style="display:none;">
+                        <span data-i18n="checkout_summary_fee">Transaction / Fee</span>
+                        <span id="display-payment-fee">+0 MMK</span>
+                    </div>
+
+                    <div class="total-highlight-box">
+                        <span class="total-label" data-i18n="checkout_summary_total_label">total order costs</span>
+                        <span class="total-amount" id="display-final-total">0 MMK</span>
+                    </div>
+
+                    <div class="notice-banners-wrapper">
+                        <div class="receipt-disclaimer-box">
+                            <span class="banner-title" data-i18n="checkout_notice_shipping_title">♡ shipping calculation notice</span>
+                            <p class="banner-text" data-i18n="checkout_notice_shipping_desc">
+                                International shipping &amp; local delivery fees are <u>not</u> included in this subtotal. They are billed separately when your package arrives in Yangon!
+                            </p>
+                        </div>
+
+                        <div class="receipt-disclaimer-box">
+                            <span class="banner-title" data-i18n="checkout_notice_speed_title">♡ service &amp; processing speed</span>
+                            <p class="banner-text" data-i18n="checkout_notice_speed_desc">
+                                Orders submitted outside operational hours will be processed promptly at 4:00 AM. Thank you for shopping with us (˶ᵔ ᵕ ᵔ˶).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <button type="button" class="sfx-pill" id="sfxToggle" aria-label="Toggle subtle sound effects">🔊 sfx: on</button>
+
+    <footer class="site-footer fade-up delay-2">
+        <p data-i18n="global_footer_info">allnightthinkingofyou@gmail.com ❤︎⁠ located in yangon, myanmar</p>
+    </footer>
+
+    <script>
+        const UNAVAILABLE_PLANS = new Set(['COD', 'Half Paid', 'Payment Wait']);
+
+        const muteKey = 'anty_sfx_muted';
+        let audioCtx = null;
+        let isMuted = localStorage.getItem(muteKey) === '1';
+
+        const toggleBtn = document.getElementById('sfxToggle');
+        const updatePill = () => {
+            if (toggleBtn) toggleBtn.textContent = isMuted ? '🔇 sfx: off' : '🔊 sfx: on';
+        };
+        updatePill();
+
+        function tone(freq, duration, volume = 0.032, delay = 0) {
+            if (isMuted) return;
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    audioCtx = new Ctx();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const start = audioCtx.currentTime + delay;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, start);
+                gain.gain.setValueAtTime(0.0001, start);
+                gain.gain.exponentialRampToValueAtTime(volume, start + 0.014);
+                gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(start);
+                osc.stop(start + duration + 0.03);
+            } catch (_) {}
+        }
+
+        const playChime = () => {
+            tone(659.25, 0.28, 0.032, 0);
+            tone(987.77, 0.36, 0.028, 0.065);
+        };
+
+        const playSoft = () => {
+            tone(587.33, 0.22, 0.026, 0);
+        };
+
+        const playPop = () => {
+            tone(740, 0.14, 0.022, 0);
+        };
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                localStorage.setItem(muteKey, isMuted ? '1' : '0');
+                updatePill();
+                if (!isMuted) playChime();
+            });
+        }
+
+        function toggleTelegramOption() {
+            const noTelegramChecked = document.getElementById('no-telegram-checkbox').checked;
+            const telegramWrap = document.getElementById('telegram-input-wrapper');
+            const altSocialWrap = document.getElementById('alt-social-wrapper');
+            const telegramInput = document.getElementById('cust-telegram');
+            const altSocialInput = document.getElementById('cust-alt-social');
+
+            if (noTelegramChecked) {
+                telegramWrap.style.display = 'none';
+                altSocialWrap.style.display = 'block';
+                telegramInput.required = false;
+                altSocialInput.required = true;
+                telegramInput.value = '';
+            } else {
+                telegramWrap.style.display = 'block';
+                altSocialWrap.style.display = 'none';
+                telegramInput.required = true;
+                altSocialInput.required = false;
+                altSocialInput.value = '';
+            }
+        }
+
+        function enforcePaymentAvailability() {
+            const select = document.getElementById('payment-method-select');
+            if (!select) return;
+
+            Array.from(select.options).forEach(opt => {
+                if (UNAVAILABLE_PLANS.has(opt.value)) {
+                    opt.disabled = true;
+                    opt.textContent = `${opt.value} — Temporarily Unavailable`;
+                }
+            });
+
+            if (UNAVAILABLE_PLANS.has(select.value)) {
+                select.value = 'KBZ Pay';
+                if (typeof handlePaymentMethodChange === 'function') {
+                    handlePaymentMethodChange();
+                }
+            }
+        }
+    </script>
+    <script src="/checkout.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            enforcePaymentAvailability();
+
+            document.querySelectorAll('.sfx-chime').forEach(el => {
+                el.addEventListener('pointerenter', playSoft);
+                el.addEventListener('click', playChime);
+            });
+
+            document.querySelectorAll('.sfx-soft').forEach(el => {
+                el.addEventListener('pointerenter', playPop);
+                el.addEventListener('click', playSoft);
+            });
+        });
+    </script>
+</body>
+</html>

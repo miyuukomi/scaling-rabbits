@@ -1,0 +1,1048 @@
+<!--
+╭──────────────────────────────────────────────────────────────╮
+│                                                              │
+│       🍓        (\_/)         🍦         (\_/)       🍫       │
+│                (｡ᵔ ᵕ ᵔ｡)               (｡•ᴗ•｡)                │
+│                 /づ♡                  ♡⊂\                   │
+│                                                              │
+│       ╭───╮  ╭───╮  ╭───╮  ╭───╮  ╭───╮                     │
+│       │ B │  │ U │  │ N │  │ N │  │ Y │                     │
+│       ╰───╯  ╰───╯  ╰───╯  ╰───╯  ╰───╯                     │
+│                                                              │
+│             B U N N Y - F L A V O U R E D                    │
+│                   I C E C R E A M                            │
+│                                                              │
+│               ♡  a duo sweeter than ever  ♡                  │
+│                                                              │
+│             🍓  K A I R I  ×  Z Y I C H E N  🍫              │
+│                                                              │
+│                  strawberry · vanilla · choco                │
+│                                                              │
+│             ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა  made with love ♡                 │
+│                                                              │
+╰──────────────────────────────────────────────────────────────╯
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="page_title_myorders">all night thinking of you ♡ my orders &amp; wishlist</title>
+
+    <link rel="icon" type="image/png" href="/LOGO.png">
+    <link rel="shortcut icon" type="image/png" href="/LOGO.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-client.js"></script>
+    <script src="/lang-switch.js"></script>
+    <script src="/site-header.js"></script>
+
+    <style>
+        :root {
+            --porcelain: var(--bg-porcelain, #FFF6F0);
+            --cream: #FFFAF2;
+            --blush: #F1DCD9;
+            --blush-soft: #F7E4E1;
+            --blush-deep: #E8C5C2;
+            --mauve: var(--type-dusty-mauve, #90766D);
+            --mauve-dark: #6D554E;
+            --rose: var(--accent-antique-rose, #9E7D7E);
+            --ink: #533F3A;
+            --gold: #D49B35;
+        }
+
+        body, button, input, select, textarea, h1, h2, h3, h4, p, span, a {
+            font-family: 'Fredoka', sans-serif !important;
+        }
+
+        body {
+            background-color: var(--porcelain);
+            background-image:
+                radial-gradient(circle at 14% 9%, rgba(241, 220, 217, 0.72) 0%, transparent 40%),
+                radial-gradient(circle at 88% 20%, rgba(247, 228, 225, 0.62) 0%, transparent 44%),
+                radial-gradient(circle at 48% 90%, rgba(241, 220, 217, 0.38) 0%, transparent 50%);
+            color: var(--mauve);
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .notebook-wrap {
+            max-width: 980px;
+            margin: 0 auto 5rem;
+            padding: 2.1rem 1.35rem 0;
+            box-sizing: border-box;
+        }
+
+        .washi {
+            position: absolute;
+            height: 18px;
+            width: 74px;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(241, 220, 217, 0.94) 0px,
+                rgba(241, 220, 217, 0.94) 6px,
+                rgba(255, 250, 242, 0.88) 6px,
+                rgba(255, 250, 242, 0.88) 12px
+            );
+            border-top: 1px dashed rgba(144, 118, 109, 0.45);
+            border-bottom: 1px dashed rgba(144, 118, 109, 0.45);
+            box-shadow: 0 3px 8px rgba(144, 118, 109, 0.12);
+            pointer-events: none;
+            z-index: 5;
+            border-radius: 3px;
+        }
+
+        /* Notebook Top Header */
+        .notebook-header {
+            position: relative;
+            background: linear-gradient(155deg, var(--cream) 0%, var(--blush-soft) 100%);
+            border: 1.5px solid rgba(144, 118, 109, 0.32);
+            border-radius: 28px;
+            padding: 1.45rem 1.8rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 14px 32px rgba(109, 85, 78, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        .notebook-header::before {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 1px dashed rgba(144, 118, 109, 0.28);
+            border-radius: 21px;
+            pointer-events: none;
+        }
+
+        .header-pill {
+            display: inline-block;
+            background: var(--cream);
+            border: 1.5px dashed rgba(144, 118, 109, 0.45);
+            border-radius: 999px;
+            padding: 0.24rem 0.85rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0.35rem;
+        }
+
+        .editorial-title {
+            font-weight: 700 !important;
+            font-size: 1.9rem;
+            line-height: 1.1;
+            color: var(--ink);
+            margin: 0 0 0.22rem;
+        }
+
+        .editorial-title::before {
+            display: none !important;
+        }
+
+        .header-sub {
+            margin: 0;
+            font-size: 0.86rem;
+            color: var(--mauve);
+        }
+
+        .header-right-stack {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.38rem;
+        }
+
+        .edit-order-btn {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--ink);
+            border: 1.5px solid var(--mauve);
+            border-radius: 999px;
+            padding: 0.46rem 1.25rem;
+            background: var(--cream);
+            box-shadow: 0 3px 0 rgba(144, 118, 109, 0.2);
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .edit-order-btn:hover {
+            background: var(--blush);
+            transform: translateY(-2px);
+        }
+
+        .edit-disclaimer-note {
+            font-size: 0.72rem;
+            color: var(--rose);
+            max-width: 340px;
+            text-align: right;
+            line-height: 1.35;
+        }
+
+        /* Wishlist Section Block */
+        .wishlist-panel {
+            position: relative;
+            background: var(--cream);
+            border: 1.5px dashed rgba(199, 147, 62, 0.7);
+            border-radius: 28px;
+            padding: 1.4rem 1.6rem 1.55rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 14px 30px rgba(109, 85, 78, 0.07);
+        }
+
+        .panel-heading-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.05rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1.5px dashed var(--blush-deep);
+            flex-wrap: wrap;
+        }
+
+        .panel-heading-row h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .star-gold {
+            color: var(--gold);
+        }
+
+        .wishlist-badge {
+            background: #FFF8E6;
+            color: var(--ink);
+            border: 1px solid rgba(199, 147, 62, 0.5);
+            border-radius: 999px;
+            padding: 0.25rem 0.78rem;
+            font-size: 0.74rem;
+            font-weight: 600;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 0.95rem;
+        }
+
+        .wish-card {
+            background: var(--porcelain);
+            border: 1.5px solid rgba(144, 118, 109, 0.28);
+            border-radius: 20px;
+            padding: 1rem 1.05rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.75rem;
+            box-shadow: 0 6px 16px rgba(109, 85, 78, 0.05);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(109, 85, 78, 0.1);
+        }
+
+        .wish-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .wish-mmk {
+            font-size: 0.76rem;
+            color: var(--rose);
+            font-weight: 500;
+        }
+
+        .wish-link {
+            font-size: 0.76rem;
+            color: var(--mauve);
+            word-break: break-all;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .wish-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .wish-buy-btn {
+            flex: 1;
+            background: var(--mauve);
+            color: var(--cream);
+            border: 1.5px solid var(--mauve);
+            border-radius: 999px;
+            padding: 0.52rem 0.9rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--blush-deep);
+            transition: background 0.18s ease, transform 0.18s ease;
+        }
+
+        .wish-buy-btn:hover {
+            background: var(--mauve-dark);
+            transform: translateY(-1px);
+        }
+
+        .wish-remove-btn {
+            background: var(--cream);
+            color: var(--ink);
+            border: 1px solid rgba(144, 118, 109, 0.35);
+            border-radius: 999px;
+            padding: 0.5rem 0.72rem;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .wish-remove-btn:hover {
+            background: var(--blush-soft);
+        }
+
+        .wish-empty-state {
+            background: var(--porcelain);
+            border: 1.5px dashed rgba(144, 118, 109, 0.35);
+            border-radius: 18px;
+            padding: 1.05rem 1.2rem;
+            text-align: center;
+            font-size: 0.84rem;
+            color: var(--ink);
+        }
+
+        .wish-empty-state a {
+            color: var(--mauve-dark);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        /* Orders Controls Bar */
+        .orders-controls-bar {
+            display: flex;
+            gap: 0.65rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .order-search-input,
+        .order-control-select {
+            padding: 0.68rem 1.15rem;
+            border: 1.5px solid rgba(144, 118, 109, 0.28);
+            border-radius: 999px;
+            background: var(--cream);
+            color: var(--ink);
+            outline: none;
+            font-size: 0.85rem;
+            box-shadow: 0 3px 10px rgba(144, 118, 109, 0.05);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .order-search-input {
+            flex: 1;
+            min-width: 210px;
+        }
+
+        .order-search-input:focus,
+        .order-control-select:focus {
+            border-color: var(--mauve);
+            box-shadow: 0 0 0 4px rgba(241, 220, 217, 0.6);
+        }
+
+        .order-control-select {
+            cursor: pointer;
+        }
+
+        /* Order Cards */
+        .order-card {
+            background: var(--cream);
+            border: 1.5px solid rgba(144, 118, 109, 0.28);
+            border-radius: 26px;
+            padding: 1.75rem 1.85rem;
+            margin-bottom: 1.55rem;
+            box-shadow: 0 12px 28px rgba(109, 85, 78, 0.07);
+            transition: transform 0.2s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .order-header-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.8rem;
+            border-bottom: 1.5px dashed var(--blush-deep);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.15rem;
+            flex-wrap: wrap;
+        }
+
+        .tracking-code-title {
+            font-size: 1.12rem;
+            color: var(--ink);
+            font-weight: 700;
+        }
+
+        .status-badge {
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: lowercase;
+            display: inline-block;
+            border: 1px solid transparent;
+        }
+
+        .status-placed { background: #fde8e8; color: #9b1c1c; border-color: #f8b4b4; }
+        .status-purchased { background: #fdf6b2; color: #723b13; border-color: #fce83a; }
+        .status-japan { background: #feecdc; color: #8a4b08; border-color: #fbd5a5; }
+        .status-preparing { background: #f3f4f6; color: #374151; border-color: #e5e7eb; }
+        .status-thailand { background: #def7ec; color: #03543f; border-color: #84e1bc; }
+        .status-transit { background: #e1effe; color: #1e429f; border-color: #a4cafe; }
+        .status-sorting { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+        .status-yangon { background: #f3e8ff; color: #6b21a8; border-color: #e9d5ff; }
+        .status-delivered { background: #374151; color: #ffffff; }
+        .status-refunded { background: #991b1b; color: #ffffff; }
+        .status-cancelled-seller { background: #451a03; color: #fde68a; }
+        .status-cancelled-buyer { background: #064e3b; color: #a7f3d0; }
+        .status-alldone { background: #1e40af; color: #ffffff; }
+        .status-failed { background: #155e75; color: #ffffff; }
+
+        .order-details-grid {
+            font-size: 0.88rem;
+            line-height: 1.6;
+            color: var(--mauve);
+        }
+
+        .detail-row {
+            margin-bottom: 0.45rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(144, 118, 109, 0.18);
+            padding-bottom: 0.35rem;
+            gap: 0.75rem;
+        }
+
+        .detail-row strong {
+            color: var(--ink);
+            font-weight: 600;
+        }
+
+        .item-list-box {
+            background: var(--porcelain);
+            border: 1.5px solid rgba(144, 118, 109, 0.24);
+            border-radius: 14px;
+            padding: 0.8rem 1rem;
+            margin: 0.6rem 0;
+            font-size: 0.86rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: var(--ink);
+        }
+
+        .note-box {
+            background: var(--blush-soft);
+            border: 1.5px dashed var(--mauve);
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            color: var(--ink);
+            margin-top: 0.8rem;
+            font-size: 0.84rem;
+        }
+
+        .warehouse-photo-container {
+            margin-top: 1.15rem;
+            background: #ffffff;
+            border: 1.5px solid rgba(144, 118, 109, 0.25);
+            border-radius: 16px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(144, 118, 109, 0.08);
+        }
+
+        .warehouse-photo-label {
+            font-size: 0.8rem;
+            color: var(--rose);
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+
+        .warehouse-img-preview {
+            max-width: 100%;
+            max-height: 280px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid var(--blush);
+        }
+
+        .sfx-pill {
+            position: fixed;
+            left: 16px;
+            bottom: 20px;
+            z-index: 9997;
+            background: rgba(255, 250, 242, 0.95);
+            backdrop-filter: blur(8px);
+            color: var(--ink);
+            border: 1.5px solid rgba(144, 118, 109, 0.45);
+            border-radius: 999px;
+            padding: 0.4rem 0.88rem;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(109, 85, 78, 0.14);
+        }
+
+        .site-footer {
+            background-color: var(--mauve);
+            padding: 18px 10px;
+            border-top: 1.5px solid var(--mauve);
+            font-size: 12px;
+            text-align: center;
+            position: relative;
+            z-index: 100;
+            margin-top: 4rem;
+        }
+
+        .site-footer p {
+            color: var(--blush) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 12px !important;
+        }
+
+        @media (max-width: 720px) {
+            .notebook-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header-right-stack {
+                align-items: flex-start;
+            }
+            .edit-disclaimer-note {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="global-header" class="site-header"></header>
+
+    <main class="notebook-wrap">
+
+        <section class="notebook-header fade-up delay-1">
+            <span class="washi" style="top: -8px; left: 26px; transform: rotate(-9deg);"></span>
+            <span class="washi" style="bottom: -8px; right: 32px; transform: rotate(8deg);"></span>
+
+            <div>
+                <span class="header-pill">✿ order tracker &amp; starred wishlist ✿</span>
+                <h1 class="editorial-title" data-i18n="myorders_hero_title">my ongoing orders ♡</h1>
+                <p class="header-sub" data-i18n="myorders_hero_subtitle">view your order status, details &amp; saved wishlist ♡</p>
+            </div>
+
+            <div class="header-right-stack">
+                <a href="/contactus" class="edit-order-btn sfx-soft" data-i18n="myorders_edit_btn">
+                    want to edit your order? ♡
+                </a>
+                <span class="edit-disclaimer-note" data-i18n="myorders_edit_note">
+                    * please note: some edits may not be available after an order has been purchased ♡
+                </span>
+            </div>
+        </section>
+
+        <!-- SAVED WISHLIST SECTION -->
+        <section class="wishlist-panel fade-up delay-1" id="wishlistSection">
+            <span class="washi" style="top: -8px; right: 38px; transform: rotate(6deg);"></span>
+            <div class="panel-heading-row">
+                <h2><span class="star-gold">✦ ★ ✦</span> my saved wishlist</h2>
+                <span class="wishlist-badge" id="wishlistCountBadge">loading...</span>
+            </div>
+            <div id="wishlistListContainer">
+                <div class="wish-empty-state">loading your wishlist items...</div>
+            </div>
+        </section>
+
+        <!-- SEARCH, FILTER & SORT CONTROLS BAR -->
+        <div class="orders-controls-bar fade-up delay-1">
+            <input type="text" id="order-search-input" class="order-search-input" placeholder="search by code, item, or status... ♡" />
+
+            <select id="order-status-filter" class="order-control-select">
+                <option value="all">filter: all statuses ♡</option>
+                <option value="placed">placed</option>
+                <option value="purchased">purchased</option>
+                <option value="at japan house!">at japan house!</option>
+                <option value="preparing to be delivered to myanmar!">preparing for myanmar</option>
+                <option value="transit in thailand">transit in thailand</option>
+                <option value="on it's way to myanmar">on it's way to myanmar</option>
+                <option value="being sorted in myanmar">being sorted in myanmar</option>
+                <option value="at our yangon studio!">at our yangon studio!</option>
+                <option value="delivered!">delivered!</option>
+                <option value="refunded">refunded</option>
+                <option value="cancelled by seller">cancelled by seller</option>
+                <option value="cancelled by buyer">cancelled by buyer</option>
+                <option value="all done!">all done!</option>
+                <option value="failed">failed</option>
+            </select>
+
+            <select id="order-sort-select" class="order-control-select">
+                <option value="newest">sort: newest first ♡</option>
+                <option value="oldest">sort: oldest first ♡</option>
+            </select>
+        </div>
+
+        <div id="orders-list-stage" class="fade-up delay-2">
+            <p style="text-align: center; color: var(--rose);" data-i18n="myorders_loading">loading your orders... ♡</p>
+        </div>
+
+    </main>
+
+    <button type="button" class="sfx-pill" id="sfxToggle" aria-label="Toggle subtle sound effects">🔊 sfx: on</button>
+
+    <footer class="site-footer fade-up delay-2">
+        <p data-i18n="global_footer_info">happy shopping (˶◜ᵕ◝˶) • allnightthinkingofyou@gmail.com • yangon, myanmar</p>
+    </footer>
+
+<script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxWlsz9zBAJVjac8J8jjI0oaHTEtXgf4ahHRk860O3SG7Vy3aEAYh2cva1b3COiDpbg/exec';
+    const ITEM_RATE = 37;
+    const HANDLING_PASS_PER_LINK = 2000;
+
+    let allUserOrders = [];
+    let userWishlist = [];
+    let activeUserId = null;
+
+    const muteKey = 'anty_sfx_muted';
+    let audioCtx = null;
+    let isMuted = localStorage.getItem(muteKey) === '1';
+
+    const toggleBtn = document.getElementById('sfxToggle');
+    const updatePill = () => {
+        if (toggleBtn) toggleBtn.textContent = isMuted ? '🔇 sfx: off' : '🔊 sfx: on';
+    };
+    updatePill();
+
+    function tone(freq, duration, volume = 0.032, delay = 0) {
+        if (isMuted) return;
+        try {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) return;
+                audioCtx = new Ctx();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const start = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(volume, start + 0.014);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(start);
+            osc.stop(start + duration + 0.03);
+        } catch (_) {}
+    }
+
+    const playChime = () => {
+        tone(659.25, 0.28, 0.032, 0);
+        tone(987.77, 0.36, 0.028, 0.065);
+    };
+    const playSoft = () => tone(587.33, 0.22, 0.026, 0);
+    const playPop = () => tone(740, 0.14, 0.022, 0);
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            isMuted = !isMuted;
+            localStorage.setItem(muteKey, isMuted ? '1' : '0');
+            updatePill();
+            if (!isMuted) playChime();
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        document.querySelectorAll('.sfx-chime').forEach(el => {
+            el.addEventListener('pointerenter', playSoft);
+            el.addEventListener('click', playChime);
+        });
+        document.querySelectorAll('.sfx-soft').forEach(el => {
+            el.addEventListener('pointerenter', playPop);
+            el.addEventListener('click', playSoft);
+        });
+
+        const stage = document.getElementById('orders-list-stage');
+        const searchInput = document.getElementById('order-search-input');
+        const statusFilter = document.getElementById('order-status-filter');
+        const sortSelect = document.getElementById('order-sort-select');
+        const client = window.getSupabaseClient ? window.getSupabaseClient() : null;
+
+        if (!client) {
+            stage.innerHTML = `<p style="text-align:center; color:var(--rose);">Authentication error. Please refresh.</p>`;
+            return;
+        }
+
+        const { data: { session } } = await client.auth.getSession();
+        if (!session) {
+            window.location.href = '/signup?redirect=/myorders';
+            return;
+        }
+
+        activeUserId = session.user.id;
+        const currentUserEmail = session.user.email || '';
+
+        await loadUserWishlist(client, activeUserId);
+
+        try {
+            const response = await fetch(`${APPS_SCRIPT_URL}?t=${Date.now()}`);
+            if (!response.ok) throw new Error("Apps Script fetch failed");
+
+            const rawData = await response.json();
+            const remoteDatabase = Array.isArray(rawData) ? rawData : (rawData.orders || []);
+
+            allUserOrders = remoteDatabase.filter(record =>
+                (record.user_id && String(record.user_id) === String(activeUserId)) ||
+                (record.user_email && record.user_email.toLowerCase() === currentUserEmail.toLowerCase())
+            );
+
+            if (allUserOrders.length === 0) {
+                stage.innerHTML = `<p style="text-align:center; color:var(--rose);" data-i18n="myorders_empty">you haven't placed any orders yet ♡</p>`;
+                if (window.applyTranslations) window.applyTranslations();
+                return;
+            }
+
+            filterAndRenderOrders();
+
+            searchInput.addEventListener('input', filterAndRenderOrders);
+            statusFilter.addEventListener('change', filterAndRenderOrders);
+            sortSelect.addEventListener('change', filterAndRenderOrders);
+
+        } catch (err) {
+            console.error(err);
+            stage.innerHTML = `<p style="text-align:center; color:var(--rose);">could not retrieve orders at this time ♡</p>`;
+        }
+    });
+
+    async function loadUserWishlist(client, userId) {
+        const container = document.getElementById('wishlistListContainer');
+        const badge = document.getElementById('wishlistCountBadge');
+
+        const { data, error } = await client
+            .from('wishlists')
+            .select('*')
+            .eq('user_id', userId)
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            console.error('Wishlist fetch error:', error.message);
+            if (badge) badge.textContent = 'wishlist';
+            if (container) {
+                container.innerHTML = `<div class="wish-empty-state">could not load wishlist items right now.</div>`;
+            }
+            return;
+        }
+
+        userWishlist = data || [];
+        renderWishlistSection();
+    }
+
+    function renderWishlistSection() {
+        const container = document.getElementById('wishlistListContainer');
+        const badge = document.getElementById('wishlistCountBadge');
+        if (!container) return;
+
+        if (badge) {
+            badge.textContent = `${userWishlist.length} ${userWishlist.length === 1 ? 'item' : 'items'}`;
+        }
+
+        if (userWishlist.length === 0) {
+            container.innerHTML = `<div class="wish-empty-state">✦ no starred items yet — save items from <a href="/order">place order</a> with <strong>SAVE WITH WISHLIST</strong>!</div>`;
+            return;
+        }
+
+        container.innerHTML = `<div class="wishlist-grid" id="wishGridCards"></div>`;
+        const grid = document.getElementById('wishGridCards');
+
+        userWishlist.forEach(item => {
+            const yen = Number(item.price_yen) || 0;
+            const estMmk = Number(item.estimated_mmk) || (Math.round(yen * ITEM_RATE) + HANDLING_PASS_PER_LINK);
+
+            const card = document.createElement('div');
+            card.className = 'wish-card';
+            card.innerHTML = `
+                <div>
+                    <div class="wish-price">★ ¥${yen.toLocaleString()}</div>
+                    <div class="wish-mmk">~${estMmk.toLocaleString()} MMK est.</div>
+                    <div class="wish-link" title="${escapeAttr(item.item_link)}">${escapeHtml(item.item_link)}</div>
+                </div>
+                <div class="wish-actions">
+                    <button type="button" class="wish-buy-btn sfx-chime" onclick="buyWishlistNow('${escapeAttr(item.id)}')">Buy ♡</button>
+                    <button type="button" class="wish-remove-btn" onclick="removeWishlistItem('${escapeAttr(item.id)}')" aria-label="Remove item">✕</button>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function buyWishlistNow(wishlistId) {
+        const found = userWishlist.find(w => String(w.id) === String(wishlistId));
+        if (!found) return;
+
+        const yen = Number(found.price_yen) || 0;
+        const link = String(found.item_link || '').trim();
+        const handlingFeeMMK = HANDLING_PASS_PER_LINK;
+        const grandTotalMMK = Math.round(yen * ITEM_RATE) + handlingFeeMMK;
+
+        localStorage.setItem('wishlist_prefill_link', link);
+        localStorage.setItem('wishlist_prefill_price', String(yen));
+        localStorage.setItem('cart_summary', `Item 1: ${link} (¥${yen})`);
+        localStorage.setItem('order_total', `${grandTotalMMK.toLocaleString()} MMK`);
+        localStorage.setItem('order_yen_total', String(yen));
+        localStorage.setItem('order_service_fee', String(handlingFeeMMK));
+
+        playChime();
+        window.location.href = '/order';
+    }
+
+    async function removeWishlistItem(wishlistId) {
+        const client = window.getSupabaseClient ? window.getSupabaseClient() : null;
+        if (!client || !activeUserId) return;
+
+        const { error } = await client
+            .from('wishlists')
+            .delete()
+            .eq('id', wishlistId)
+            .eq('user_id', activeUserId);
+
+        if (error) {
+            console.error('Remove wishlist error:', error.message);
+            return;
+        }
+
+        userWishlist = userWishlist.filter(w => String(w.id) !== String(wishlistId));
+        renderWishlistSection();
+        playPop();
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m]));
+    }
+
+    function escapeAttr(str) {
+        return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function extractOrderItemsText(order) {
+        const candidates = [
+            order.itemname,
+            order.item,
+            order.items,
+            order.cart_summary,
+            order.item_list,
+            order.order_items
+        ];
+
+        for (const val of candidates) {
+            if (Array.isArray(val) && val.length > 0) {
+                return val.map(v => (typeof v === 'object' ? JSON.stringify(v) : String(v).trim())).filter(Boolean).join('\n');
+            }
+            if (val !== undefined && val !== null) {
+                const str = String(val).trim();
+                if (str && str.toUpperCase() !== 'N/A' && str.toUpperCase() !== 'NULL') {
+                    return str;
+                }
+            }
+        }
+        return 'N/A';
+    }
+
+    function normalizeWarehousePhotoUrl(order) {
+        const raw = String(order.image_url || order.photo_url || '').trim();
+        if (!raw) return '';
+
+        let url = raw;
+        if (raw.includes('drive.google.com')) {
+            const fileMatch = raw.match(/\/d\/([a-zA-Z0-9_-]+)/) || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (fileMatch && fileMatch[1]) {
+                url = `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
+            }
+        }
+
+        if (/^(https?:\/\/|data:image\/)/i.test(url)) {
+            return url;
+        }
+        return '';
+    }
+
+    function filterAndRenderOrders() {
+        const stage = document.getElementById('orders-list-stage');
+        const searchTerm = (document.getElementById('order-search-input').value || '').toLowerCase().trim();
+        const selectedStatus = document.getElementById('order-status-filter').value;
+        const sortOrder = document.getElementById('order-sort-select').value;
+
+        let filtered = allUserOrders.filter(order => {
+            const tracking = (order.trackingCode || order.random_code || '').toLowerCase();
+            const items = extractOrderItemsText(order).toLowerCase();
+            const status = (order.status || '').toLowerCase().trim();
+            const note = (order.noteplaced || '').toLowerCase();
+
+            const matchesSearch = tracking.includes(searchTerm) || items.includes(searchTerm) || status.includes(searchTerm) || note.includes(searchTerm);
+            const matchesStatus = (selectedStatus === 'all') || (status === selectedStatus.toLowerCase());
+
+            return matchesSearch && matchesStatus;
+        });
+
+        filtered.sort((a, b) => {
+            const timeA = parseOrderTimestamp(a);
+            const timeB = parseOrderTimestamp(b);
+            return sortOrder === 'newest' ? (timeB - timeA) : (timeA - timeB);
+        });
+
+        if (filtered.length === 0) {
+            stage.innerHTML = `<p style="text-align:center; color:var(--rose);" data-i18n="myorders_no_search_match">no matching orders found ♡</p>`;
+            if (window.applyTranslations) window.applyTranslations();
+            return;
+        }
+
+        stage.innerHTML = '';
+        filtered.forEach(order => {
+            const notSpecified = window.t ? window.t('myorders_not_specified') : 'Not specified';
+            const trackingCode = order.trackingCode || order.random_code || 'Order';
+            const orderTotal = order.order_total || 'N/A';
+            const recipient = order.recipient || notSpecified;
+            const paymentMethod = order.payment || notSpecified;
+            const currentStatus = (order.status || 'placed').trim();
+            const statusClass = getStatusClass(currentStatus);
+
+            let cleanDate = '';
+            let cleanTime = '';
+
+            if (order.lastdate) {
+                const dateStr = String(order.lastdate).trim();
+                const isoMatch = dateStr.match(/\d{4}-\d{2}-\d{2}/);
+                if (isoMatch) {
+                    cleanDate = isoMatch[0];
+                } else {
+                    const parsedDate = new Date(dateStr);
+                    if (!isNaN(parsedDate.getTime()) && parsedDate.getFullYear() > 1900) {
+                        const yyyy = parsedDate.getFullYear();
+                        const mm = String(parsedDate.getMonth() + 1).padStart(2, '0');
+                        const dd = String(parsedDate.getDate()).padStart(2, '0');
+                        cleanDate = `${yyyy}-${mm}-${dd}`;
+                    } else {
+                        cleanDate = dateStr.split(' ')[0] || dateStr;
+                    }
+                }
+            }
+
+            if (order.lasttime) {
+                const timeStr = String(order.lasttime).trim();
+                const timeMatch = timeStr.match(/\d{1,2}:\d{2}/);
+                cleanTime = timeMatch ? timeMatch[0] : '';
+            }
+
+            const formattedTime = `${cleanDate} ${cleanTime}`.trim() || notSpecified;
+
+            let remainingText = '0 MMK';
+            if (order.amountleft !== undefined && order.amountleft !== '' && order.amountleft !== null) {
+                remainingText = String(order.amountleft).trim();
+            }
+
+            const itemsText = extractOrderItemsText(order);
+            const warehousePhotoUrl = normalizeWarehousePhotoUrl(order);
+
+            const card = document.createElement('div');
+            card.className = 'order-card';
+            card.innerHTML = `
+                <div class="order-header-line">
+                    <div>
+                        <strong class="tracking-code-title">${escapeHtml(trackingCode)}</strong>
+                        <div style="font-size: 0.82rem; color: var(--rose); margin-top: 0.2rem;">
+                            <span data-i18n="myorders_total">Total:</span> <strong>${escapeHtml(orderTotal)}</strong>
+                        </div>
+                    </div>
+                    <span class="status-badge ${statusClass}"><span data-i18n="myorders_status">status:</span> ${escapeHtml(currentStatus)}</span>
+                </div>
+
+                <div class="order-details-grid">
+                    <div class="detail-row"><strong data-i18n="myorders_recipient">Recipient:</strong> <span>${escapeHtml(recipient)}</span></div>
+                    <div class="detail-row"><strong data-i18n="myorders_payment">Payment Method:</strong> <span>${escapeHtml(paymentMethod)}</span></div>
+                    <div class="detail-row"><strong data-i18n="myorders_amountleft">Amount Remaining:</strong> <span>${escapeHtml(remainingText)}</span></div>
+                    <div class="detail-row"><strong data-i18n="myorders_lasttime">Last Updated:</strong> <span>${escapeHtml(formattedTime)}</span></div>
+                    <div style="margin-top: 0.8rem; margin-bottom: 0.2rem;"><strong data-i18n="myorders_items">Item(s):</strong></div>
+                    <div class="item-list-box">${escapeHtml(itemsText)}</div>
+                    ${order.noteplaced ? `<div class="note-box"><strong data-i18n="myorders_note">Note:</strong> ${escapeHtml(order.noteplaced)}</div>` : ''}
+
+                    ${warehousePhotoUrl ? `
+                        <div class="warehouse-photo-container">
+                            <div class="warehouse-photo-label" data-i18n="myorders_warehouse_photo">♡ warehouse arrival photo ♡</div>
+                            <img src="${escapeAttr(warehousePhotoUrl)}" alt="Warehouse Arrival Photo" class="warehouse-img-preview" onerror="this.closest('.warehouse-photo-container').style.display='none'">
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            stage.appendChild(card);
+        });
+
+        if (window.applyTranslations) window.applyTranslations();
+    }
+
+    function getStatusClass(statusStr) {
+        const s = String(statusStr || '').toLowerCase().trim();
+        if (s.includes('placed')) return 'status-placed';
+        if (s.includes('purchased')) return 'status-purchased';
+        if (s.includes('japan')) return 'status-japan';
+        if (s.includes('preparing')) return 'status-preparing';
+        if (s.includes('thailand')) return 'status-thailand';
+        if (s.includes('way to myanmar')) return 'status-transit';
+        if (s.includes('sorted')) return 'status-sorting';
+        if (s.includes('yangon studio')) return 'status-yangon';
+        if (s.includes('delivered')) return 'status-delivered';
+        if (s.includes('refunded')) return 'status-refunded';
+        if (s.includes('cancelled by seller')) return 'status-cancelled-seller';
+        if (s.includes('cancelled by buyer')) return 'status-cancelled-buyer';
+        if (s.includes('all done')) return 'status-alldone';
+        if (s.includes('failed')) return 'status-failed';
+        return 'status-placed';
+    }
+
+    function parseOrderTimestamp(order) {
+        let dateStr = order.lastdate ? String(order.lastdate).trim() : '';
+        let timeStr = order.lasttime ? String(order.lasttime).trim() : '00:00';
+        if (!dateStr) return 0;
+        let combined = `${dateStr} ${timeStr}`;
+        let parsed = new Date(combined).getTime();
+        if (!isNaN(parsed)) return parsed;
+        let dateOnly = new Date(dateStr).getTime();
+        return isNaN(dateOnly) ? 0 : dateOnly;
+    }
+</script>
+
+</body>
+</html>

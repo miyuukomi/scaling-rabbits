@@ -1,0 +1,1135 @@
+<!--
+╭──────────────────────────────────────────────────────────────╮
+│                                                              │
+│       🍓        (\_/)         🍦         (\_/)       🍫       │
+│                (｡ᵔ ᵕ ᵔ｡)               (｡•ᴗ•｡)                │
+│                 /づ♡                  ♡⊂\                   │
+│                                                              │
+│       ╭───╮  ╭───╮  ╭───╮  ╭───╮  ╭───╮                     │
+│       │ B │  │ U │  │ N │  │ N │  │ Y │                     │
+│       ╰───╯  ╰───╯  ╰───╯  ╰───╯  ╰───╯                     │
+│                                                              │
+│             B U N N Y - F L A V O U R E D                    │
+│                   I C E C R E A M                            │
+│                                                              │
+│               ♡  a duo sweeter than ever  ♡                  │
+│                                                              │
+│             🍓  K A I R I  ×  Z Y I C H E N  🍫              │
+│                                                              │
+│                  strawberry · vanilla · choco                │
+│                                                              │
+│             ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა  made with love ♡                 │
+│                                                              │
+╰──────────────────────────────────────────────────────────────╯
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="page_title_shipping">♡ shipping calculator</title>
+
+    <link rel="icon" type="image/png" href="/LOGO.png">
+    <link rel="shortcut icon" type="image/png" href="/LOGO.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-client.js"></script>
+    <script src="/lang-switch.js"></script>
+    <script src="/site-header.js"></script>
+
+    <style>
+        :root {
+            --porcelain: var(--bg-porcelain, #FFF6F0);
+            --cream: #FFFAF2;
+            --blush: #F1DCD9;
+            --blush-soft: #F7E4E1;
+            --blush-deep: #E8C5C2;
+            --mauve: var(--type-dusty-mauve, #90766D);
+            --mauve-dark: #6D554E;
+            --rose: var(--accent-antique-rose, #9E7D7E);
+            --ink: #533F3A;
+            --gold: #E4B86E;
+        }
+
+        body, button, input, select, textarea, h1, h2, h3, p, span, a {
+            font-family: 'Fredoka', sans-serif !important;
+        }
+
+        body {
+            background-color: var(--porcelain);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(241, 220, 217, 0.72) 0%, transparent 40%),
+                radial-gradient(circle at 88% 18%, rgba(247, 228, 225, 0.62) 0%, transparent 44%),
+                radial-gradient(circle at 50% 85%, rgba(241, 220, 217, 0.35) 0%, transparent 48%);
+            color: var(--mauve);
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .main-container {
+            max-width: 1020px;
+            width: 100%;
+            margin: 0 auto 4.5rem auto;
+            padding: 2rem 1.5rem 0;
+            box-sizing: border-box;
+        }
+
+        .washi-tape {
+            position: absolute;
+            height: 20px;
+            width: 78px;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(241, 220, 217, 0.92) 0px,
+                rgba(241, 220, 217, 0.92) 7px,
+                rgba(255, 250, 242, 0.85) 7px,
+                rgba(255, 250, 242, 0.85) 14px
+            );
+            border-top: 1px dashed rgba(144, 118, 109, 0.45);
+            border-bottom: 1px dashed rgba(144, 118, 109, 0.45);
+            box-shadow: 0 3px 8px rgba(144, 118, 109, 0.12);
+            pointer-events: none;
+            z-index: 4;
+            border-radius: 3px;
+        }
+
+        /* Compact Scrapbook Hero Header */
+        .shipping-hero-frame {
+            position: relative;
+            background: linear-gradient(155deg, rgba(255, 250, 242, 0.96) 0%, rgba(247, 228, 225, 0.78) 100%);
+            border: 1.5px solid rgba(144, 118, 109, 0.28);
+            border-radius: 26px;
+            padding: 1.25rem 1.65rem;
+            margin-bottom: 1.6rem;
+            box-shadow: 0 12px 28px rgba(144, 118, 109, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        .shipping-hero-frame::before {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 1px dashed rgba(144, 118, 109, 0.28);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .shipping-hero-left {
+            position: relative;
+            z-index: 2;
+            max-width: 560px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--cream);
+            color: var(--ink);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            padding: 0.26rem 0.85rem;
+            border-radius: 999px;
+            border: 1.5px dashed rgba(144, 118, 109, 0.45);
+            margin-bottom: 0.45rem;
+        }
+
+        .editorial-title {
+            font-weight: 700 !important;
+            font-size: 1.85rem;
+            line-height: 1.12;
+            color: var(--ink);
+            margin: 0 0 0.25rem 0;
+        }
+
+        .editorial-title::before {
+            display: none !important;
+        }
+
+        .shipping-subtext {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--mauve);
+            line-height: 1.4;
+        }
+
+        .shipping-hero-right {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-pill-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--ink);
+            border: 1.5px solid rgba(144, 118, 109, 0.45);
+            border-radius: 999px;
+            padding: 0.42rem 1rem;
+            background: var(--cream);
+            box-shadow: 0 3px 0 rgba(144, 118, 109, 0.18);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .hero-pill-link:hover {
+            background: var(--blush-soft);
+            transform: translateY(-2px);
+        }
+
+        .hero-stamp-deco {
+            position: absolute;
+            top: -14px;
+            right: 18px;
+            z-index: 3;
+            pointer-events: none;
+            animation: bob 5.5s ease-in-out infinite;
+            filter: drop-shadow(0 6px 10px rgba(109, 85, 78, 0.15));
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0) rotate(6deg); }
+            50% { transform: translateY(-6px) rotate(-4deg); }
+        }
+
+        /* 2-Column Workspace */
+        .shipping-workspace-grid {
+            display: grid;
+            grid-template-columns: 0.92fr 1.18fr;
+            gap: 1.8rem;
+            align-items: start;
+        }
+
+        /* Left Column: Cargo Receipt Ticket */
+        .receipt-ticket-card {
+            position: sticky;
+            top: 1.8rem;
+            background: var(--cream);
+            border: 1.5px solid rgba(144, 118, 109, 0.35);
+            border-radius: 30px;
+            box-shadow: 0 18px 38px rgba(109, 85, 78, 0.1);
+        }
+
+        .ticket-header-band {
+            background: linear-gradient(135deg, var(--mauve) 0%, var(--mauve-dark) 100%);
+            color: var(--cream);
+            border-radius: 28px 28px 0 0;
+            padding: 1.2rem 1.55rem 1.05rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+        }
+
+        .ticket-header-band h2 {
+            margin: 0;
+            font-size: 1.18rem;
+            font-weight: 600;
+            color: var(--cream);
+        }
+
+        .ticket-route-pill {
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: rgba(255, 250, 242, 0.2);
+            color: var(--cream);
+            padding: 0.28rem 0.72rem;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+        }
+
+        .ticket-inner-body {
+            padding: 1.45rem 1.55rem 1.65rem;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            margin-bottom: 0.8rem;
+            color: var(--mauve);
+            gap: 0.5rem;
+        }
+
+        .breakdown-row span:last-child {
+            font-weight: 600;
+            color: var(--ink);
+            text-align: right;
+        }
+
+        .tier-badge-pill {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.22rem 0.68rem;
+            border-radius: 999px;
+            background: var(--blush-soft);
+            border: 1px solid rgba(144, 118, 109, 0.35);
+            color: var(--ink);
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .tier-badge-pill.bulk-tier {
+            background: var(--mauve);
+            color: var(--cream);
+            border-color: var(--mauve-dark);
+        }
+
+        .ticket-perforation {
+            border-top: 1.5px dashed var(--blush-deep);
+            margin: 1rem 0;
+        }
+
+        .total-highlight-box {
+            background: linear-gradient(145deg, var(--blush-soft) 0%, var(--blush) 100%);
+            border: 1.5px dashed var(--mauve);
+            border-radius: 20px;
+            padding: 1.1rem 1rem;
+            text-align: center;
+            margin: 0.95rem 0;
+        }
+
+        .total-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--mauve-dark);
+            display: block;
+        }
+
+        .total-amount {
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--ink);
+            display: block;
+            margin-top: 0.2rem;
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        .total-amount.bump {
+            animation: bump 0.38s ease;
+        }
+
+        @keyframes bump {
+            0%   { transform: scale(1); }
+            45%  { transform: scale(1.08); color: var(--mauve-dark); }
+            100% { transform: scale(1); }
+        }
+
+        .ticket-note-box {
+            background: var(--porcelain);
+            border: 1px dashed rgba(144, 118, 109, 0.35);
+            border-radius: 16px;
+            padding: 0.85rem 0.95rem;
+            font-size: 0.78rem;
+            line-height: 1.55;
+            color: var(--mauve);
+            text-align: center;
+        }
+
+        .ticket-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 1.1rem;
+            padding: 0.9rem 1.5rem;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--cream);
+            background: var(--mauve);
+            border: 1.5px solid var(--mauve);
+            border-radius: 999px;
+            box-shadow: 0 4px 0 var(--blush-deep), 0 10px 22px rgba(109, 85, 78, 0.16);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .ticket-cta-btn:hover {
+            background: var(--mauve-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--blush-deep), 0 14px 26px rgba(109, 85, 78, 0.22);
+        }
+
+        /* Right Column: Interactive Scale & Tier Guide */
+        .scale-builder-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .scale-card {
+            position: relative;
+            background: var(--cream);
+            border: 1.5px solid rgba(144, 118, 109, 0.28);
+            border-radius: 30px;
+            padding: 1.85rem 1.75rem;
+            box-shadow: 0 14px 32px rgba(144, 118, 109, 0.07);
+        }
+
+        .scale-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            padding-bottom: 0.9rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1.5px dashed var(--blush-deep);
+        }
+
+        .scale-card-top h3 {
+            margin: 0;
+            font-size: 1.24rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        /* Unit Pill Toggle */
+        .unit-toggle-wrapper {
+            display: inline-flex;
+            gap: 0.2rem;
+            padding: 0.22rem;
+            background: var(--blush-soft);
+            border: 1.5px solid rgba(144, 118, 109, 0.28);
+            border-radius: 999px;
+        }
+
+        .unit-btn {
+            background: transparent;
+            border: none;
+            color: var(--mauve);
+            padding: 0.38rem 1.05rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .unit-btn:hover {
+            color: var(--ink);
+        }
+
+        .unit-btn.active {
+            background: var(--mauve);
+            color: var(--cream);
+            box-shadow: 0 2px 6px rgba(109, 85, 78, 0.2);
+        }
+
+        /* Stepper & Weight Input */
+        .weight-input-group {
+            text-align: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .weight-label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 0.65rem;
+        }
+
+        .weight-input-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .step-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid var(--mauve);
+            background: var(--cream);
+            color: var(--ink);
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--blush-deep);
+            transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+            flex-shrink: 0;
+        }
+
+        .step-btn:hover {
+            background: var(--blush-soft);
+            transform: translateY(-1px);
+        }
+
+        .step-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--blush-deep);
+        }
+
+        .input-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--porcelain);
+            border: 1.5px solid rgba(144, 118, 109, 0.35);
+            border-radius: 20px;
+            padding: 0.35rem 1.1rem 0.35rem 0.65rem;
+            max-width: 195px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .input-pill:focus-within {
+            background: #FFFFFF;
+            border-color: var(--mauve);
+            box-shadow: 0 0 0 4px rgba(241, 220, 217, 0.75);
+        }
+
+        .input-pill input {
+            background: transparent !important;
+            border: none !important;
+            padding: 0.45rem 0.2rem !important;
+            font-size: 1.45rem !important;
+            font-weight: 700 !important;
+            text-align: center;
+            color: var(--ink) !important;
+            width: 100%;
+            min-width: 0;
+            outline: none !important;
+            box-shadow: none !important;
+            box-sizing: border-box;
+        }
+
+        .unit-unit-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--rose);
+        }
+
+        /* Slider */
+        .slider-wrap {
+            background: var(--porcelain);
+            border: 1.5px dashed rgba(144, 118, 109, 0.32);
+            border-radius: 22px;
+            padding: 1.1rem 1.15rem 0.9rem;
+            margin-bottom: 1.15rem;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            background: linear-gradient(
+                90deg,
+                var(--mauve) 0%,
+                var(--mauve) var(--fill, 1%),
+                var(--blush) var(--fill, 1%),
+                var(--blush) 100%
+            );
+            outline: none;
+            border: 1.5px solid rgba(144, 118, 109, 0.35);
+            cursor: pointer;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--cream) radial-gradient(circle, var(--rose) 0 4px, transparent 5px);
+            border: 2.5px solid var(--mauve);
+            box-shadow: 0 3px 0 var(--blush-deep), 0 6px 12px rgba(109, 85, 78, 0.16);
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.14) rotate(12deg);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--cream);
+            border: 2.5px solid var(--mauve);
+        }
+
+        .slider-ends {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: var(--mauve);
+            margin-top: 0.5rem;
+        }
+
+        /* Quick Merch Weight Presets */
+        .presets-section {
+            text-align: center;
+        }
+
+        .presets-label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: var(--rose);
+            margin-bottom: 0.55rem;
+        }
+
+        .preset-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.45rem;
+        }
+
+        .preset-chip {
+            background: var(--porcelain);
+            border: 1.5px solid rgba(144, 118, 109, 0.32);
+            color: var(--ink);
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.36rem 0.85rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+        }
+
+        .preset-chip:hover {
+            background: var(--blush-soft);
+            border-color: var(--mauve);
+            transform: translateY(-2px);
+        }
+
+        /* Compact Tier & Weight Reference Strip */
+        .tier-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem;
+        }
+
+        .tier-mini-card {
+            background: var(--cream);
+            border: 1.5px dashed rgba(144, 118, 109, 0.42);
+            border-radius: 22px;
+            padding: 0.95rem 1.05rem;
+            text-align: left;
+            box-shadow: 0 8px 20px rgba(144, 118, 109, 0.05);
+        }
+
+        .tier-mini-card.warn {
+            background: linear-gradient(145deg, var(--cream) 0%, var(--blush-soft) 100%);
+        }
+
+        .tier-mini-card strong {
+            display: block;
+            font-size: 0.84rem;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
+        }
+
+        .tier-mini-card p {
+            margin: 0;
+            font-size: 0.78rem;
+            line-height: 1.48;
+            color: var(--mauve);
+        }
+
+        /* Floating SFX Toggle Pill */
+        .sfx-pill {
+            position: fixed;
+            left: 16px;
+            bottom: 20px;
+            z-index: 9997;
+            background: rgba(255, 250, 242, 0.95);
+            backdrop-filter: blur(8px);
+            color: var(--ink);
+            border: 1.5px solid rgba(144, 118, 109, 0.45);
+            border-radius: 999px;
+            padding: 0.4rem 0.88rem;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(109, 85, 78, 0.14);
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .sfx-pill:hover {
+            transform: translateY(-2px);
+            background: var(--blush-soft);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--mauve);
+            padding: 18px 10px;
+            border-top: 1.5px solid var(--mauve);
+            font-size: 12px;
+            text-align: center;
+            position: relative;
+            z-index: 100;
+        }
+
+        .site-footer p {
+            color: var(--blush) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 12px !important;
+        }
+
+        @media (max-width: 860px) {
+            .shipping-workspace-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .scale-builder-col {
+                order: 1;
+            }
+            .receipt-ticket-card {
+                order: 2;
+                position: static !important;
+            }
+            .shipping-hero-frame {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.35rem 1.2rem;
+            }
+            .shipping-hero-right {
+                justify-content: center;
+            }
+            .editorial-title {
+                font-size: 1.65rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .tier-info-grid {
+                grid-template-columns: 1fr;
+            }
+            .scale-card {
+                padding: 1.45rem 1.15rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-stamp-deco { animation: none !important; }
+            .total-amount.bump { animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="global-header" class="site-header"></header>
+
+    <main class="main-container">
+
+        <!-- Compact Scrapbook Hero Banner -->
+        <section class="shipping-hero-frame fade-up delay-1">
+            <span class="washi-tape" style="top: -7px; left: 28px; transform: rotate(-11deg);"></span>
+            <span class="washi-tape" style="bottom: -7px; right: 36px; transform: rotate(9deg);"></span>
+
+            <span class="hero-stamp-deco" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="27" fill="#FFFAF2" stroke="#90766D" stroke-width="2" stroke-dasharray="3.5 2.5"/>
+                    <circle cx="32" cy="32" r="21" fill="#F7E4E1" stroke="#90766D" stroke-width="1.5"/>
+                    <text x="32" y="25" text-anchor="middle" font-size="7.5" font-weight="700" fill="#533F3A" letter-spacing="0.8">AIR MAIL</text>
+                    <text x="32" y="42" text-anchor="middle" font-size="7" font-weight="600" fill="#90766D">JP → YGN</text>
+                </svg>
+            </span>
+
+            <div class="shipping-hero-left">
+                <span class="hero-badge">✿ updated dec 4th • swift air cargo ✿</span>
+                <h1 class="editorial-title" data-i18n="shipping_main_title">shipping calculator</h1>
+                <p class="shipping-subtext" data-i18n="shipping_main_subtitle">transparent international weight-based billing (˶ᵔ ᵕ ᵔ˶)</p>
+            </div>
+
+            <div class="shipping-hero-right">
+                <a href="/order" class="hero-pill-link sfx-soft">♡ place an order</a>
+            </div>
+        </section>
+
+        <!-- Swapped 2-Column Workspace: Left = Cargo Receipt Ticket, Right = Weight Scale -->
+        <div class="shipping-workspace-grid fade-up delay-2">
+
+            <!-- LEFT: Live Cargo Receipt Ticket -->
+            <aside class="receipt-ticket-card">
+                <div class="ticket-header-band">
+                    <h2>♡ Cargo Receipt</h2>
+                    <span class="ticket-route-pill">JP → YGN</span>
+                </div>
+
+                <div class="ticket-inner-body">
+                    <div class="breakdown-row">
+                        <span>Calculated Weight</span>
+                        <span id="display-weight">100 g (0.100 kg)</span>
+                    </div>
+
+                    <div class="breakdown-row">
+                        <span>Active Tier</span>
+                        <span><span class="tier-badge-pill" id="display-tier-badge">Standard (&le; 0.5 kg)</span></span>
+                    </div>
+
+                    <div class="breakdown-row">
+                        <span>Applied Rate</span>
+                        <span id="display-applied-rate">4,500 JPY / kg</span>
+                    </div>
+
+                    <div class="ticket-perforation"></div>
+
+                    <div class="total-highlight-box">
+                        <span class="total-label">Estimated Air Cargo Fee</span>
+                        <span class="total-amount" id="display-grand-total">450 JPY</span>
+                    </div>
+
+                    <div class="ticket-note-box">
+                        paid upon parcel arrival in Yangon ♡<br>
+                        <span style="color: var(--ink); font-weight: 500;">exact weight is measured once your items reach our ygn warehouse.</span>
+                    </div>
+
+                    <a href="/order" class="ticket-cta-btn sfx-chime">ready to order? go to order desk ♡</a>
+                </div>
+            </aside>
+
+            <!-- RIGHT: Interactive Weight Scale & Tier Guide -->
+            <section class="scale-builder-col">
+
+                <div class="scale-card">
+                    <span class="washi-tape" style="top: -8px; right: 32px; transform: rotate(8deg);"></span>
+
+                    <div class="scale-card-top">
+                        <h3>♡ Parcel Weight Scale</h3>
+
+                        <div class="unit-toggle-wrapper">
+                            <button type="button" class="unit-btn active" id="unit-g-btn" onclick="switchUnit('g')">Grams (g)</button>
+                            <button type="button" class="unit-btn" id="unit-kg-btn" onclick="switchUnit('kg')">Kilograms (kg)</button>
+                        </div>
+                    </div>
+
+                    <div class="weight-input-group">
+                        <label for="weight-input" class="weight-label">enter or slide your parcel weight:</label>
+                        <div class="weight-input-container">
+                            <button type="button" class="step-btn sfx-soft" onclick="nudge(-1)" aria-label="Decrease weight">−</button>
+                            <div class="input-pill">
+                                <input type="number" id="weight-input" min="0" step="any" value="100" oninput="calculateShippingFee()">
+                                <span class="unit-unit-text" id="unit-label">g</span>
+                            </div>
+                            <button type="button" class="step-btn sfx-soft" onclick="nudge(1)" aria-label="Increase weight">+</button>
+                        </div>
+                    </div>
+
+                    <div class="slider-wrap">
+                        <input type="range" id="weight-slider" min="0" max="10000" step="50" value="100" oninput="onSlider()" aria-label="Weight slider">
+                        <div class="slider-ends">
+                            <span>feather ☁️</span>
+                            <span>500 g switch</span>
+                            <span>5 kg</span>
+                            <span>10 kg 🛍️</span>
+                        </div>
+                    </div>
+
+                    <div class="presets-section">
+                        <span class="presets-label">✦ quick merch estimates (tap to test) ✦</span>
+                        <div class="preset-chips">
+                            <button type="button" class="preset-chip" onclick="applyPreset(80)">photocard / badge (~80 g)</button>
+                            <button type="button" class="preset-chip" onclick="applyPreset(250)">acrylic stand (~250 g)</button>
+                            <button type="button" class="preset-chip" onclick="applyPreset(600)">plushie / manga (~600 g)</button>
+                            <button type="button" class="preset-chip" onclick="applyPreset(1500)">scale figure (~1.5 kg)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Compact 2-Card Tier & Weight Info -->
+                <div class="tier-info-grid">
+                    <div class="tier-mini-card">
+                        <strong>♡ Cargo Tier Rates</strong>
+                        <p>
+                            Up to <strong>0.5 kg</strong> (&le; 500 g): <strong>4,500 JPY / kg</strong><br>
+                            Over <strong>0.5 kg</strong> (&gt; 500 g): <strong>4,000 JPY / kg</strong>
+                        </p>
+                    </div>
+
+                    <div class="tier-mini-card warn">
+                        <strong>⚠️ Watch Your Weight</strong>
+                        <p>
+                            Heavy or bulky items (figures, artbooks, large plushies) stack up quickly—keep an eye on the 0.5 kg switch!
+                        </p>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+
+    </main>
+
+    <button type="button" class="sfx-pill" id="sfxToggle" aria-label="Toggle subtle sound effects">🔊 sfx: on</button>
+
+    <footer class="site-footer fade-up delay-2">
+        <p data-i18n="global_footer_info">happy shopping (˶◜ᵕ◝˶) • allnightthinkingofyou@gmail.com • yangon, myanmar</p>
+    </footer>
+
+    <script>
+        const TIER_THRESHOLD_KG = 0.5;
+        const OVER_HALF_KG_RATE = 4000;
+        const UNDER_HALF_KG_RATE = 4500;
+        const SLIDER_MAX_G = 10000;
+
+        let currentUnit = 'g';
+        let shownTotal = 450;
+        let tweenId = null;
+        let wasOverHalf = false;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Web Audio Sound Effects (matching index & order pages + sliding scale sound)
+        const muteKey = 'anty_sfx_muted';
+        let audioCtx = null;
+        let isMuted = localStorage.getItem(muteKey) === '1';
+        let lastSlideSoundTime = 0;
+        let lastSlideValue = null;
+
+        const toggleBtn = document.getElementById('sfxToggle');
+        const updatePill = () => {
+            if (toggleBtn) toggleBtn.textContent = isMuted ? '🔇 sfx: off' : '🔊 sfx: on';
+        };
+        updatePill();
+
+        function ensureCtx() {
+            if (isMuted) return null;
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) return null;
+                audioCtx = new Ctx();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function tone(freq, duration, volume = 0.032, delay = 0, type = 'sine', endFreq = null) {
+            const ctx = ensureCtx();
+            if (!ctx) return;
+            try {
+                const start = ctx.currentTime + delay;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, start);
+                if (endFreq !== null) {
+                    osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), start + duration);
+                }
+                gain.gain.setValueAtTime(0.0001, start);
+                gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(start);
+                osc.stop(start + duration + 0.025);
+            } catch (_) {}
+        }
+
+        // Smooth pitch-gliding sound as you drag the weight slider
+        function playSliderSlide(ratio, deltaDir = 1) {
+            const now = performance.now();
+            if (now - lastSlideSoundTime < 34) return;
+            lastSlideSoundTime = now;
+
+            const clamped = Math.max(0, Math.min(1, ratio));
+            const baseFreq = 320 + clamped * 540;
+            const slideTarget = baseFreq + deltaDir * 48;
+            tone(baseFreq, 0.055, 0.022, 0, 'triangle', slideTarget);
+        }
+
+        const playChime = () => {
+            tone(659.25, 0.28, 0.032, 0);
+            tone(987.77, 0.36, 0.028, 0.065);
+        };
+
+        const playSoft = () => {
+            tone(587.33, 0.2, 0.026, 0);
+        };
+
+        const playPop = () => {
+            tone(740, 0.14, 0.022, 0);
+        };
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                localStorage.setItem(muteKey, isMuted ? '1' : '0');
+                updatePill();
+                if (!isMuted) playChime();
+            });
+        }
+
+        function getRatePerKg(weightInKg) {
+            return weightInKg > TIER_THRESHOLD_KG ? OVER_HALF_KG_RATE : UNDER_HALF_KG_RATE;
+        }
+
+        function getGrams() {
+            const raw = parseFloat(document.getElementById('weight-input').value) || 0;
+            const g = currentUnit === 'g' ? raw : raw * 1000;
+            return g < 0 ? 0 : g;
+        }
+
+        function setGrams(g) {
+            const input = document.getElementById('weight-input');
+            g = Math.max(0, g);
+            if (currentUnit === 'g') {
+                input.value = Math.round(g);
+            } else {
+                input.value = (g / 1000).toFixed(3).replace(/\.?0+$/, '') || '0';
+            }
+        }
+
+        function tweenTotal(target) {
+            const el = document.getElementById('display-grand-total');
+            if (tweenId) cancelAnimationFrame(tweenId);
+            if (reduceMotion) {
+                shownTotal = target;
+                el.textContent = target.toLocaleString() + ' JPY';
+                return;
+            }
+            const start = shownTotal;
+            const t0 = performance.now();
+            const dur = 360;
+            function frame(now) {
+                const p = Math.min(1, (now - t0) / dur);
+                const eased = 1 - Math.pow(1 - p, 3);
+                const val = Math.round(start + (target - start) * eased);
+                el.textContent = val.toLocaleString() + ' JPY';
+                if (p < 1) {
+                    tweenId = requestAnimationFrame(frame);
+                } else {
+                    shownTotal = target;
+                }
+            }
+            tweenId = requestAnimationFrame(frame);
+            if (target !== start) {
+                el.classList.remove('bump');
+                void el.offsetWidth;
+                el.classList.add('bump');
+            }
+        }
+
+        function switchUnit(unit) {
+            const grams = getGrams();
+            currentUnit = unit;
+            const gBtn = document.getElementById('unit-g-btn');
+            const kgBtn = document.getElementById('unit-kg-btn');
+            const unitLabel = document.getElementById('unit-label');
+            const weightInput = document.getElementById('weight-input');
+
+            if (unit === 'kg') {
+                gBtn.classList.remove('active');
+                kgBtn.classList.add('active');
+                unitLabel.innerText = 'kg';
+                weightInput.step = "0.01";
+            } else {
+                kgBtn.classList.remove('active');
+                gBtn.classList.add('active');
+                unitLabel.innerText = 'g';
+                weightInput.step = "1";
+            }
+            playSoft();
+            setGrams(grams);
+            calculateShippingFee();
+        }
+
+        function calculateShippingFee() {
+            const weightInKg = getGrams() / 1000;
+            const activeRate = getRatePerKg(weightInKg);
+            const isOverHalf = weightInKg > TIER_THRESHOLD_KG;
+
+            if (isOverHalf !== wasOverHalf) {
+                wasOverHalf = isOverHalf;
+                playChime();
+            }
+
+            const cargoCost = Math.round(weightInKg * activeRate);
+            const displayGrams = Math.round(weightInKg * 1000);
+
+            document.getElementById('display-weight').innerText = `${displayGrams.toLocaleString()} g (${weightInKg.toFixed(3)} kg)`;
+            document.getElementById('display-applied-rate').innerText = isOverHalf
+                ? '4,000 JPY / kg'
+                : '4,500 JPY / kg';
+
+            const tierBadge = document.getElementById('display-tier-badge');
+            if (tierBadge) {
+                tierBadge.innerText = isOverHalf ? 'Bulk Tier (> 0.5 kg)' : 'Standard (≤ 0.5 kg)';
+                tierBadge.classList.toggle('bulk-tier', isOverHalf);
+            }
+
+            tweenTotal(cargoCost);
+
+            const slider = document.getElementById('weight-slider');
+            const g = Math.min(displayGrams, SLIDER_MAX_G);
+            slider.value = g;
+            slider.style.setProperty('--fill', (g / SLIDER_MAX_G * 100) + '%');
+        }
+
+        function onSlider() {
+            const val = parseFloat(document.getElementById('weight-slider').value) || 0;
+            const dir = lastSlideValue === null ? 1 : (val >= lastSlideValue ? 1 : -1);
+            lastSlideValue = val;
+
+            setGrams(val);
+            calculateShippingFee();
+            playSliderSlide(val / SLIDER_MAX_G, dir);
+        }
+
+        function nudge(dir) {
+            const stepG = currentUnit === 'g' ? 25 : 100;
+            const prevG = getGrams();
+            const nextG = Math.max(0, prevG + dir * stepG);
+            setGrams(nextG);
+            calculateShippingFee();
+            playSliderSlide(Math.min(nextG, SLIDER_MAX_G) / SLIDER_MAX_G, nextG >= prevG ? 1 : -1);
+        }
+
+        function applyPreset(presetGrams) {
+            setGrams(presetGrams);
+            calculateShippingFee();
+            playChime();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.sfx-chime').forEach(el => {
+                el.addEventListener('pointerenter', playSoft);
+                el.addEventListener('click', playChime);
+            });
+
+            document.querySelectorAll('.sfx-soft').forEach(el => {
+                el.addEventListener('pointerenter', playPop);
+                el.addEventListener('click', playSoft);
+            });
+
+            calculateShippingFee();
+            document.addEventListener('languageChanged', () => {
+                calculateShippingFee();
+            });
+        });
+    </script>
+</body>
+</html>

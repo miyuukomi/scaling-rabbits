@@ -1,0 +1,2657 @@
+<!--
+╭──────────────────────────────────────────────────────────────╮
+│                                                              │
+│       🍓        (\_/)         🍦         (\_/)       🍫       │
+│                (｡ᵔ ᵕ ᵔ｡)               (｡•ᴗ•｡)                │
+│                 /づ♡                  ♡⊂\                   │
+│                                                              │
+│       ╭───╮  ╭───╮  ╭───╮  ╭───╮  ╭───╮                     │
+│       │ B │  │ U │  │ N │  │ N │  │ Y │                     │
+│       ╰───╯  ╰───╯  ╰───╯  ╰───╯  ╰───╯                     │
+│                                                              │
+│             B U N N Y - F L A V O U R E D                    │
+│                   I C E C R E A M                            │
+│                                                              │
+│               ♡  a duo sweeter than ever  ♡                  │
+│                                                              │
+│             🍓  K A I R I  ×  Z Y I C H E N  🍫              │
+│                                                              │
+│                  strawberry · vanilla · choco                │
+│                                                              │
+│             ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა  made with love ♡                 │
+│                                                              │
+╰──────────────────────────────────────────────────────────────╯
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>2027 bunny omikuji</title>
+
+    <link rel="icon" type="image/png" href="/LOGO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-client.js"></script>
+    <script src="/lang-switch.js"></script>
+    <script src="/site-header.js"></script>
+
+    <style>
+        :root {
+            --bg-porcelain: #FFF6F0;
+            --mauve: #8A6E65;
+            --mauve-dark: #5C433C;
+            --rose: #9E7D7E;
+            --blush: #F7E4E1;
+            --blush-deep: #F2CFCB;
+            --cream: #FFFAF2;
+            --shrine-red: #B8292F;
+            --shrine-red-dark: #8C1B20;
+            --shrine-gold: #D9B45B;
+            --shrine-teal: #4E9A8E;
+            --ink: #46322C;
+        }
+
+        body, button, input, select, textarea, h1, h2, h3, p, span, a {
+            font-family: 'Fredoka', sans-serif !important;
+        }
+
+        .jp-serif {
+            font-family: 'Shippori Mincho', serif !important;
+        }
+
+        body {
+            background-color: var(--bg-porcelain);
+            color: var(--mauve);
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page-wrap {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 1.6rem 1rem 4.5rem;
+            text-align: center;
+        }
+
+        /* ───────── sekai shrine stage ───────── */
+        .shrine-stage {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 2.5px solid var(--mauve);
+            box-shadow: 0 10px 0 var(--blush), 0 22px 42px rgba(92, 67, 60, .14);
+            background-color: #FADCE0;
+            background-image:
+                linear-gradient(45deg, rgba(255, 250, 242, .46) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(255, 250, 242, .46) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(255, 250, 242, .46) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(255, 250, 242, .46) 75%);
+            background-size: 68px 68px;
+            background-position: 0 0, 0 34px, 34px -34px, -34px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 2.8rem 1.8rem;
+            box-sizing: border-box;
+        }
+
+        .trim-left, .trim-right {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 28px;
+            z-index: 4;
+            pointer-events: none;
+            background-color: #FFFAF2;
+            background-image:
+                linear-gradient(45deg, var(--shrine-red) 25%, transparent 25%),
+                linear-gradient(-45deg, var(--shrine-red) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, var(--shrine-red) 75%),
+                linear-gradient(-45deg, transparent 75%, var(--shrine-red) 75%);
+            background-size: 28px 28px;
+            background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+        }
+        .trim-left { left: 0; border-right: 1.5px solid rgba(184, 41, 47, .35); }
+        .trim-right { right: 0; border-left: 1.5px solid rgba(184, 41, 47, .35); }
+
+        .deco-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* ───────── top fan crest banner ───────── */
+        .fan-header {
+            position: relative;
+            z-index: 6;
+            margin-bottom: .9rem;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 290px;
+            padding: .55rem 2.2rem .75rem;
+            background: radial-gradient(circle at 50% 110%, #A31F24 0%, var(--shrine-red) 72%);
+            color: #FFFAF2;
+            border: 2.5px solid var(--shrine-gold);
+            border-radius: 18px 18px 46px 46px;
+            box-shadow: 0 6px 0 rgba(140, 27, 32, .25), 0 10px 20px rgba(70, 50, 44, .16);
+        }
+
+        .fan-year {
+            font-size: .92rem;
+            font-weight: 700;
+            color: #FFE7A8;
+            letter-spacing: .06em;
+            line-height: 1.1;
+        }
+
+        .fan-title {
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: #FFFAF2;
+            letter-spacing: .04em;
+            text-shadow: 0 2px 0 var(--shrine-red-dark);
+        }
+
+        .fan-blossom {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            pointer-events: none;
+        }
+        .fan-blossom.bl-l { left: -16px; top: 10px; }
+        .fan-blossom.bl-r { right: -16px; top: 10px; }
+
+        /* ───────── wooden omikuji shaker box ───────── */
+        .shaker-view {
+            position: relative;
+            z-index: 6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: .6rem 1rem .4rem;
+        }
+
+        .shaker-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: .4rem;
+            position: relative;
+            transition: transform .2s ease;
+        }
+        .shaker-btn:hover { transform: translateY(-4px) scale(1.02); }
+        .shaker-btn:active { transform: scale(.97); }
+
+        .shaker-btn.shaking {
+            animation: boxShake .65s ease-in-out;
+        }
+        @keyframes boxShake {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            15% { transform: rotate(-14deg) translateY(-10px); }
+            32% { transform: rotate(13deg) translateY(-16px); }
+            48% { transform: rotate(-11deg) translateY(-8px); }
+            65% { transform: rotate(10deg) translateY(-14px); }
+            82% { transform: rotate(-5deg) translateY(-4px); }
+        }
+
+        .stick-pop {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            transition: transform .45s cubic-bezier(.22, 1.4, .36, 1);
+        }
+        .shaker-btn.popped .stick-pop {
+            transform: translateY(-34px) rotate(-6deg);
+        }
+
+        .shaker-prompt {
+            margin-top: .45rem;
+            background: rgba(255, 250, 242, .94);
+            border: 1.5px solid var(--mauve);
+            border-radius: 999px;
+            padding: .38rem 1.2rem;
+            font-size: .86rem;
+            font-weight: 600;
+            color: var(--ink);
+            box-shadow: 0 3px 0 var(--blush-deep);
+        }
+
+        /* ───────── horizontal omikuji scroll card ───────── */
+        .scroll-card {
+            position: relative;
+            z-index: 6;
+            width: 100%;
+            max-width: 840px;
+            background: #FFFDF8;
+            border: 3px solid #C8B476;
+            outline: 2px solid #FFFDF8;
+            box-shadow: 0 14px 32px rgba(70, 50, 44, .18);
+            padding: .9rem 1rem;
+            box-sizing: border-box;
+            display: none;
+            grid-template-columns: 155px 1fr 155px 195px;
+            gap: .75rem;
+            align-items: stretch;
+            text-align: left;
+            animation: scrollUnfold .48s cubic-bezier(.2, 1.25, .38, 1);
+        }
+        .scroll-card.open { display: grid; }
+
+        @keyframes scrollUnfold {
+            from { opacity: 0; transform: scaleX(.84) scaleY(.94); }
+            to { opacity: 1; transform: scaleX(1) scaleY(1); }
+        }
+
+        .scroll-card::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(200, 180, 118, .55);
+            pointer-events: none;
+        }
+
+        .torii-watermark {
+            position: absolute;
+            left: 34%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 130px;
+            opacity: .07;
+            pointer-events: none;
+        }
+
+        .char-slot {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 215px;
+            border-radius: 12px;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .char-slot img {
+            width: 100%;
+            height: 215px;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .char-fallback {
+            width: 100%;
+            height: 210px;
+            border: 1.5px dashed rgba(138, 110, 101, .35);
+            border-radius: 14px;
+            background: rgba(247, 228, 225, .32);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: .5rem;
+            text-align: center;
+            box-sizing: border-box;
+            color: var(--rose);
+            font-size: .74rem;
+            line-height: 1.35;
+        }
+
+        .fortune-cols {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: .45rem;
+            padding: .35rem .2rem;
+            border-left: 1px solid rgba(200, 180, 118, .4);
+            border-right: 1px solid rgba(200, 180, 118, .4);
+        }
+
+        .f-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: .25rem .2rem;
+        }
+
+        .f-pill {
+            background: var(--shrine-teal);
+            color: #FFFAF2;
+            font-size: .75rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: .06em;
+            margin-bottom: .5rem;
+            box-shadow: 0 2px 0 rgba(78, 154, 142, .25);
+        }
+
+        .f-text {
+            font-size: .81rem;
+            line-height: 1.48;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .rank-col {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: .35rem .25rem;
+            text-align: center;
+        }
+
+        .rank-box {
+            border: 2.5px solid var(--shrine-red);
+            background: #FFFDF8;
+            padding: .35rem .85rem;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 72px;
+            margin-bottom: .45rem;
+        }
+
+        .rank-kanji {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--shrine-red);
+            line-height: 1.1;
+            letter-spacing: .06em;
+        }
+
+        .rank-en {
+            font-size: .67rem;
+            font-weight: 700;
+            color: var(--shrine-red);
+            text-transform: uppercase;
+            letter-spacing: .05em;
+        }
+
+        .main-poem {
+            font-size: .81rem;
+            line-height: 1.52;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .slip-num {
+            margin-top: .45rem;
+            font-size: .68rem;
+            color: var(--rose);
+        }
+
+        .charm-chip {
+            position: relative;
+            z-index: 6;
+            margin-top: .75rem;
+            display: none;
+            align-items: center;
+            gap: .45rem;
+            background: rgba(65, 56, 78, .92);
+            color: #FFFAF2;
+            border: 1.5px solid var(--shrine-gold);
+            border-radius: 10px;
+            padding: .34rem .9rem;
+            font-size: .78rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+        }
+        .charm-chip.open { display: inline-flex; }
+
+        .scroll-actions {
+            position: relative;
+            z-index: 6;
+            margin-top: .75rem;
+            display: none;
+            gap: .5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .scroll-actions.open { display: flex; }
+
+        /* ───────── bottom dock ───────── */
+        .dock {
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .8rem;
+            flex-wrap: wrap;
+            background: var(--blush);
+            border: 2px dashed var(--mauve);
+            border-radius: 20px;
+            padding: .75rem 1.05rem;
+        }
+        .dock-left {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            text-align: left;
+        }
+        .dock-title { font-size: .92rem; font-weight: 600; color: var(--ink); }
+        .dock-sub { font-size: .78rem; color: var(--rose); }
+        .dock-btns { display: flex; gap: .45rem; flex-wrap: wrap; }
+
+        .btn {
+            background: var(--cream);
+            color: var(--ink);
+            border: 1.5px solid var(--mauve);
+            border-radius: 999px;
+            padding: .46rem .95rem;
+            font-size: .82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .14s ease;
+        }
+        .btn:hover { background: var(--mauve); color: var(--cream); }
+
+        .btn-main {
+            background: var(--shrine-red);
+            color: #FFFAF2;
+            border: 1.5px solid var(--shrine-red-dark);
+            border-radius: 999px;
+            padding: .5rem 1.15rem;
+            font-size: .84rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--shrine-red-dark);
+        }
+        .btn-main:hover { background: var(--shrine-red-dark); }
+        .btn-main:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--shrine-red-dark); }
+
+        /* ───────── modals: savor + kept slips ───────── */
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(70, 50, 44, .45);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100020;
+        }
+        .modal-bg.open { display: flex; }
+
+        .modal-card {
+            background: var(--cream);
+            border: 2px solid var(--mauve);
+            border-radius: 26px;
+            max-width: 540px;
+            width: 100%;
+            padding: 1.5rem 1.35rem;
+            text-align: center;
+            box-shadow: 0 22px 50px rgba(70, 50, 44, .25);
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+
+        .savor-paper {
+            background: var(--bg-porcelain);
+            border: 1.5px dashed var(--mauve);
+            border-radius: 18px;
+            padding: 1.2rem 1.1rem;
+            font-size: 1.06rem;
+            line-height: 1.75;
+            color: var(--ink);
+            margin: .8rem 0 1rem;
+            text-align: left;
+        }
+
+        .breath-dot {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            margin: .2rem auto .6rem;
+            background: radial-gradient(circle at 35% 30%, #FFFDF9, var(--blush) 60%, var(--blush-deep));
+            box-shadow: 0 0 0 8px rgba(247, 228, 225, .65);
+            animation: slowPulse 8s ease-in-out infinite;
+        }
+        @keyframes slowPulse {
+            0%, 100% { transform: scale(.8); }
+            50% { transform: scale(1.12); }
+        }
+
+        .saved-slip {
+            background: var(--bg-porcelain);
+            border: 1.5px dashed var(--mauve);
+            border-radius: 16px;
+            padding: .75rem .95rem;
+            margin-bottom: .55rem;
+            text-align: left;
+            font-size: .92rem;
+            line-height: 1.55;
+            color: var(--ink);
+            position: relative;
+        }
+        .saved-slip small {
+            display: block;
+            margin-top: .3rem;
+            font-size: .72rem;
+            color: var(--rose);
+        }
+        .saved-slip .del {
+            position: absolute;
+            top: 6px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1rem;
+            color: var(--rose);
+            cursor: pointer;
+        }
+
+        .site-footer {
+            background-color: var(--mauve);
+            padding: 18px 10px;
+            border-top: 1.5px solid var(--mauve);
+            font-size: 12px;
+            text-align: center;
+            margin-top: 3.5rem;
+        }
+        .site-footer p {
+            color: var(--blush) !important;
+            margin: 0 !important;
+            font-size: 12px !important;
+        }
+
+        @media (max-width: 820px) {
+            .shrine-stage { padding: 1.3rem 1.8rem 1.5rem; }
+            .scroll-card {
+                grid-template-columns: 1fr;
+                max-width: 440px;
+            }
+            .char-slot { min-height: 120px; flex-direction: row; gap: .6rem; justify-content: center; }
+            .char-slot img { width: 110px; height: 115px; }
+            .char-fallback { height: 105px; width: 135px; }
+            .fortune-cols {
+                border-left: none;
+                border-right: none;
+                border-top: 1px solid rgba(200, 180, 118, .45);
+                border-bottom: 1px solid rgba(200, 180, 118, .45);
+            }
+            .trim-left, .trim-right { width: 16px; background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="global-header" class="site-header"></header>
+
+    <div class="page-wrap">
+        <div class="shrine-stage">
+            <div class="trim-left" aria-hidden="true"></div>
+            <div class="trim-right" aria-hidden="true"></div>
+
+            <svg class="deco-svg" viewBox="0 0 960 500" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="#C6BE64" opacity=".82">
+                    <path d="M680 72 H875 A11 11 0 0 1 875 94 H770 A10 10 0 0 0 770 114 H845 A10 10 0 0 1 845 134 H710 A10 10 0 0 1 710 114 H745 A10 10 0 0 0 745 94 H680 A11 11 0 0 1 680 72 Z"/>
+                    <path d="M40 390 H210 A10 10 0 0 1 210 410 H125 A9 9 0 0 0 125 428 H235 A10 10 0 0 1 235 448 H70 A10 10 0 0 1 70 428 H100 A9 9 0 0 0 100 410 H40 A10 10 0 0 1 40 390 Z"/>
+                </g>
+
+                <g>
+                    <path d="M18 118 Q95 72 185 18 M88 76 Q135 92 175 112 M125 52 Q152 30 175 10" fill="none" stroke="#4D342E" stroke-width="8" stroke-linecap="round"/>
+                    <g transform="translate(66, 86)">
+                        <circle cx="0" cy="-12" r="10" fill="#B8292F"/><circle cx="11" cy="-4" r="10" fill="#B8292F"/><circle cx="7" cy="10" r="10" fill="#B8292F"/><circle cx="-7" cy="10" r="10" fill="#B8292F"/><circle cx="-11" cy="-4" r="10" fill="#B8292F"/>
+                        <circle r="4" fill="#FFE7A8"/>
+                    </g>
+                    <g transform="translate(115, 56)">
+                        <circle cx="0" cy="-14" r="12" fill="#B8292F"/><circle cx="13" cy="-4" r="12" fill="#B8292F"/><circle cx="8" cy="11" r="12" fill="#B8292F"/><circle cx="-8" cy="11" r="12" fill="#B8292F"/><circle cx="-13" cy="-4" r="12" fill="#B8292F"/>
+                        <circle r="5" fill="#FFE7A8"/>
+                    </g>
+                    <g transform="translate(168, 108)">
+                        <circle cx="0" cy="-9" r="7.5" fill="#B8292F"/><circle cx="8" cy="-3" r="7.5" fill="#B8292F"/><circle cx="5" cy="7" r="7.5" fill="#B8292F"/><circle cx="-5" cy="7" r="7.5" fill="#B8292F"/><circle cx="-8" cy="-3" r="7.5" fill="#B8292F"/>
+                        <circle r="3" fill="#FFE7A8"/>
+                    </g>
+                    <g transform="translate(154, 62)">
+                        <path d="M-14 6 C-12 -8 6 -12 14 -2 C18 4 14 14 2 14 L-12 16 L-18 11 Z" fill="#6EC2B6"/>
+                        <path d="M-4 4 C2 2 8 6 6 12 C0 13 -4 9 -4 4 Z" fill="#BCE8DF"/>
+                        <circle cx="9" cy="-3" r="1.8" fill="#3B2B26"/>
+                        <path d="M14 -4 L20 -2 L14 1 Z" fill="#E6B86A"/>
+                    </g>
+                </g>
+
+                <g>
+                    <path d="M942 455 Q855 412 755 368 M868 418 Q820 434 785 452 M815 394 Q785 372 762 352" fill="none" stroke="#6D534B" stroke-width="7" stroke-linecap="round"/>
+                    <g transform="translate(868, 416)">
+                        <circle cx="0" cy="-13" r="11" fill="#FFF7D6"/><circle cx="12" cy="-4" r="11" fill="#FFF7D6"/><circle cx="8" cy="10" r="11" fill="#FFF7D6"/><circle cx="-8" cy="10" r="11" fill="#FFF7D6"/><circle cx="-12" cy="-4" r="11" fill="#FFF7D6"/>
+                        <circle r="4" fill="#D9B45B"/>
+                    </g>
+                    <g transform="translate(812, 392)">
+                        <circle cx="0" cy="-11" r="9.5" fill="#FFF7D6"/><circle cx="10" cy="-3" r="9.5" fill="#FFF7D6"/><circle cx="6" cy="9" r="9.5" fill="#FFF7D6"/><circle cx="-6" cy="9" r="9.5" fill="#FFF7D6"/><circle cx="-10" cy="-3" r="9.5" fill="#FFF7D6"/>
+                        <circle r="3.5" fill="#D9B45B"/>
+                    </g>
+                </g>
+
+                <circle cx="290" cy="48" r="24" fill="#FFFDF8" opacity=".45"/>
+                <circle cx="635" cy="42" r="18" fill="none" stroke="#FFFDF8" stroke-width="2" opacity=".7"/>
+                <circle cx="320" cy="442" r="22" fill="#FFE7A8" opacity=".55"/>
+                <circle cx="680" cy="452" r="16" fill="none" stroke="#FFFDF8" stroke-width="2" opacity=".7"/>
+            </svg>
+
+            <div class="fan-header">
+                <svg class="fan-blossom bl-l" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="7" r="6.5" fill="#B8292F" stroke="#FFFAF2" stroke-width="1.4"/>
+                    <circle cx="28" cy="14" r="6.5" fill="#B8292F" stroke="#FFFAF2" stroke-width="1.4"/>
+                    <circle cx="24" cy="26" r="6.5" fill="#B8292F" stroke="#FFFAF2" stroke-width="1.4"/>
+                    <circle cx="12" cy="26" r="6.5" fill="#B8292F" stroke="#FFFAF2" stroke-width="1.4"/>
+                    <circle cx="8" cy="14" r="6.5" fill="#B8292F" stroke="#FFFAF2" stroke-width="1.4"/>
+                    <circle cx="18" cy="18" r="3.5" fill="#FFE7A8"/>
+                </svg>
+                <span class="fan-year jp-serif">2027年 ♡ all night thinking of you</span>
+                <span class="fan-title jp-serif">うさぎ神社おみくじ</span>
+                <svg class="fan-blossom bl-r" viewBox="0 0 36 36" aria-hidden="true">
+                    <circle cx="18" cy="7" r="6.5" fill="#FFFAF2" stroke="#B8292F" stroke-width="1.4"/>
+                    <circle cx="28" cy="14" r="6.5" fill="#FFFAF2" stroke="#B8292F" stroke-width="1.4"/>
+                    <circle cx="24" cy="26" r="6.5" fill="#FFFAF2" stroke="#B8292F" stroke-width="1.4"/>
+                    <circle cx="12" cy="26" r="6.5" fill="#FFFAF2" stroke="#B8292F" stroke-width="1.4"/>
+                    <circle cx="8" cy="14" r="6.5" fill="#FFFAF2" stroke="#B8292F" stroke-width="1.4"/>
+                    <circle cx="18" cy="18" r="3.5" fill="#D9B45B"/>
+                </svg>
+            </div>
+
+            <div class="shaker-view" id="shakerView">
+                <button type="button" class="shaker-btn" id="shakeBtn" title="tap to shake & draw your new year omikuji">
+                    <svg viewBox="0 0 180 230" width="165" height="210" aria-hidden="true">
+                        <g class="stick-pop">
+                            <rect x="84" y="42" width="12" height="72" rx="3" fill="#F4DFB6" stroke="#5C433C" stroke-width="2"/>
+                            <rect x="84" y="42" width="12" height="14" rx="2" fill="#B8292F"/>
+                            <text x="90" y="76" text-anchor="middle" font-size="9" font-weight="700" fill="#5C433C" id="stickNum">七</text>
+                        </g>
+                        <ellipse cx="90" cy="212" rx="56" ry="9" fill="rgba(70, 50, 44, .22)"/>
+                        <polygon points="48,78 132,78 144,96 144,196 132,208 48,208 36,196 36,96" fill="#E6C394" stroke="#5C433C" stroke-width="2.6" stroke-linejoin="round"/>
+                        <polygon points="48,78 132,78 124,94 56,94" fill="#C99E6B" stroke="#5C433C" stroke-width="2" stroke-linejoin="round"/>
+                        <ellipse cx="90" cy="86" rx="11" ry="4.5" fill="#46322C"/>
+                        <rect x="64" y="106" width="52" height="86" rx="4" fill="#FFFAF2" stroke="#B8292F" stroke-width="2"/>
+                        <text x="90" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#B8292F">お</text>
+                        <text x="90" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#B8292F">み</text>
+                        <text x="90" y="164" text-anchor="middle" font-size="14" font-weight="700" fill="#B8292F">く</text>
+                        <text x="90" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#B8292F">じ</text>
+                        <path d="M36 144 H64 M116 144 H144" stroke="#B8292F" stroke-width="4.5"/>
+                        <path d="M36 148 H64 M116 148 H144" stroke="#FFFAF2" stroke-width="2.5"/>
+                    </svg>
+                </button>
+                <div class="shaker-prompt" id="shakerPrompt">tap the wooden box to draw one of 200 new year blessings ♡</div>
+            </div>
+
+            <div class="scroll-card" id="scrollCard" role="region" aria-label="Omikuji fortune slip">
+                <svg class="torii-watermark" viewBox="0 0 120 110" aria-hidden="true">
+                    <path d="M8 18 Q60 6 112 18 L108 27 Q60 17 12 27 Z" fill="#5C433C"/>
+                    <rect x="20" y="36" width="80" height="7" fill="#5C433C"/>
+                    <rect x="28" y="22" width="10" height="82" fill="#5C433C"/>
+                    <rect x="82" y="22" width="10" height="82" fill="#5C433C"/>
+                    <rect x="56" y="22" width="8" height="16" fill="#5C433C"/>
+                </svg>
+
+                <div class="char-slot" id="leftCharSlot"></div>
+
+                <div class="fortune-cols">
+                    <div class="f-col">
+                        <span class="f-pill jp-serif" id="cat1Title">待人</span>
+                        <p class="f-text" id="cat1Text"></p>
+                    </div>
+                    <div class="f-col">
+                        <span class="f-pill jp-serif" id="cat2Title">健康</span>
+                        <p class="f-text" id="cat2Text"></p>
+                    </div>
+                    <div class="f-col">
+                        <span class="f-pill jp-serif" id="cat3Title">願望</span>
+                        <p class="f-text" id="cat3Text"></p>
+                    </div>
+                </div>
+
+                <div class="char-slot" id="rightCharSlot"></div>
+
+                <div class="rank-col">
+                    <div class="rank-box">
+                        <span class="rank-kanji jp-serif" id="rankKanji">大吉</span>
+                        <span class="rank-en" id="rankEn">great blessing</span>
+                    </div>
+                    <p class="main-poem" id="mainPoem"></p>
+                    <span class="slip-num" id="slipNum">no. 01 · bunny shrine</span>
+                </div>
+            </div>
+
+            <div class="charm-chip" id="charmChip">
+                <span id="charmIcon">🐰</span>
+                <span id="charmLabel">lucky charm: warm tea &amp; slow mornings</span>
+            </div>
+
+            <div class="scroll-actions" id="scrollActions">
+                <button type="button" class="btn" id="keepBtn">♡ keep slip</button>
+                <button type="button" class="btn" id="savorBtn">✦ sit with this</button>
+                <button type="button" class="btn-main" id="againBtn">draw another ↺</button>
+            </div>
+        </div>
+
+        <div class="dock">
+            <div class="dock-left">
+                <span style="font-size:1.5rem;" aria-hidden="true">🎐</span>
+                <div>
+                    <div class="dock-title">200-slip new year shrine omikuji · <span id="drawCount">0 slips drawn</span></div>
+                    <div class="dock-sub" id="dockSub">200 unique blessings are waiting at usagi jinja ♡</div>
+                </div>
+            </div>
+            <div class="dock-btns">
+                <button type="button" class="btn" id="sndBtn">🔊 sound: on</button>
+                <button type="button" class="btn" id="pocketBtn">📜 saved slips</button>
+                <button type="button" class="btn-main" id="drawBtn">shake box ♡</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="savorModal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <span style="display:inline-block;background:var(--blush);border-radius:999px;padding:.25rem .85rem;font-size:.75rem;font-weight:600;color:var(--ink);" id="savorTag">✦ quiet minute</span>
+            <h2 style="margin:.35rem 0 0;font-size:1.28rem;color:var(--ink);">let this blessing sink in for a second ♡</h2>
+            <div class="savor-paper" id="savorText"></div>
+            <div class="breath-dot" aria-hidden="true"></div>
+            <div style="font-size:.84rem;color:var(--rose);margin-bottom:1rem;" id="breathCue">breathe in slow…</div>
+            <div style="display:flex;gap:.55rem;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="btn" id="savorSave">♡ keep slip</button>
+                <button type="button" class="btn-main" id="savorDone">close ♡</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="pocketModal" role="dialog" aria-modal="true">
+        <div class="modal-card" style="max-width:600px;text-align:left;">
+            <h2 style="margin:0 0 .2rem;font-size:1.3rem;color:var(--ink);text-align:center;">your kept omikuji slips ♡</h2>
+            <p style="margin:0 0 .9rem;font-size:.8rem;color:var(--rose);text-align:center;" id="pocketStats"></p>
+            <div id="pocketList"></div>
+            <div style="text-align:center;margin-top:1rem;">
+                <button type="button" class="btn-main" id="pocketDone">close ♡</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p data-i18n="global_footer_info">happy shopping (˶◜ᵕ◝˶) • allnightthinkingofyou@gmail.com • yangon, myanmar</p>
+    </footer>
+
+    <script>
+    (() => {
+        const saveKey = 'anty_omikuji_v1';
+
+        const PHOTOS = {
+            leftImg: '/assets/bunnies/photo-left.png',
+            rightImg: '/assets/bunnies/photo-right.png'
+        };
+
+        const RANKS = [
+            { kanji: '大吉', en: 'great blessing',  stick: '一' },
+            { kanji: '中吉', en: 'middle blessing', stick: '三' },
+            { kanji: '小吉', en: 'small blessing',  stick: '五' },
+            { kanji: '吉',   en: 'good blessing',   stick: '七' },
+            { kanji: '末吉', en: 'future blessing', stick: '九' }
+        ];
+
+        const SLIPS = [
+            // The original 18 blessings are followed by 182 new slips (200 total).
+            {
+                rank: 0,
+                poem: "may this year meet you with open doors and gentle days. everything you quietly worked through last year has prepared you for the good things already on their way.",
+                c1: ['待人 · visitor', 'someone who genuinely appreciates you reaches out with good news soon.'],
+                c2: ['健康 · health', 'deep rest and warm meals restore your energy faster than pushing harder.'],
+                c3: ['願望 · wishes', 'what you have been hoping for quietly begins falling into place.'],
+                charm: 'lucky charm: warm honey tea & a peaceful morning'
+            },
+            {
+                rank: 0,
+                poem: "blessed fortune in small joys and big leaps alike. may every parcel you open, every goal you chase, and every quiet night bring a smile you didn't expect.",
+                c1: ['推し活 · fandom', 'rare pulls, safe shipments, and lucky ticket seats lean in your favor.'],
+                c2: ['金運 · fortune', 'thoughtful spending leaves plenty of room for the treats that make you happy.'],
+                c3: ['願望 · wishes', 'say yes to the thing that excites you—your timing is better than you think.'],
+                charm: 'lucky charm: gold-trimmed omamori & lucky draw ticket'
+            },
+            {
+                rank: 1,
+                poem: "a steady, reassuring year where kindness comes back to you tenfold. you don't have to rush—good things stay meant for you even when you take your time.",
+                c1: ['待人 · visitor', 'an honest conversation clears the air and brings someone closer.'],
+                c2: ['健康 · health', 'stepping away from screens before midnight brings calmer mornings.'],
+                c3: ['願望 · wishes', 'slow, consistent steps carry you farther than one exhausting sprint.'],
+                charm: 'lucky charm: handwritten bookmark & soft cardigan'
+            },
+            {
+                rank: 4,
+                poem: "a calm year that blossoms gradually. lending a warm word to others while protecting your own peace is your biggest source of good luck.",
+                c1: ['待人 · visitor', 'taking the first step to say hello leads to a sweet surprise.'],
+                c2: ['健康 · health', 'no major worries, just remember to drink water and skip late-night stress.'],
+                c3: ['願望 · wishes', 'it takes a little patience, so trust the process and keep going.'],
+                charm: 'lucky charm: cedar incense & a tidy desk corner'
+            },
+            {
+                rank: 3,
+                poem: "thank you for letting our little shop be part of your year. may your days ahead feel lighter, your worries softer, and your favorite things always within reach.",
+                c1: ['推し活 · fandom', 'a long-searched favorite finally shows up when you least expect it.'],
+                c2: ['休息 · rest', 'unapologetic rest days are part of a successful year, not a detour.'],
+                c3: ['願望 · wishes', 'keep one hobby or dream purely for your own happiness this season.'],
+                charm: 'lucky charm: strawberry milk & ribbon-tied parcel'
+            },
+            {
+                rank: 0,
+                poem: "from our counter to your doorstep: may 2027 reward your patience, surround you with people who treat you gently, and give you plenty of reasons to celebrate.",
+                c1: ['学業・仕事 · goals', 'quiet preparation pays off right when it matters most.'],
+                c2: ['健康 · health', 'fresh air and unhurried walks clear out any lingering heaviness.'],
+                c3: ['願望 · wishes', 'a wish you almost gave up on finds a new way to happen.'],
+                charm: 'lucky charm: plum blossom pin & warm steamed bun'
+            },
+            {
+                rank: 2,
+                poem: "not every blessing arrives with fireworks—some arrive as a quiet afternoon, a kind message, and the relief of realizing you made it through.",
+                c1: ['待人 · visitor', 'an old friend or familiar face brings back an easy laugh.'],
+                c2: ['健康 · health', 'stretch your shoulders, unclench your jaw, and take a slow breath.'],
+                c3: ['願望 · wishes', 'tiny daily wins stack up into something you will be proud of by winter.'],
+                charm: 'lucky charm: matcha latte & fresh notebook'
+            },
+            {
+                rank: 1,
+                poem: "you have carried more than most people realize, and you still stayed kind. may this new year finally let you set down what was never yours to hold.",
+                c1: ['休息 · rest', 'saying “not right now” protects your best energy for what counts.'],
+                c2: ['金運 · fortune', 'a pleasant surprise or saved expense brightens an ordinary week.'],
+                c3: ['願望 · wishes', 'clarity arrives once you stop forcing an answer tonight.'],
+                charm: 'lucky charm: lavender sachet & quiet rain playlist'
+            },
+            {
+                rank: 0,
+                poem: "radiant luck ahead! whatever you poured your heart into during the quiet months is ready to bloom in full view.",
+                c1: ['学業・仕事 · goals', 'your eye for detail gets noticed by the right person.'],
+                c2: ['待人 · visitor', 'new connections feel natural, safe, and genuinely supportive.'],
+                c3: ['願望 · wishes', 'bold wishes are favored—write yours down and take the first small step.'],
+                charm: 'lucky charm: golden bell charm & citrus candy'
+            },
+            {
+                rank: 3,
+                poem: "may you never have to shrink yourself to fit in anywhere this year. the right people, opportunities, and peaceful days will meet you just as you are.",
+                c1: ['待人 · visitor', 'the people who truly care are never keeping score.'],
+                c2: ['健康 · health', 'a cozy routine anchors you even when schedules get busy.'],
+                c3: ['願望 · wishes', 'what feels delayed is simply lining up better pieces behind the scenes.'],
+                charm: 'lucky charm: linen tote & cinnamon biscuit'
+            },
+            {
+                rank: 2,
+                poem: "be gentle with last year's version of you—she did the best she could with what she knew then. this year belongs to a wiser, softer you.",
+                c1: ['休息 · rest', 'sleep on big decisions; daylight makes everything simpler.'],
+                c2: ['推し活 · fandom', 'sharing what you love brings unexpected joy and sweet company.'],
+                c3: ['願望 · wishes', 'one small change in your daily routine opens a whole new path.'],
+                charm: 'lucky charm: moonstone bead & warm blanket'
+            },
+            {
+                rank: 1,
+                poem: "good fortune gathers around a calm heart. may your home feel safe, your plans stay steady, and your favorite songs always play right on cue.",
+                c1: ['旅立 · journeys', 'short trips and spontaneous errands turn out smoother than planned.'],
+                c2: ['健康 · health', 'good appetite and sound sleep keep your spirits bright.'],
+                c3: ['願望 · wishes', 'ask for help when you need it—someone is glad to lend a hand.'],
+                charm: 'lucky charm: embroidered pouch & peach oolong'
+            },
+            {
+                rank: 4,
+                poem: "quiet luck is still real luck. even on days that feel ordinary, seeds you planted months ago are steadily taking root.",
+                c1: ['学業・仕事 · goals', 'reviewing the basics brings a sudden breakthrough.'],
+                c2: ['金運 · fortune', 'patience before buying leads you to a much better find.'],
+                c3: ['願望 · wishes', 'stay steady through spring; summer brings unmistakable progress.'],
+                charm: 'lucky charm: four-leaf clover press & wooden pen'
+            },
+            {
+                rank: 0,
+                poem: "a rare shrine blessing for a tender heart: may you feel deeply loved on ordinary days, celebrated on big days, and safe every single night.",
+                c1: ['待人 · visitor', 'warmth you gave out freely returns from an unexpected direction.'],
+                c2: ['健康 · health', 'body and mind feel lighter once you allow yourself to slow down.'],
+                c3: ['願望 · wishes', 'your most heartfelt wish carries extra blessing this year.'],
+                charm: 'lucky charm: white bunny ema plaque & cherry blossom tea'
+            },
+            {
+                rank: 3,
+                poem: "you don't have to finish every to-do list to deserve a happy new year. arrive exactly as you are—good days are already waiting for you.",
+                c1: ['休息 · rest', 'putting your phone on silent for an hour restores your peace.'],
+                c2: ['推し活 · fandom', 'your collection grows with pieces you will treasure for years.'],
+                c3: ['願望 · wishes', 'trust your intuition; your first instinct is spot on.'],
+                charm: 'lucky charm: pastel sticky notes & vanilla wafer'
+            },
+            {
+                rank: 1,
+                poem: "may every worry that kept you awake last year turn into a story you smile about this year. brighter, kinder chapters are starting now.",
+                c1: ['学業・仕事 · goals', 'steady effort beats perfection every single time.'],
+                c2: ['待人 · visitor', 'a thoughtful message arrives right when you need encouragement.'],
+                c3: ['願望 · wishes', 'doors open smoothly once you let go of what was already over.'],
+                charm: 'lucky charm: paper crane & warm roasted chestnut'
+            },
+            {
+                rank: 2,
+                poem: "wishing you a year full of small mercies: green lights when you're late, safe deliveries at your door, and quiet pride in how far you've come.",
+                c1: ['金運 · fortune', 'careful planning pays off with zero regrets.'],
+                c2: ['健康 · health', 'listening to your body early keeps small tiredness from piling up.'],
+                c3: ['願望 · wishes', 'keep going—you are much closer to the finish line than it looks.'],
+                charm: 'lucky charm: lucky coin charm & honey toast'
+            },
+            {
+                rank: 0,
+                poem: "thank you for visiting our shrine and supporting all night thinking of you ♡ may 2027 spoil you with good health, sweet surprises, and endless reasons to smile.",
+                c1: ['待人 · visitor', 'kindness follows you wherever you go this season.'],
+                c2: ['推し活 · fandom', 'grail items, smooth preorders, and happy unboxings await.'],
+                c3: ['願望 · wishes', 'everything aligns beautifully—step into the new year with confidence.'],
+                charm: 'lucky charm: shrine bell & double-ribbon omamori'
+            },
+            {
+                rank: 0,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: white bunny bell & a clear morning"
+            },
+            {
+                rank: 2,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["家庭 · home", "a shared meal or small ritual brings warmth to the people around you."],
+                charm: "lucky charm: white bunny bell & a brave first step"
+            },
+            {
+                rank: 2,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: white bunny bell & a kind handwritten note"
+            },
+            {
+                rank: 1,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: white bunny bell & a quiet window seat"
+            },
+            {
+                rank: 0,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: white bunny bell & a fresh notebook"
+            },
+            {
+                rank: 2,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: white bunny bell & a walk after rain"
+            },
+            {
+                rank: 1,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: white bunny bell & a hopeful playlist"
+            },
+            {
+                rank: 3,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: white bunny bell & a candlelit evening"
+            },
+            {
+                rank: 3,
+                poem: "there is more than one lovely way for your wish to come true. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: white bunny bell & a pocket of sunshine"
+            },
+            {
+                rank: 3,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: white bunny bell & an unhurried breakfast"
+            },
+            {
+                rank: 1,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["友情 · friendship", "reach out first; a thoughtful hello can begin a lovely chapter."],
+                charm: "lucky charm: white bunny bell & a little celebration"
+            },
+            {
+                rank: 3,
+                poem: "gentle courage will take you farther than hurried perfection ever could. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: white bunny bell & a tidy desk"
+            },
+            {
+                rank: 0,
+                poem: "something ordinary is ready to become a memory you will treasure. keep showing up with a steady heart; progress is already gathering around you.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["挑戦 · new beginnings", "start before every detail is perfect; confidence will grow as you go."],
+                charm: "lucky charm: white bunny bell & a warm cup of tea"
+            },
+            {
+                rank: 2,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: sakura ribbon & a clear morning"
+            },
+            {
+                rank: 4,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: sakura ribbon & a brave first step"
+            },
+            {
+                rank: 3,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["挑戦 · new beginnings", "start before every detail is perfect; confidence will grow as you go."],
+                charm: "lucky charm: sakura ribbon & a kind handwritten note"
+            },
+            {
+                rank: 1,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: sakura ribbon & a quiet window seat"
+            },
+            {
+                rank: 0,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["恋愛 · love", "let mutual care, not guesswork, guide your next step."],
+                charm: "lucky charm: sakura ribbon & a fresh notebook"
+            },
+            {
+                rank: 3,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: sakura ribbon & a walk after rain"
+            },
+            {
+                rank: 4,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["創作 · creativity", "share your work with someone encouraging and let inspiration travel."],
+                charm: "lucky charm: sakura ribbon & a hopeful playlist"
+            },
+            {
+                rank: 3,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: sakura ribbon & a candlelit evening"
+            },
+            {
+                rank: 1,
+                poem: "there is more than one lovely way for your wish to come true. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: sakura ribbon & a pocket of sunshine"
+            },
+            {
+                rank: 3,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["創作 · creativity", "share your work with someone encouraging and let inspiration travel."],
+                charm: "lucky charm: sakura ribbon & an unhurried breakfast"
+            },
+            {
+                rank: 4,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: sakura ribbon & a little celebration"
+            },
+            {
+                rank: 0,
+                poem: "gentle courage will take you farther than hurried perfection ever could. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["家庭 · home", "a shared meal or small ritual brings warmth to the people around you."],
+                charm: "lucky charm: sakura ribbon & a tidy desk"
+            },
+            {
+                rank: 4,
+                poem: "something ordinary is ready to become a memory you will treasure. welcome the small invitations that feel right, and let the rest pass without guilt.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: sakura ribbon & a warm cup of tea"
+            },
+            {
+                rank: 4,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. a sincere conversation will make the next step feel much lighter.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: plum blossom charm & a clear morning"
+            },
+            {
+                rank: 0,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. a sincere conversation will make the next step feel much lighter.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: plum blossom charm & a brave first step"
+            },
+            {
+                rank: 2,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. a sincere conversation will make the next step feel much lighter.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: plum blossom charm & a kind handwritten note"
+            },
+            {
+                rank: 4,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. a sincere conversation will make the next step feel much lighter.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: plum blossom charm & a quiet window seat"
+            },
+            {
+                rank: 3,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. a sincere conversation will make the next step feel much lighter.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: plum blossom charm & a fresh notebook"
+            },
+            {
+                rank: 4,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. a sincere conversation will make the next step feel much lighter.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: plum blossom charm & a walk after rain"
+            },
+            {
+                rank: 3,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. a sincere conversation will make the next step feel much lighter.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: plum blossom charm & a hopeful playlist"
+            },
+            {
+                rank: 2,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. a sincere conversation will make the next step feel much lighter.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["友情 · friendship", "reach out first; a thoughtful hello can begin a lovely chapter."],
+                charm: "lucky charm: plum blossom charm & a candlelit evening"
+            },
+            {
+                rank: 4,
+                poem: "there is more than one lovely way for your wish to come true. a sincere conversation will make the next step feel much lighter.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: plum blossom charm & a pocket of sunshine"
+            },
+            {
+                rank: 0,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. a sincere conversation will make the next step feel much lighter.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: plum blossom charm & an unhurried breakfast"
+            },
+            {
+                rank: 1,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. a sincere conversation will make the next step feel much lighter.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["友情 · friendship", "reach out first; a thoughtful hello can begin a lovely chapter."],
+                charm: "lucky charm: plum blossom charm & a little celebration"
+            },
+            {
+                rank: 2,
+                poem: "gentle courage will take you farther than hurried perfection ever could. a sincere conversation will make the next step feel much lighter.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: plum blossom charm & a tidy desk"
+            },
+            {
+                rank: 3,
+                poem: "something ordinary is ready to become a memory you will treasure. a sincere conversation will make the next step feel much lighter.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["挑戦 · new beginnings", "start before every detail is perfect; confidence will grow as you go."],
+                charm: "lucky charm: plum blossom charm & a warm cup of tea"
+            },
+            {
+                rank: 4,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. save a little space in your plans for joy that arrives without warning.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: moonstone bead & a clear morning"
+            },
+            {
+                rank: 0,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. save a little space in your plans for joy that arrives without warning.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["恋愛 · love", "let mutual care, not guesswork, guide your next step."],
+                charm: "lucky charm: moonstone bead & a brave first step"
+            },
+            {
+                rank: 3,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. save a little space in your plans for joy that arrives without warning.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: moonstone bead & a kind handwritten note"
+            },
+            {
+                rank: 1,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. save a little space in your plans for joy that arrives without warning.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: moonstone bead & a quiet window seat"
+            },
+            {
+                rank: 3,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. save a little space in your plans for joy that arrives without warning.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["恋愛 · love", "let mutual care, not guesswork, guide your next step."],
+                charm: "lucky charm: moonstone bead & a fresh notebook"
+            },
+            {
+                rank: 0,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. save a little space in your plans for joy that arrives without warning.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: moonstone bead & a walk after rain"
+            },
+            {
+                rank: 0,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. save a little space in your plans for joy that arrives without warning.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["創作 · creativity", "share your work with someone encouraging and let inspiration travel."],
+                charm: "lucky charm: moonstone bead & a hopeful playlist"
+            },
+            {
+                rank: 4,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. save a little space in your plans for joy that arrives without warning.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: moonstone bead & a candlelit evening"
+            },
+            {
+                rank: 3,
+                poem: "there is more than one lovely way for your wish to come true. save a little space in your plans for joy that arrives without warning.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["家庭 · home", "a shared meal or small ritual brings warmth to the people around you."],
+                charm: "lucky charm: moonstone bead & a pocket of sunshine"
+            },
+            {
+                rank: 3,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. save a little space in your plans for joy that arrives without warning.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: moonstone bead & an unhurried breakfast"
+            },
+            {
+                rank: 3,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. save a little space in your plans for joy that arrives without warning.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: moonstone bead & a little celebration"
+            },
+            {
+                rank: 4,
+                poem: "gentle courage will take you farther than hurried perfection ever could. save a little space in your plans for joy that arrives without warning.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["家庭 · home", "a shared meal or small ritual brings warmth to the people around you."],
+                charm: "lucky charm: moonstone bead & a tidy desk"
+            },
+            {
+                rank: 4,
+                poem: "something ordinary is ready to become a memory you will treasure. save a little space in your plans for joy that arrives without warning.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: moonstone bead & a warm cup of tea"
+            },
+            {
+                rank: 2,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: tiny matcha whisk & a clear morning"
+            },
+            {
+                rank: 2,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: tiny matcha whisk & a brave first step"
+            },
+            {
+                rank: 4,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: tiny matcha whisk & a kind handwritten note"
+            },
+            {
+                rank: 1,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: tiny matcha whisk & a quiet window seat"
+            },
+            {
+                rank: 2,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: tiny matcha whisk & a fresh notebook"
+            },
+            {
+                rank: 2,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: tiny matcha whisk & a walk after rain"
+            },
+            {
+                rank: 4,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: tiny matcha whisk & a hopeful playlist"
+            },
+            {
+                rank: 3,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["友情 · friendship", "reach out first; a thoughtful hello can begin a lovely chapter."],
+                charm: "lucky charm: tiny matcha whisk & a candlelit evening"
+            },
+            {
+                rank: 3,
+                poem: "there is more than one lovely way for your wish to come true. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: tiny matcha whisk & a pocket of sunshine"
+            },
+            {
+                rank: 1,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["挑戦 · new beginnings", "start before every detail is perfect; confidence will grow as you go."],
+                charm: "lucky charm: tiny matcha whisk & an unhurried breakfast"
+            },
+            {
+                rank: 3,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: tiny matcha whisk & a little celebration"
+            },
+            {
+                rank: 3,
+                poem: "gentle courage will take you farther than hurried perfection ever could. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: tiny matcha whisk & a tidy desk"
+            },
+            {
+                rank: 1,
+                poem: "something ordinary is ready to become a memory you will treasure. your best luck grows when you honor both your hopes and your limits.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["挑戦 · new beginnings", "start before every detail is perfect; confidence will grow as you go."],
+                charm: "lucky charm: tiny matcha whisk & a warm cup of tea"
+            },
+            {
+                rank: 3,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: lucky coin pouch & a clear morning"
+            },
+            {
+                rank: 4,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["恋愛 · love", "let mutual care, not guesswork, guide your next step."],
+                charm: "lucky charm: lucky coin pouch & a brave first step"
+            },
+            {
+                rank: 0,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: lucky coin pouch & a kind handwritten note"
+            },
+            {
+                rank: 4,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["創作 · creativity", "share your work with someone encouraging and let inspiration travel."],
+                charm: "lucky charm: lucky coin pouch & a quiet window seat"
+            },
+            {
+                rank: 1,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: lucky coin pouch & a fresh notebook"
+            },
+            {
+                rank: 1,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: lucky coin pouch & a walk after rain"
+            },
+            {
+                rank: 1,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["創作 · creativity", "share your work with someone encouraging and let inspiration travel."],
+                charm: "lucky charm: lucky coin pouch & a hopeful playlist"
+            },
+            {
+                rank: 3,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: lucky coin pouch & a candlelit evening"
+            },
+            {
+                rank: 0,
+                poem: "there is more than one lovely way for your wish to come true. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["家庭 · home", "a shared meal or small ritual brings warmth to the people around you."],
+                charm: "lucky charm: lucky coin pouch & a pocket of sunshine"
+            },
+            {
+                rank: 3,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: lucky coin pouch & an unhurried breakfast"
+            },
+            {
+                rank: 4,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: lucky coin pouch & a little celebration"
+            },
+            {
+                rank: 3,
+                poem: "gentle courage will take you farther than hurried perfection ever could. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: lucky coin pouch & a tidy desk"
+            },
+            {
+                rank: 4,
+                poem: "something ordinary is ready to become a memory you will treasure. take the practical step in front of you; the distant path will become clearer afterward.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: lucky coin pouch & a warm cup of tea"
+            },
+            {
+                rank: 2,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: red-thread knot & a clear morning"
+            },
+            {
+                rank: 4,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: red-thread knot & a brave first step"
+            },
+            {
+                rank: 0,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: red-thread knot & a kind handwritten note"
+            },
+            {
+                rank: 4,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: red-thread knot & a quiet window seat"
+            },
+            {
+                rank: 4,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["友情 · friendship", "reach out first; a thoughtful hello can begin a lovely chapter."],
+                charm: "lucky charm: red-thread knot & a fresh notebook"
+            },
+            {
+                rank: 4,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: red-thread knot & a walk after rain"
+            },
+            {
+                rank: 0,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: red-thread knot & a hopeful playlist"
+            },
+            {
+                rank: 1,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["友情 · friendship", "reach out first; a thoughtful hello can begin a lovely chapter."],
+                charm: "lucky charm: red-thread knot & a candlelit evening"
+            },
+            {
+                rank: 2,
+                poem: "there is more than one lovely way for your wish to come true. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: red-thread knot & a pocket of sunshine"
+            },
+            {
+                rank: 0,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["挑戦 · new beginnings", "start before every detail is perfect; confidence will grow as you go."],
+                charm: "lucky charm: red-thread knot & an unhurried breakfast"
+            },
+            {
+                rank: 2,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: red-thread knot & a little celebration"
+            },
+            {
+                rank: 1,
+                poem: "gentle courage will take you farther than hurried perfection ever could. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["恋愛 · love", "let mutual care, not guesswork, guide your next step."],
+                charm: "lucky charm: red-thread knot & a tidy desk"
+            },
+            {
+                rank: 0,
+                poem: "something ordinary is ready to become a memory you will treasure. let gratitude make the good moments brighter, without asking difficult moments to disappear.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: red-thread knot & a warm cup of tea"
+            },
+            {
+                rank: 1,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: cedar leaf bookmark & a clear morning"
+            },
+            {
+                rank: 1,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["恋愛 · love", "let mutual care, not guesswork, guide your next step."],
+                charm: "lucky charm: cedar leaf bookmark & a brave first step"
+            },
+            {
+                rank: 3,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: cedar leaf bookmark & a kind handwritten note"
+            },
+            {
+                rank: 4,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["創作 · creativity", "share your work with someone encouraging and let inspiration travel."],
+                charm: "lucky charm: cedar leaf bookmark & a quiet window seat"
+            },
+            {
+                rank: 1,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: cedar leaf bookmark & a fresh notebook"
+            },
+            {
+                rank: 4,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["家庭 · home", "a shared meal or small ritual brings warmth to the people around you."],
+                charm: "lucky charm: cedar leaf bookmark & a walk after rain"
+            },
+            {
+                rank: 1,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: cedar leaf bookmark & a hopeful playlist"
+            },
+            {
+                rank: 2,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: cedar leaf bookmark & a candlelit evening"
+            },
+            {
+                rank: 1,
+                poem: "there is more than one lovely way for your wish to come true. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["家庭 · home", "a shared meal or small ritual brings warmth to the people around you."],
+                charm: "lucky charm: cedar leaf bookmark & a pocket of sunshine"
+            },
+            {
+                rank: 3,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: cedar leaf bookmark & an unhurried breakfast"
+            },
+            {
+                rank: 0,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: cedar leaf bookmark & a little celebration"
+            },
+            {
+                rank: 3,
+                poem: "gentle courage will take you farther than hurried perfection ever could. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: cedar leaf bookmark & a tidy desk"
+            },
+            {
+                rank: 3,
+                poem: "something ordinary is ready to become a memory you will treasure. the right opportunity will meet preparation, so keep your skills and curiosity awake.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: cedar leaf bookmark & a warm cup of tea"
+            },
+            {
+                rank: 0,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: miniature storybook & a clear morning"
+            },
+            {
+                rank: 1,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: miniature storybook & a brave first step"
+            },
+            {
+                rank: 1,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: miniature storybook & a kind handwritten note"
+            },
+            {
+                rank: 0,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: miniature storybook & a quiet window seat"
+            },
+            {
+                rank: 2,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["友情 · friendship", "reach out first; a thoughtful hello can begin a lovely chapter."],
+                charm: "lucky charm: miniature storybook & a fresh notebook"
+            },
+            {
+                rank: 3,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: miniature storybook & a walk after rain"
+            },
+            {
+                rank: 4,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["挑戦 · new beginnings", "start before every detail is perfect; confidence will grow as you go."],
+                charm: "lucky charm: miniature storybook & a hopeful playlist"
+            },
+            {
+                rank: 2,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: miniature storybook & a candlelit evening"
+            },
+            {
+                rank: 4,
+                poem: "there is more than one lovely way for your wish to come true. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: miniature storybook & a pocket of sunshine"
+            },
+            {
+                rank: 1,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["挑戦 · new beginnings", "start before every detail is perfect; confidence will grow as you go."],
+                charm: "lucky charm: miniature storybook & an unhurried breakfast"
+            },
+            {
+                rank: 0,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: miniature storybook & a little celebration"
+            },
+            {
+                rank: 2,
+                poem: "gentle courage will take you farther than hurried perfection ever could. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["恋愛 · love", "let mutual care, not guesswork, guide your next step."],
+                charm: "lucky charm: miniature storybook & a tidy desk"
+            },
+            {
+                rank: 1,
+                poem: "something ordinary is ready to become a memory you will treasure. accept help gracefully, knowing that kindness is meant to move in both directions.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: miniature storybook & a warm cup of tea"
+            },
+            {
+                rank: 2,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["創作 · creativity", "share your work with someone encouraging and let inspiration travel."],
+                charm: "lucky charm: gold star pin & a clear morning"
+            },
+            {
+                rank: 4,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: gold star pin & a brave first step"
+            },
+            {
+                rank: 2,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: gold star pin & a kind handwritten note"
+            },
+            {
+                rank: 1,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["創作 · creativity", "share your work with someone encouraging and let inspiration travel."],
+                charm: "lucky charm: gold star pin & a quiet window seat"
+            },
+            {
+                rank: 0,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: gold star pin & a fresh notebook"
+            },
+            {
+                rank: 0,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["家庭 · home", "a shared meal or small ritual brings warmth to the people around you."],
+                charm: "lucky charm: gold star pin & a walk after rain"
+            },
+            {
+                rank: 4,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: gold star pin & a hopeful playlist"
+            },
+            {
+                rank: 0,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: gold star pin & a candlelit evening"
+            },
+            {
+                rank: 1,
+                poem: "there is more than one lovely way for your wish to come true. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: gold star pin & a pocket of sunshine"
+            },
+            {
+                rank: 0,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: gold star pin & an unhurried breakfast"
+            },
+            {
+                rank: 3,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: gold star pin & a little celebration"
+            },
+            {
+                rank: 4,
+                poem: "gentle courage will take you farther than hurried perfection ever could. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: gold star pin & a tidy desk"
+            },
+            {
+                rank: 0,
+                poem: "something ordinary is ready to become a memory you will treasure. what seems slow now may be building a foundation strong enough to last.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: gold star pin & a warm cup of tea"
+            },
+            {
+                rank: 1,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: painted goldfish charm & a clear morning"
+            },
+            {
+                rank: 4,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["友情 · friendship", "reach out first; a thoughtful hello can begin a lovely chapter."],
+                charm: "lucky charm: painted goldfish charm & a brave first step"
+            },
+            {
+                rank: 0,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: painted goldfish charm & a kind handwritten note"
+            },
+            {
+                rank: 2,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: painted goldfish charm & a quiet window seat"
+            },
+            {
+                rank: 2,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["友情 · friendship", "reach out first; a thoughtful hello can begin a lovely chapter."],
+                charm: "lucky charm: painted goldfish charm & a fresh notebook"
+            },
+            {
+                rank: 4,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: painted goldfish charm & a walk after rain"
+            },
+            {
+                rank: 0,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["挑戦 · new beginnings", "start before every detail is perfect; confidence will grow as you go."],
+                charm: "lucky charm: painted goldfish charm & a hopeful playlist"
+            },
+            {
+                rank: 3,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: painted goldfish charm & a candlelit evening"
+            },
+            {
+                rank: 1,
+                poem: "there is more than one lovely way for your wish to come true. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["恋愛 · love", "let mutual care, not guesswork, guide your next step."],
+                charm: "lucky charm: painted goldfish charm & a pocket of sunshine"
+            },
+            {
+                rank: 3,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: painted goldfish charm & an unhurried breakfast"
+            },
+            {
+                rank: 2,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: painted goldfish charm & a little celebration"
+            },
+            {
+                rank: 0,
+                poem: "gentle courage will take you farther than hurried perfection ever could. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["恋愛 · love", "let mutual care, not guesswork, guide your next step."],
+                charm: "lucky charm: painted goldfish charm & a tidy desk"
+            },
+            {
+                rank: 1,
+                poem: "something ordinary is ready to become a memory you will treasure. a peaceful routine will protect your energy for the things you love most.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: painted goldfish charm & a warm cup of tea"
+            },
+            {
+                rank: 0,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["創作 · creativity", "share your work with someone encouraging and let inspiration travel."],
+                charm: "lucky charm: folded paper crane & a clear morning"
+            },
+            {
+                rank: 2,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: folded paper crane & a brave first step"
+            },
+            {
+                rank: 2,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["家庭 · home", "a shared meal or small ritual brings warmth to the people around you."],
+                charm: "lucky charm: folded paper crane & a kind handwritten note"
+            },
+            {
+                rank: 3,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: folded paper crane & a quiet window seat"
+            },
+            {
+                rank: 1,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: folded paper crane & a fresh notebook"
+            },
+            {
+                rank: 2,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["家庭 · home", "a shared meal or small ritual brings warmth to the people around you."],
+                charm: "lucky charm: folded paper crane & a walk after rain"
+            },
+            {
+                rank: 3,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: folded paper crane & a hopeful playlist"
+            },
+            {
+                rank: 2,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: folded paper crane & a candlelit evening"
+            },
+            {
+                rank: 1,
+                poem: "there is more than one lovely way for your wish to come true. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: folded paper crane & a pocket of sunshine"
+            },
+            {
+                rank: 2,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: folded paper crane & an unhurried breakfast"
+            },
+            {
+                rank: 2,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: folded paper crane & a little celebration"
+            },
+            {
+                rank: 1,
+                poem: "gentle courage will take you farther than hurried perfection ever could. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: folded paper crane & a tidy desk"
+            },
+            {
+                rank: 1,
+                poem: "something ordinary is ready to become a memory you will treasure. notice who leaves you feeling safe, seen, and more like yourself.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: folded paper crane & a warm cup of tea"
+            },
+            {
+                rank: 3,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: strawberry trinket & a clear morning"
+            },
+            {
+                rank: 3,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["友情 · friendship", "reach out first; a thoughtful hello can begin a lovely chapter."],
+                charm: "lucky charm: strawberry trinket & a brave first step"
+            },
+            {
+                rank: 4,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: strawberry trinket & a kind handwritten note"
+            },
+            {
+                rank: 1,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["挑戦 · new beginnings", "start before every detail is perfect; confidence will grow as you go."],
+                charm: "lucky charm: strawberry trinket & a quiet window seat"
+            },
+            {
+                rank: 0,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: strawberry trinket & a fresh notebook"
+            },
+            {
+                rank: 2,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: strawberry trinket & a walk after rain"
+            },
+            {
+                rank: 2,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["挑戦 · new beginnings", "start before every detail is perfect; confidence will grow as you go."],
+                charm: "lucky charm: strawberry trinket & a hopeful playlist"
+            },
+            {
+                rank: 4,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["休息 · rest", "protect an unhurried hour and let it belong entirely to you."],
+                charm: "lucky charm: strawberry trinket & a candlelit evening"
+            },
+            {
+                rank: 0,
+                poem: "there is more than one lovely way for your wish to come true. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["恋愛 · love", "let mutual care, not guesswork, guide your next step."],
+                charm: "lucky charm: strawberry trinket & a pocket of sunshine"
+            },
+            {
+                rank: 4,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: strawberry trinket & an unhurried breakfast"
+            },
+            {
+                rank: 2,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["創作 · creativity", "share your work with someone encouraging and let inspiration travel."],
+                charm: "lucky charm: strawberry trinket & a little celebration"
+            },
+            {
+                rank: 2,
+                poem: "gentle courage will take you farther than hurried perfection ever could. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: strawberry trinket & a tidy desk"
+            },
+            {
+                rank: 1,
+                poem: "something ordinary is ready to become a memory you will treasure. make room for a playful detour; delight can be useful guidance too.",
+                c1: ["待人 · visitor", "an encouraging message arrives from someone who remembers the little things."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["縁結 · connections", "keep an open heart while choosing relationships that feel reciprocal."],
+                charm: "lucky charm: strawberry trinket & a warm cup of tea"
+            },
+            {
+                rank: 4,
+                poem: "may the year ahead unfold like a quiet path lit by lanterns, one welcoming step at a time. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["恋愛 · love", "affection grows through honesty, patience, and the comfort of being yourself."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["創作 · creativity", "share your work with someone encouraging and let inspiration travel."],
+                charm: "lucky charm: chamomile tea sachet & a clear morning"
+            },
+            {
+                rank: 2,
+                poem: "let your home become a soft landing place where laughter lingers and worries can loosen their hold. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["友情 · friendship", "a familiar friend brings laughter just when your week needs it."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["願望 · wishes", "a cherished wish moves forward through one clear, manageable action."],
+                charm: "lucky charm: chamomile tea sachet & a brave first step"
+            },
+            {
+                rank: 4,
+                poem: "a small door you have not noticed yet is beginning to open in your favor. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["推し活 · fandom", "a favorite release, performance, or collectible adds sparkle to your season."],
+                c2: ["金運 · fortune", "a simple budget leaves room for both security and a small treat."],
+                c3: ["家庭 · home", "a shared meal or small ritual brings warmth to the people around you."],
+                charm: "lucky charm: chamomile tea sachet & a kind handwritten note"
+            },
+            {
+                rank: 2,
+                poem: "your patience has been doing more work than you realize, and its results are drawing closer. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["旅立 · journeys", "a change of scenery refreshes your perspective and brings a pleasant discovery."],
+                c2: ["仕事 · work", "one clear priority brings more progress than a crowded to-do list."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: chamomile tea sachet & a quiet window seat"
+            },
+            {
+                rank: 1,
+                poem: "the things that make your eyes shine deserve a little more room in your everyday life. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["学業・仕事 · goals", "careful preparation helps your effort speak clearly when it matters."],
+                c2: ["創作 · creativity", "experiment without judging the first draft; play is part of the process."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: chamomile tea sachet & a fresh notebook"
+            },
+            {
+                rank: 4,
+                poem: "a new rhythm is finding you, with space for ambition, rest, and unexpected delight. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["創作 · creativity", "a passing idea becomes something lovely when you give it room to grow."],
+                c2: ["美容 · self-care", "a routine that feels kind rather than strict brings a quiet glow."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: chamomile tea sachet & a walk after rain"
+            },
+            {
+                rank: 2,
+                poem: "may kind people recognize your heart without asking you to explain every part of it. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["家庭 · home", "a small act of care makes your home feel warmer and more peaceful."],
+                c2: ["旅 · travel", "leave a little breathing room in your plans and the journey feels sweeter."],
+                c3: ["旅立 · journeys", "a future outing gives you something bright to look forward to."],
+                charm: "lucky charm: chamomile tea sachet & a hopeful playlist"
+            },
+            {
+                rank: 2,
+                poem: "the seeds you planted quietly are gathering strength beneath the surface. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["縁結 · connections", "a new connection forms naturally around a shared interest."],
+                c2: ["健康 · health", "steady sleep, nourishing meals, and gentle movement help you feel more settled."],
+                c3: ["未来 · future", "the next chapter is shaped by the gentle choices you make today."],
+                charm: "lucky charm: chamomile tea sachet & a candlelit evening"
+            },
+            {
+                rank: 4,
+                poem: "there is more than one lovely way for your wish to come true. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["商売 · ventures", "a thoughtful exchange opens the way to a promising collaboration."],
+                c2: ["対人 · company", "choose company that respects your boundaries and celebrates your wins."],
+                c3: ["推し活 · fandom", "a treasured moment with your favorite artist or story is close at hand."],
+                charm: "lucky charm: chamomile tea sachet & a pocket of sunshine"
+            },
+            {
+                rank: 0,
+                poem: "a season of clearer choices and warmer connections is beginning to take shape. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["趣味 · hobbies", "making time for what you enjoy restores your sense of wonder."],
+                c2: ["推し活 · fandom", "enjoy your favorites at a pace that keeps the fun in the hobby."],
+                c3: ["金運 · fortune", "patient choices help your resources serve the life you want to build."],
+                charm: "lucky charm: chamomile tea sachet & an unhurried breakfast"
+            },
+            {
+                rank: 0,
+                poem: "you are allowed to begin again without carrying yesterday's expectations. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["出会 · new encounters", "a kind introduction leads to a conversation worth remembering."],
+                c2: ["休息 · rest", "a real pause gives your mind room to become clear again."],
+                c3: ["幸運 · good luck", "notice the little wins; they are signs that your path is moving."],
+                charm: "lucky charm: chamomile tea sachet & a little celebration"
+            },
+            {
+                rank: 3,
+                poem: "gentle courage will take you farther than hurried perfection ever could. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["連絡 · messages", "the words you have been waiting for arrive at a reassuring moment."],
+                c2: ["学業 · learning", "curiosity makes a difficult subject easier to approach in small pieces."],
+                c3: ["友情 · friendship", "reach out first; a thoughtful hello can begin a lovely chapter."],
+                charm: "lucky charm: chamomile tea sachet & a tidy desk"
+            },
+            {
+                rank: 0,
+                poem: "something ordinary is ready to become a memory you will treasure. trust that a thoughtful pace is still a powerful way to move forward.",
+                c1: ["願望 · wishes", "writing your wish down helps you recognize the next step toward it."],
+                c2: ["家内 · home", "shared routines and gentle words make everyday life flow more smoothly."],
+                c3: ["学業・仕事 · goals", "a milestone comes closer when you measure progress instead of perfection."],
+                charm: "lucky charm: chamomile tea sachet & a warm cup of tea"
+            }
+        ];
+
+        let state = { drawn: 0, kept: [] };
+        try {
+            const raw = JSON.parse(localStorage.getItem(saveKey));
+            if (raw) state = Object.assign(state, raw);
+        } catch (_) {}
+        const persist = () => { try { localStorage.setItem(saveKey, JSON.stringify(state)); } catch (_) {} };
+
+        const $ = id => document.getElementById(id);
+        const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+        let actx = null;
+        let muted = false;
+        function bell(freq, dur, vol = 0.055, delay = 0) {
+            if (muted) return;
+            try {
+                if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+                if (actx.state === 'suspended') actx.resume();
+                const t = actx.currentTime + delay;
+                const o = actx.createOscillator();
+                const g = actx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(freq, t);
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                o.connect(g);
+                g.connect(actx.destination);
+                o.start(t);
+                o.stop(t + dur + 0.03);
+            } catch (_) {}
+        }
+
+        function playRattle() {
+            [0, 0.11, 0.23, 0.36, 0.49].forEach((d, i) => {
+                bell(190 + (i % 2) * 45, 0.07, 0.06, d);
+            });
+        }
+
+        function playReveal() {
+            bell(587.33, 0.55, 0.05, 0);
+            bell(880.00, 0.75, 0.05, 0.09);
+            bell(1174.66, 0.95, 0.04, 0.18);
+        }
+
+        function renderPhotoSlot(slotEl, imgSrc) {
+            slotEl.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = imgSrc;
+            img.alt = '';
+            img.onerror = () => {
+                slotEl.innerHTML = `
+                    <div class="char-fallback">
+                        <span style="font-size:1.5rem;margin-bottom:4px;">🐇</span>
+                        <span>add image at<br><code>${esc(imgSrc)}</code></span>
+                    </div>
+                `;
+            };
+            slotEl.appendChild(img);
+        }
+
+        // mount the 2 photos once so they're ready right away
+        renderPhotoSlot($('leftCharSlot'), PHOTOS.leftImg);
+        renderPhotoSlot($('rightCharSlot'), PHOTOS.rightImg);
+
+        let busy = false;
+        let deck = [];
+        let lastIdx = -1;
+        let currentSlip = null;
+
+        function nextSlipIndex() {
+            if (!deck.length) {
+                deck = SLIPS.map((_, i) => i);
+                for (let i = deck.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [deck[i], deck[j]] = [deck[j], deck[i]];
+                }
+                if (deck[deck.length - 1] === lastIdx && deck.length > 1) {
+                    [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
+                }
+            }
+            lastIdx = deck.pop();
+            return lastIdx;
+        }
+
+        async function drawOmikuji() {
+            if (busy) return;
+            busy = true;
+
+            const shakeBtn = $('shakeBtn');
+            $('scrollCard').classList.remove('open');
+            $('charmChip').classList.remove('open');
+            $('scrollActions').classList.remove('open');
+            $('shakerView').style.display = 'flex';
+            $('shakerPrompt').textContent = 'shaking the fortune box…';
+            $('dockSub').textContent = 'drawing a new year blessing for you…';
+
+            const idx = nextSlipIndex();
+            const slip = SLIPS[idx];
+            const rank = RANKS[slip.rank];
+            $('stickNum').textContent = rank.stick;
+
+            shakeBtn.classList.remove('popped', 'shaking');
+            void shakeBtn.offsetWidth;
+            shakeBtn.classList.add('shaking');
+            playRattle();
+
+            await new Promise(r => setTimeout(r, 680));
+            shakeBtn.classList.remove('shaking');
+            shakeBtn.classList.add('popped');
+            bell(740, 0.18, 0.055, 0);
+
+            await new Promise(r => setTimeout(r, 520));
+
+            currentSlip = {
+                kanji: rank.kanji,
+                en: rank.en,
+                poem: slip.poem,
+                charm: slip.charm,
+                ts: Date.now()
+            };
+
+            state.drawn++;
+            persist();
+            $('drawCount').textContent = `${state.drawn} ${state.drawn === 1 ? 'slip' : 'slips'} drawn`;
+
+            $('cat1Title').textContent = slip.c1[0];
+            $('cat1Text').textContent = slip.c1[1];
+            $('cat2Title').textContent = slip.c2[0];
+            $('cat2Text').textContent = slip.c2[1];
+            $('cat3Title').textContent = slip.c3[0];
+            $('cat3Text').textContent = slip.c3[1];
+
+            $('rankKanji').textContent = rank.kanji;
+            $('rankEn').textContent = rank.en;
+            $('mainPoem').textContent = slip.poem;
+            $('slipNum').textContent = `no. ${String(idx + 1).padStart(2, '0')} · usagi jinja`;
+            $('charmLabel').textContent = slip.charm;
+
+            const savedAlready = state.kept.some(k => k.poem === slip.poem);
+            $('keepBtn').textContent = savedAlready ? '♥ kept' : '♡ keep slip';
+
+            $('shakerView').style.display = 'none';
+            shakeBtn.classList.remove('popped');
+            $('scrollCard').classList.add('open');
+            $('charmChip').classList.add('open');
+            $('scrollActions').classList.add('open');
+            $('dockSub').textContent = `${rank.kanji} (${rank.en}) — may this year treat you gently ♡`;
+
+            playReveal();
+            busy = false;
+        }
+
+        function resetToBox() {
+            if (busy) return;
+            $('scrollCard').classList.remove('open');
+            $('charmChip').classList.remove('open');
+            $('scrollActions').classList.remove('open');
+            $('shakerView').style.display = 'flex';
+            $('shakerPrompt').textContent = 'tap the wooden box to draw one of 200 new year blessings ♡';
+            $('dockSub').textContent = '200 unique blessings are waiting at usagi jinja ♡';
+        }
+
+        function toggleKeep() {
+            if (!currentSlip) return;
+            const exists = state.kept.some(k => k.poem === currentSlip.poem);
+            if (exists) {
+                state.kept = state.kept.filter(k => k.poem !== currentSlip.poem);
+            } else {
+                state.kept.unshift(currentSlip);
+                bell(987.77, 0.22, 0.05, 0);
+            }
+            persist();
+            const label = state.kept.some(k => k.poem === currentSlip.poem) ? '♥ kept' : '♡ keep slip';
+            $('keepBtn').textContent = label;
+            $('savorSave').textContent = label;
+        }
+
+        let breathTimer = null;
+        function openSavor() {
+            if (!currentSlip) return;
+            $('savorTag').textContent = `✦ ${currentSlip.kanji} · ${currentSlip.en}`;
+            $('savorText').textContent = currentSlip.poem;
+            $('savorSave').textContent = state.kept.some(k => k.poem === currentSlip.poem) ? '♥ kept' : '♡ keep slip';
+            $('savorModal').classList.add('open');
+            let inh = true;
+            $('breathCue').textContent = 'breathe in slow…';
+            clearInterval(breathTimer);
+            breathTimer = setInterval(() => {
+                inh = !inh;
+                $('breathCue').textContent = inh ? 'breathe in slow…' : 'and let it out…';
+            }, 4000);
+        }
+
+        function renderPocket() {
+            $('pocketStats').textContent = `${state.kept.length} saved · ${state.drawn} total draws`;
+            $('pocketList').innerHTML = state.kept.length
+                ? state.kept.map(k => `
+                    <div class="saved-slip">
+                        <button class="del" data-ts="${k.ts}" title="remove">×</button>
+                        <strong>${esc(k.kanji)} (${esc(k.en)})</strong> — ${esc(k.poem)}
+                        <small>${esc(k.charm)}</small>
+                    </div>
+                `).join('')
+                : `<p style="font-size:.86rem;color:var(--rose);text-align:center;">no slips saved yet. tap "keep slip" whenever a blessing feels meant for you.</p>`;
+        }
+
+        $('shakeBtn').addEventListener('click', drawOmikuji);
+        $('drawBtn').addEventListener('click', drawOmikuji);
+        $('againBtn').addEventListener('click', resetToBox);
+        $('keepBtn').addEventListener('click', toggleKeep);
+        $('savorBtn').addEventListener('click', openSavor);
+        $('savorSave').addEventListener('click', toggleKeep);
+        $('savorDone').addEventListener('click', () => {
+            $('savorModal').classList.remove('open');
+            clearInterval(breathTimer);
+        });
+        $('sndBtn').addEventListener('click', () => {
+            muted = !muted;
+            $('sndBtn').textContent = muted ? '🔇 sound: off' : '🔊 sound: on';
+            if (!muted) bell(660, 0.14, 0.05);
+        });
+        $('pocketBtn').addEventListener('click', () => {
+            renderPocket();
+            $('pocketModal').classList.add('open');
+        });
+        $('pocketDone').addEventListener('click', () => $('pocketModal').classList.remove('open'));
+        $('pocketModal').addEventListener('click', e => {
+            if (e.target.id === 'pocketModal') $('pocketModal').classList.remove('open');
+            const del = e.target.closest('.del');
+            if (del) {
+                state.kept = state.kept.filter(k => String(k.ts) !== del.dataset.ts);
+                persist();
+                renderPocket();
+            }
+        });
+
+        $('drawCount').textContent = `${state.drawn} ${state.drawn === 1 ? 'slip' : 'slips'} drawn`;
+    })();
+    </script>
+</body>
+</html>

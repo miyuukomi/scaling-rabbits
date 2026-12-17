@@ -1,0 +1,1251 @@
+<!--
+╭──────────────────────────────────────────────────────────────╮
+│                                                              │
+│       🍓        (\_/)         🍦         (\_/)       🍫       │
+│                (｡ᵔ ᵕ ᵔ｡)               (｡•ᴗ•｡)                │
+│                 /づ♡                  ♡⊂\                   │
+│                                                              │
+│       ╭───╮  ╭───╮  ╭───╮  ╭───╮  ╭───╮                     │
+│       │ B │  │ U │  │ N │  │ N │  │ Y │                     │
+│       ╰───╯  ╰───╯  ╰───╯  ╰───╯  ╰───╯                     │
+│                                                              │
+│             B U N N Y - F L A V O U R E D                    │
+│                   I C E C R E A M                            │
+│                                                              │
+│               ♡  a duo sweeter than ever  ♡                  │
+│                                                              │
+│             🍓  K A I R I  ×  Z Y I C H E N  🍫              │
+│                                                              │
+│                  strawberry · vanilla · choco                │
+│                                                              │
+│             ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა  made with love ♡                 │
+│                                                              │
+╰──────────────────────────────────────────────────────────────╯
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>wish tree!</title>
+
+    <link rel="icon" type="image/png" href="/LOGO.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-client.js"></script>
+    <script src="/lang-switch.js"></script>
+    <script src="/site-header.js"></script>
+
+    <style>
+        :root {
+            --c-porcelain: var(--bg-porcelain, #FFF6F0);
+            --c-mauve: var(--type-dusty-mauve, #8A6E65);
+            --c-rose: var(--accent-antique-rose, #9E7D7E);
+            --c-blush: #F7E4E1;
+            --c-mauve-deep: #6D534B;
+            --c-gold: #E6B86A;
+        }
+
+        body, button, input, select, textarea, h1, h2, h3, p, span, a {
+            font-family: 'Fredoka', sans-serif !important;
+        }
+
+        body {
+            background-color: var(--c-porcelain);
+            color: var(--c-mauve);
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .tree-page {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 2.2rem 1.25rem 5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(247, 228, 225, 0.75);
+            border: 1px solid rgba(138, 110, 101, 0.2);
+            padding: 0.45rem 1.1rem;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.9rem;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 540px;
+            margin: 0 auto 1.6rem;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2rem;
+            border-radius: 100px;
+            border: 1.5px solid rgba(138, 110, 101, 0.3);
+            background: var(--c-mauve);
+            color: var(--c-porcelain);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(138, 110, 101, 0.16);
+            transition: transform 0.2s ease, background 0.2s ease;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn:hover { transform: translateY(-2px); background: var(--c-mauve-deep); }
+        .btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+        /* ---------- WISH TREE STAGE ---------- */
+        .tree-stage {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            height: 780px;
+            margin: 2.2rem auto 1rem;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .tree-stage::before {
+            content: "";
+            position: absolute;
+            inset: 40px 60px;
+            background: radial-gradient(circle, rgba(247,228,225,0.9) 0%, rgba(255,246,240,0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .tree-svg {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 18px 35px rgba(138, 110, 101, 0.12));
+        }
+
+        /* Top Star */
+        .top-star {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            width: 74px;
+            height: 74px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.25s ease;
+            animation: starPulse 3s ease-in-out infinite;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .top-star:hover { transform: translateX(-50%) scale(1.12); }
+
+        .star-hover-label {
+            position: absolute;
+            bottom: 105%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: var(--c-mauve);
+            color: var(--c-porcelain);
+            padding: 4px 12px;
+            border-radius: 99px;
+            box-shadow: 0 6px 14px rgba(109, 83, 75, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+        .top-star:hover .star-hover-label {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-3px);
+        }
+
+        @keyframes starPulse {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(230, 184, 106, 0.55)); }
+            50%      { filter: drop-shadow(0 0 18px rgba(230, 184, 106, 0.95)); }
+        }
+
+        /* Ornaments Layer */
+        .ornaments-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .ornament {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: 46px;
+            height: 46px;
+            cursor: pointer;
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.22s ease;
+            animation: sway 4.5s ease-in-out infinite;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .ornament:nth-child(odd) { animation-delay: -1.5s; }
+        .ornament:nth-child(3n)  { animation-delay: -3s; }
+        .ornament:hover {
+            transform: translate(-50%, -50%) scale(1.24);
+            z-index: 10;
+        }
+        .ornament svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 5px 10px rgba(109, 83, 75, 0.18));
+        }
+
+        .ornament .o-tip {
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--c-mauve);
+            color: var(--c-porcelain);
+            font-size: 0.72rem;
+            padding: 3px 10px;
+            border-radius: 99px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease;
+        }
+        .ornament:hover .o-tip { opacity: 1; }
+
+        @keyframes sway {
+            0%, 100% { rotate: -3deg; }
+            50%      { rotate: 3deg; }
+        }
+
+        /* Logical Presents Grounded Along Base */
+        .presents-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .present-box {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: 46px;
+            height: 46px;
+            cursor: pointer;
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+            filter: drop-shadow(0 6px 10px rgba(109, 83, 75, 0.2));
+            -webkit-tap-highlight-color: transparent;
+        }
+        .present-box:hover {
+            transform: translate(-50%, -58%) scale(1.12);
+            z-index: 11;
+        }
+        .present-box .p-tip {
+            position: absolute;
+            bottom: 112%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--c-mauve-deep);
+            color: var(--c-porcelain);
+            font-size: 0.7rem;
+            padding: 2px 9px;
+            border-radius: 99px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.18s ease;
+        }
+        .present-box:hover .p-tip { opacity: 1; }
+
+        .tree-count {
+            font-size: 0.85rem;
+            color: var(--c-rose);
+            margin-top: 0.5rem;
+        }
+
+        /* ---------- MODALS (Above sticky header & floating tree) ---------- */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(109, 83, 75, 0.42);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100005;
+            padding: 1rem;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .modal-backdrop.open { display: flex; }
+
+        .modal-card {
+            background: var(--c-porcelain);
+            border: 1.5px solid rgba(138, 110, 101, 0.28);
+            border-radius: 28px;
+            max-width: 460px;
+            width: 100%;
+            padding: 1.75rem 1.4rem;
+            box-shadow: 0 25px 60px rgba(109, 83, 75, 0.28);
+            text-align: left;
+            position: relative;
+            animation: popIn 0.22s ease;
+            max-height: 86dvh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: auto;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-close {
+            position: sticky;
+            float: right;
+            top: 0;
+            background: var(--c-blush);
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            color: var(--c-mauve);
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .modal-card h2 {
+            margin: 0.1rem 0 0.35rem;
+            font-size: 1.4rem;
+            text-align: center;
+            clear: both;
+        }
+        .modal-sub {
+            text-align: center;
+            font-size: 0.84rem;
+            opacity: 0.85;
+            margin: 0 0 1.1rem;
+        }
+
+        .mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.55rem;
+            margin-bottom: 1.1rem;
+        }
+        .mode-btn {
+            padding: 0.72rem 0.6rem;
+            border-radius: 18px;
+            border: 1.5px solid rgba(138, 110, 101, 0.25);
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--c-mauve);
+            font-weight: 600;
+            font-size: 0.83rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .mode-btn.active {
+            background: var(--c-mauve);
+            color: var(--c-porcelain);
+            border-color: var(--c-mauve);
+        }
+
+        .field { margin-bottom: 0.95rem; }
+        .field label.lbl {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .field input[type="text"],
+        .field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1.5px solid rgba(138, 110, 101, 0.25);
+            border-radius: 16px;
+            padding: 0.72rem 0.95rem;
+            font-size: 16px;
+            color: var(--c-mauve);
+            outline: none;
+        }
+        .field textarea { min-height: 82px; resize: vertical; }
+        .field input:focus, .field textarea:focus { border-color: var(--c-mauve); }
+
+        .picker-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.45rem;
+        }
+        .style-opt {
+            padding: 0.58rem 0.3rem;
+            border-radius: 14px;
+            border: 1.5px solid rgba(138, 110, 101, 0.22);
+            background: rgba(255,255,255,0.68);
+            text-align: center;
+            font-size: 0.76rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .style-opt.active {
+            background: var(--c-blush);
+            border-color: var(--c-mauve);
+            font-weight: 600;
+        }
+
+        .color-row {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+        .color-opt {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid rgba(138, 110, 101, 0.25);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .color-opt.active {
+            transform: scale(1.15);
+            border: 2.5px solid var(--c-mauve-deep);
+        }
+
+        .wheel-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--c-blush);
+            border: 1.5px solid rgba(138, 110, 101, 0.3);
+            padding: 0.28rem 0.75rem 0.28rem 0.35rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--c-mauve);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(138, 110, 101, 0.08);
+        }
+        .wheel-wrap input[type="color"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 1.5px solid var(--c-mauve);
+            border-radius: 50%;
+            background: transparent;
+            cursor: pointer;
+            padding: 0;
+            overflow: hidden;
+        }
+        .wheel-wrap input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        .wheel-wrap input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+        }
+
+        .present-upload-box {
+            margin-top: 0.45rem;
+            background: rgba(247, 228, 225, 0.45);
+            border: 1.5px dashed rgba(138, 110, 101, 0.35);
+            border-radius: 20px;
+            padding: 0.85rem;
+            text-align: center;
+        }
+        .present-upload-box input[type="file"] {
+            width: 100%;
+            font-size: 0.78rem;
+            color: var(--c-mauve);
+            cursor: pointer;
+        }
+        .present-upload-box input[type="file"]::file-selector-button {
+            background: var(--c-mauve);
+            color: var(--c-porcelain);
+            border: 1.5px solid rgba(138, 110, 101, 0.3);
+            border-radius: 999px;
+            padding: 0.45rem 1rem;
+            margin-right: 0.65rem;
+            font-family: 'Fredoka', sans-serif !important;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .present-preview {
+            max-width: 100%;
+            max-height: 140px;
+            border-radius: 14px;
+            margin-top: 0.65rem;
+            display: none;
+            object-fit: cover;
+            border: 1.5px solid rgba(138, 110, 101, 0.2);
+        }
+
+        .note-badge {
+            display: inline-block;
+            background: var(--c-blush);
+            padding: 0.25rem 0.85rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        .read-present-img {
+            width: 100%;
+            max-height: 240px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 1.5px solid rgba(138, 110, 101, 0.25);
+            margin-bottom: 0.9rem;
+            display: none;
+        }
+        .note-body {
+            background: rgba(255,255,255,0.85);
+            border: 1px dashed rgba(138, 110, 101, 0.3);
+            border-radius: 20px;
+            padding: 1.1rem;
+            font-size: 0.96rem;
+            line-height: 1.65;
+            white-space: pre-wrap;
+            margin-bottom: 0.85rem;
+        }
+        .note-author {
+            text-align: right;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--c-rose);
+        }
+
+        .our-wish-item {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px dashed rgba(138, 110, 101, 0.3);
+            border-radius: 18px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+        .our-wish-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.45rem;
+            font-size: 0.76rem;
+            color: var(--c-rose);
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .tree-page { padding: 1.5rem 1rem 5.5rem; }
+            h1 { font-size: 1.95rem; }
+            .subtitle { font-size: 0.92rem; margin-bottom: 1.2rem; }
+            .tree-stage { height: 540px; margin: 1.4rem auto 0.75rem; }
+            .ornament { width: 36px; height: 36px; }
+            .present-box { width: 38px; height: 38px; }
+            .top-star { width: 58px; height: 58px; top: 8px; }
+            .picker-grid { grid-template-columns: repeat(2, 1fr); }
+            .modal-card { padding: 1.4rem 1.1rem; border-radius: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="global-header" class="site-header"></header>
+
+    <main class="tree-page">
+        <span class="badge">✿ gratitude &amp; holiday wish tree ✿</span>
+        <h1>hang a wish on our tree ♡</h1>
+        <p class="subtitle">
+            choose to hang a custom ornament on the branches or leave a picture present under the tree! tap any ornament or gift box to open it.
+        </p>
+
+        <button type="button" class="btn" id="openAddBtn">+ add to wish tree ♡</button>
+
+        <div class="tree-stage" id="treeStage">
+            <div class="top-star" id="topStarBtn" aria-label="our wishes">
+                <span class="star-hover-label">our wishes ★</span>
+                <svg viewBox="0 0 64 64" width="64" height="64">
+                    <path d="M32 4 L39.8 21.5 L59 23.6 L44.6 36.4 L48.7 55.2 L32 45.4 L15.3 55.2 L19.4 36.4 L5 23.6 L24.2 21.5 Z"
+                          fill="#F3C97A" stroke="#8A6E65" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <svg class="tree-svg" viewBox="0 0 500 620" preserveAspectRatio="xMidYMid meet">
+                <rect x="225" y="515" width="50" height="55" rx="8" fill="#8A6E65"/>
+                <path d="M195 555 L305 555 L292 605 C290 611 285 615 278 615 L222 615 C215 615 210 611 208 605 Z"
+                      fill="#F7E4E1" stroke="#8A6E65" stroke-width="2.5"/>
+
+                <path d="M250 265 C180 340 95 430 65 510 C60 523 70 532 85 532 L415 532 C430 532 440 523 435 510 C405 430 320 340 250 265 Z"
+                      fill="#B7C4B1" stroke="#8A6E65" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <path d="M250 155 C195 220 130 300 102 375 C97 387 107 396 121 396 L379 396 C393 396 403 387 398 375 C370 300 305 220 250 155 Z"
+                      fill="#C6D2C0" stroke="#8A6E65" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <path d="M250 58 C210 112 162 178 140 242 C136 254 145 262 158 262 L342 262 C355 262 364 254 360 242 C338 178 290 112 250 58 Z"
+                      fill="#D5DFD0" stroke="#8A6E65" stroke-width="2.5" stroke-linejoin="round"/>
+
+                <path d="M168 215 Q250 248 332 215" fill="none" stroke="#FFF6F0" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+                <path d="M132 345 Q250 385 368 345" fill="none" stroke="#FFF6F0" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+                <path d="M96 475 Q250 520 404 475"  fill="none" stroke="#FFF6F0" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/>
+            </svg>
+
+            <div class="ornaments-layer" id="ornamentsLayer"></div>
+            <div class="presents-layer" id="presentsLayer"></div>
+        </div>
+
+        <p class="tree-count" id="treeCount">loading wish tree... ♡</p>
+    </main>
+
+    <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+        <div class="modal-card">
+            <button type="button" class="modal-close" data-close="addModal" aria-label="close">×</button>
+            <h2 id="addModalTitle">add to wish tree ♡</h2>
+            <p class="modal-sub">choose an ornament for the branches or a present under the tree!</p>
+
+            <form id="ornamentForm" novalidate>
+                <div class="mode-switch" id="modeSwitch">
+                    <button type="button" class="mode-btn active" data-mode="ornament">✦ hang ornament</button>
+                    <button type="button" class="mode-btn" data-mode="present">🎁 leave present</button>
+                </div>
+
+                <div id="ornamentCustomBox">
+                    <div class="field">
+                        <label class="lbl">ornament design</label>
+                        <div class="picker-grid" id="ornamentStylePicker">
+                            <div class="style-opt active" data-style="bauble-classic">● classic</div>
+                            <div class="style-opt" data-style="bauble-stripe">◐ striped</div>
+                            <div class="style-opt" data-style="bauble-dots">◉ polka</div>
+                            <div class="style-opt" data-style="bauble-starburst">✦ swirl</div>
+                            <div class="style-opt" data-style="star">★ star</div>
+                            <div class="style-opt" data-style="heart">♥ heart</div>
+                            <div class="style-opt" data-style="ribbon">୨୧ bow</div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="lbl">ornament color</label>
+                        <div class="color-row" id="ornamentColorPicker">
+                            <div class="color-opt active" data-color="#F7E4E1" style="background:#F7E4E1;" title="blush"></div>
+                            <div class="color-opt" data-color="#9E7D7E" style="background:#9E7D7E;" title="antique rose"></div>
+                            <div class="color-opt" data-color="#FFF6F0" style="background:#FFF6F0;" title="cream"></div>
+                            <div class="color-opt" data-color="#F3C97A" style="background:#F3C97A;" title="warm gold"></div>
+                            <div class="color-opt" data-color="#D8E2DC" style="background:#D8E2DC;" title="soft sage"></div>
+                            <label class="wheel-wrap" title="custom color wheel">
+                                <input type="color" id="ornamentColorWheel" value="#D4A5A5">
+                                <span>wheel 🎨</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="presentCustomBox" style="display:none;">
+                    <div class="field">
+                        <label class="lbl">wrapping style</label>
+                        <div class="picker-grid" id="presentStylePicker" style="grid-template-columns: repeat(2, 1fr);">
+                            <div class="style-opt active" data-style="present-bow">🎀 classic bow</div>
+                            <div class="style-opt" data-style="present-dots">◉ polka wrap</div>
+                            <div class="style-opt" data-style="present-stripe">▤ striped wrap</div>
+                            <div class="style-opt" data-style="present-heart">♡ heart wrap</div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="lbl">box color</label>
+                        <div class="color-row" id="presentColorPicker">
+                            <div class="color-opt active" data-color="#F7E4E1" style="background:#F7E4E1;" title="blush"></div>
+                            <div class="color-opt" data-color="#9E7D7E" style="background:#9E7D7E;" title="antique rose"></div>
+                            <div class="color-opt" data-color="#F3C97A" style="background:#F3C97A;" title="warm gold"></div>
+                            <div class="color-opt" data-color="#D8E2DC" style="background:#D8E2DC;" title="soft sage"></div>
+                            <label class="wheel-wrap" title="custom box color wheel">
+                                <input type="color" id="presentColorWheel" value="#E8B4B8">
+                                <span>wheel 🎨</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label class="lbl" for="presentFile">picture inside present <span style="color: var(--c-rose);">(required 🎁)</span></label>
+                        <div class="present-upload-box">
+                            <input type="file" id="presentFile" accept="image/*">
+                            <img id="presentPreview" class="present-preview" alt="present preview">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="lbl" for="noteMessage">your wish or gratitude</label>
+                    <textarea id="noteMessage" maxlength="350" placeholder="i'm grateful for... / i wish for..."></textarea>
+                </div>
+
+                <div class="field">
+                    <label class="lbl" for="noteName">your name</label>
+                    <input type="text" id="noteName" maxlength="30" placeholder="your nickname">
+                    <label class="check-row">
+                        <input type="checkbox" id="isAnon"> post anonymously 🤫
+                    </label>
+                </div>
+
+                <button type="submit" class="btn" style="width:100%;" id="submitBtn">hang ornament ♡</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="readModal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <button type="button" class="modal-close" data-close="readModal" aria-label="close">×</button>
+            <div style="text-align:center;">
+                <span class="note-badge" id="readTag">✿ wish</span>
+            </div>
+            <img id="readPresentImg" class="read-present-img" alt="shared present">
+            <div class="note-body" id="readMessage"></div>
+            <div class="note-author" id="readAuthor"></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="ourWishesModal" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <button type="button" class="modal-close" data-close="ourWishesModal" aria-label="close">×</button>
+            <h2>our wishes ★</h2>
+            <p class="modal-sub">wishes for our community &amp; this season ♡</p>
+            <div id="ourWishesList"></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p data-i18n="global_footer_info">allnightthinkingofyou@gmail.com ❤︎⁠ located in yangon, myanmar</p>
+    </footer>
+
+   <script>
+      const OUR_WISHES = [
+            {
+                text: "merry xmas to everyone! chritmas has been an important period since my childhood, i hope everyone can have a warm and happy holiday! enjoy this feature in ANTY! and thank you for supporting us!",
+                author: "kairi",
+                role: "founder"
+            },
+            {
+                text: "thanks for da support, yall peak. merry xmas and happy newyear :)",
+                author: "kyal taryar",
+                role: "random dude lurking in our shop"
+            }
+        ];
+
+        const TREE_SLOTS = [
+            {x: 50, y: 26}, {x: 42, y: 33}, {x: 58, y: 34},
+            {x: 36, y: 43}, {x: 50, y: 42}, {x: 64, y: 44},
+            {x: 31, y: 52}, {x: 44, y: 51}, {x: 56, y: 52}, {x: 69, y: 53},
+            {x: 26, y: 62}, {x: 38, y: 61}, {x: 50, y: 63}, {x: 62, y: 61}, {x: 74, y: 63},
+            {x: 23, y: 71}, {x: 34, y: 72}, {x: 45, y: 71}, {x: 56, y: 72}, {x: 68, y: 71}, {x: 77, y: 72}
+        ];
+
+        const PRESENT_SLOTS = [
+            {x: 24, y: 92}, {x: 32, y: 93}, {x: 68, y: 93}, {x: 76, y: 92},
+            {x: 16, y: 92}, {x: 84, y: 92}, {x: 39, y: 93}, {x: 61, y: 93}
+        ];
+
+        function getOrnamentSVG(style, color) {
+            const stroke = "#8A6E65";
+            if (style === "star") {
+                return `<svg viewBox="0 0 48 48">
+                    <line x1="24" y1="0" x2="24" y2="8" stroke="${stroke}" stroke-width="2"/>
+                    <path d="M24 7 L29.5 18.5 L42 20 L32.8 28.8 L35.2 41 L24 35 L12.8 41 L15.2 28.8 L6 20 L18.5 18.5 Z"
+                          fill="${color}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+                </svg>`;
+            }
+            if (style === "heart") {
+                return `<svg viewBox="0 0 48 48">
+                    <line x1="24" y1="0" x2="24" y2="10" stroke="${stroke}" stroke-width="2"/>
+                    <path d="M24 41 C24 41 7 30 7 18.5 C7 13 11.2 9 16.5 9 C20 9 22.8 11 24 13.5 C25.2 11 28 9 31.5 9 C36.8 9 41 13 41 18.5 C41 30 24 41 24 41 Z"
+                          fill="${color}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+                </svg>`;
+            }
+            if (style === "ribbon") {
+                return `<svg viewBox="0 0 48 48">
+                    <path d="M24 22 C16 12 6 14 8 23 C9 29 18 26 24 22 Z" fill="${color}" stroke="${stroke}" stroke-width="2"/>
+                    <path d="M24 22 C32 12 42 14 40 23 C39 29 30 26 24 22 Z" fill="${color}" stroke="${stroke}" stroke-width="2"/>
+                    <path d="M22 24 L15 40 M26 24 L33 40" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="24" cy="22" r="4" fill="${color}" stroke="${stroke}" stroke-width="2"/>
+                </svg>`;
+            }
+
+            let pattern = "";
+            if (style === "bauble-stripe") {
+                pattern = `
+                    <path d="M11 22 Q24 27 37 22" fill="none" stroke="${stroke}" stroke-width="2"/>
+                    <path d="M11 32 Q24 37 37 32" fill="none" stroke="${stroke}" stroke-width="2"/>
+                `;
+            } else if (style === "bauble-dots") {
+                pattern = `
+                    <circle cx="19" cy="24" r="2.2" fill="${stroke}" opacity="0.65"/>
+                    <circle cx="29" cy="24" r="2.2" fill="${stroke}" opacity="0.65"/>
+                    <circle cx="24" cy="31" r="2.2" fill="${stroke}" opacity="0.65"/>
+                `;
+            } else if (style === "bauble-starburst") {
+                pattern = `
+                    <path d="M24 20 L25.8 25.2 L31 27 L25.8 28.8 L24 34 L22.2 28.8 L17 27 L22.2 25.2 Z"
+                          fill="#FFF6F0" stroke="${stroke}" stroke-width="1.3"/>
+                `;
+            }
+
+            return `<svg viewBox="0 0 48 48">
+                <line x1="24" y1="0" x2="24" y2="9" stroke="${stroke}" stroke-width="2"/>
+                <rect x="20" y="8" width="8" height="5" rx="2" fill="#E6B86A" stroke="${stroke}" stroke-width="1.8"/>
+                <circle cx="24" cy="27" r="15" fill="${color}" stroke="${stroke}" stroke-width="2"/>
+                ${pattern}
+                <path d="M17 19 A8 8 0 0 1 23 16.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+            </svg>`;
+        }
+
+        function getPresentSVG(style, color) {
+            const stroke = "#8A6E65";
+            let wrapDetail = "";
+            if (style === "present-dots") {
+                wrapDetail = `
+                    <circle cx="13" cy="25" r="1.8" fill="#FFF6F0" opacity="0.85"/>
+                    <circle cx="16" cy="35" r="1.8" fill="#FFF6F0" opacity="0.85"/>
+                    <circle cx="32" cy="25" r="1.8" fill="#FFF6F0" opacity="0.85"/>
+                    <circle cx="35" cy="35" r="1.8" fill="#FFF6F0" opacity="0.85"/>
+                `;
+            } else if (style === "present-stripe") {
+                wrapDetail = `
+                    <line x1="8" y1="26" x2="40" y2="26" stroke="#FFF6F0" stroke-width="2" opacity="0.75"/>
+                    <line x1="8" y1="34" x2="40" y2="34" stroke="#FFF6F0" stroke-width="2" opacity="0.75"/>
+                `;
+            } else if (style === "present-heart") {
+                wrapDetail = `
+                    <path d="M14 31 C14 31 10.5 28.5 10.5 26.2 C10.5 25 11.4 24.2 12.5 24.2 C13.2 24.2 13.8 24.6 14 25.1 C14.2 24.6 14.8 24.2 15.5 24.2 C16.6 24.2 17.5 25 17.5 26.2 C17.5 28.5 14 31 14 31 Z"
+                          fill="#FFF6F0" stroke="${stroke}" stroke-width="1.1"/>
+                `;
+            }
+
+            return `<svg viewBox="0 0 48 48" width="46" height="46">
+                <rect x="7" y="17" width="34" height="25" rx="5" fill="${color}" stroke="${stroke}" stroke-width="2"/>
+                ${wrapDetail}
+                <rect x="5" y="12" width="38" height="7" rx="3.5" fill="${color}" stroke="${stroke}" stroke-width="2"/>
+                <rect x="21.5" y="12" width="5" height="30" fill="#FFF6F0" stroke="${stroke}" stroke-width="1.5"/>
+                <path d="M24 12 C18 4 11 7 14 12 Z" fill="#FFF6F0" stroke="${stroke}" stroke-width="1.6"/>
+                <path d="M24 12 C30 4 37 7 34 12 Z" fill="#FFF6F0" stroke="${stroke}" stroke-width="1.6"/>
+            </svg>`;
+        }
+
+        let currentMode = "ornament";
+        let ornamentStyle = "bauble-classic";
+        let ornamentColor = "#F7E4E1";
+        let presentStyle = "present-bow";
+        let presentColor = "#F7E4E1";
+
+        const ornamentCustomBox = document.getElementById("ornamentCustomBox");
+        const presentCustomBox = document.getElementById("presentCustomBox");
+        const submitBtn = document.getElementById("submitBtn");
+        const presentFile = document.getElementById("presentFile");
+        const presentPreview = document.getElementById("presentPreview");
+        const anonCheck = document.getElementById("isAnon");
+        const nameInput = document.getElementById("noteName");
+        const noteMessage = document.getElementById("noteMessage");
+
+        function setMode(mode) {
+            currentMode = mode;
+            document.querySelectorAll("#modeSwitch .mode-btn").forEach(b => {
+                b.classList.toggle("active", b.dataset.mode === mode);
+            });
+
+            if (mode === "ornament") {
+                ornamentCustomBox.style.display = "block";
+                presentCustomBox.style.display = "none";
+                presentFile.required = false;
+                submitBtn.textContent = "hang ornament ♡";
+            } else {
+                ornamentCustomBox.style.display = "none";
+                presentCustomBox.style.display = "block";
+                presentFile.required = false;
+                submitBtn.textContent = "leave present under tree 🎁";
+            }
+        }
+
+        function resetAddForm() {
+            noteMessage.value = "";
+            nameInput.value = "";
+            nameInput.disabled = false;
+            anonCheck.checked = false;
+            presentFile.value = "";
+            presentPreview.src = "";
+            presentPreview.style.display = "none";
+            setMode("ornament");
+        }
+
+        document.querySelectorAll("#modeSwitch .mode-btn").forEach(btn => {
+            btn.addEventListener("click", () => setMode(btn.dataset.mode));
+        });
+
+        document.querySelectorAll("#ornamentStylePicker .style-opt").forEach(el => {
+            el.addEventListener("click", () => {
+                document.querySelectorAll("#ornamentStylePicker .style-opt").forEach(x => x.classList.remove("active"));
+                el.classList.add("active");
+                ornamentStyle = el.dataset.style;
+            });
+        });
+        document.querySelectorAll("#ornamentColorPicker .color-opt").forEach(el => {
+            el.addEventListener("click", () => {
+                document.querySelectorAll("#ornamentColorPicker .color-opt").forEach(x => x.classList.remove("active"));
+                el.classList.add("active");
+                ornamentColor = el.dataset.color;
+            });
+        });
+        document.getElementById("ornamentColorWheel").addEventListener("input", (e) => {
+            document.querySelectorAll("#ornamentColorPicker .color-opt").forEach(x => x.classList.remove("active"));
+            ornamentColor = e.target.value;
+        });
+
+        document.querySelectorAll("#presentStylePicker .style-opt").forEach(el => {
+            el.addEventListener("click", () => {
+                document.querySelectorAll("#presentStylePicker .style-opt").forEach(x => x.classList.remove("active"));
+                el.classList.add("active");
+                presentStyle = el.dataset.style;
+            });
+        });
+        document.querySelectorAll("#presentColorPicker .color-opt").forEach(el => {
+            el.addEventListener("click", () => {
+                document.querySelectorAll("#presentColorPicker .color-opt").forEach(x => x.classList.remove("active"));
+                el.classList.add("active");
+                presentColor = el.dataset.color;
+            });
+        });
+        document.getElementById("presentColorWheel").addEventListener("input", (e) => {
+            document.querySelectorAll("#presentColorPicker .color-opt").forEach(x => x.classList.remove("active"));
+            presentColor = e.target.value;
+        });
+
+        presentFile.addEventListener("change", () => {
+            const file = presentFile.files && presentFile.files[0];
+            if (!file) {
+                presentPreview.src = "";
+                presentPreview.style.display = "none";
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = ev => {
+                presentPreview.src = ev.target.result;
+                presentPreview.style.display = "block";
+            };
+            reader.readAsDataURL(file);
+        });
+
+        anonCheck.addEventListener("change", () => {
+            nameInput.disabled = anonCheck.checked;
+            if (anonCheck.checked) nameInput.value = "";
+        });
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add("open");
+            document.body.style.overflow = "hidden";
+        }
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove("open");
+            if (!document.querySelector(".modal-backdrop.open")) {
+                document.body.style.overflow = "";
+            }
+        }
+
+        document.querySelectorAll("[data-close]").forEach(btn => {
+            btn.addEventListener("click", () => closeModal(btn.dataset.close));
+        });
+        document.querySelectorAll(".modal-backdrop").forEach(bg => {
+            bg.addEventListener("click", e => {
+                if (e.target === bg) closeModal(bg.id);
+            });
+        });
+        document.getElementById("openAddBtn").addEventListener("click", () => openModal("addModal"));
+
+        function showNoteModal(tag, message, author, presentUrl) {
+            document.getElementById("readTag").textContent = tag;
+            document.getElementById("readMessage").textContent = message;
+            document.getElementById("readAuthor").textContent = author;
+
+            const imgEl = document.getElementById("readPresentImg");
+            if (presentUrl) {
+                imgEl.src = presentUrl;
+                imgEl.style.display = "block";
+            } else {
+                imgEl.style.display = "none";
+                imgEl.src = "";
+            }
+            openModal("readModal");
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+        }
+
+        function renderTreeItems(list) {
+            const layer = document.getElementById("ornamentsLayer");
+            const presentsLayer = document.getElementById("presentsLayer");
+            layer.innerHTML = "";
+            presentsLayer.innerHTML = "";
+
+            let ornamentCount = 0;
+            let presentCount = 0;
+
+            list.forEach((item) => {
+                const displayName = item.is_anonymous || !item.author_name ? "anonymous ♡" : item.author_name;
+                const isPresent = item.entry_type === "present" || (!item.entry_type && !!item.present_url);
+
+                if (isPresent) {
+                    const pSlot = PRESENT_SLOTS[presentCount % PRESENT_SLOTS.length];
+                    const rowShift = Math.floor(presentCount / PRESENT_SLOTS.length) * 3.5;
+                    presentCount++;
+
+                    const pEl = document.createElement("div");
+                    pEl.className = "present-box";
+                    pEl.style.left = pSlot.x + "%";
+                    pEl.style.top = Math.min(95, pSlot.y - rowShift) + "%";
+                    pEl.innerHTML = `
+                        <span class="p-tip">🎁 ${escapeHtml(displayName)}</span>
+                        ${getPresentSVG(item.shape || "present-bow", item.color || "#F7E4E1")}
+                    `;
+                    pEl.addEventListener("click", () => {
+                        showNoteModal(
+                            "🎁 present under the wish tree",
+                            item.message,
+                            "— " + displayName,
+                            item.present_url || null
+                        );
+                    });
+                    presentsLayer.appendChild(pEl);
+                } else {
+                    let pos = TREE_SLOTS[ornamentCount];
+                    if (!pos) {
+                        const y = 26 + ((ornamentCount * 17) % 52);
+                        const spread = (y - 18) * 0.44;
+                        const offset = (((ornamentCount * 37) % 100) / 100 - 0.5) * 2 * spread;
+                        pos = { x: 50 + offset, y };
+                    }
+                    ornamentCount++;
+
+                    const el = document.createElement("div");
+                    el.className = "ornament";
+                    el.style.left = pos.x + "%";
+                    el.style.top = pos.y + "%";
+                    el.innerHTML = `
+                        <span class="o-tip">${escapeHtml(displayName)}</span>
+                        ${getOrnamentSVG(item.shape || "bauble-classic", item.color || "#F7E4E1")}
+                    `;
+                    el.addEventListener("click", () => {
+                        showNoteModal(
+                            "✿ wish & gratitude ornament",
+                            item.message,
+                            "— " + displayName,
+                            null
+                        );
+                    });
+                    layer.appendChild(el);
+                }
+            });
+
+            document.getElementById("treeCount").textContent =
+                `${ornamentCount} ornament${ornamentCount === 1 ? "" : "s"} & ${presentCount} present${presentCount === 1 ? "" : "s"} on the wish tree ♡`;
+        }
+
+        function getClient() {
+            return window.supabaseClient || window._supabase || (typeof sb !== "undefined" ? sb : null);
+        }
+
+        // Compresses photo locally so it saves cleanly through the working DB endpoint on Myanmar networks
+        function fileToCompressedDataUrl(file, maxSide = 720, quality = 0.65) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = () => reject(new Error("could not read image file"));
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onerror = () => reject(new Error("invalid image file"));
+                    img.onload = () => {
+                        let { width, height } = img;
+                        if (width > maxSide || height > maxSide) {
+                            if (width > height) {
+                                height = Math.round((height * maxSide) / width);
+                                width = maxSide;
+                            } else {
+                                width = Math.round((width * maxSide) / height);
+                                height = maxSide;
+                            }
+                        }
+
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+                        resolve(dataUrl);
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function loadItems() {
+            const client = getClient();
+            if (!client) {
+                renderTreeItems([{
+                    entry_type: "ornament",
+                    author_name: "kairi",
+                    is_anonymous: false,
+                    shape: "bauble-dots",
+                    color: "#F7E4E1",
+                    message: "hang a custom ornament or leave a picture present under the tree ♡"
+                }]);
+                return;
+            }
+
+            try {
+                const { data, error } = await client
+                    .from("tree_ornaments")
+                    .select("*")
+                    .order("created_at", { ascending: true });
+
+                if (!error && data) {
+                    renderTreeItems(data);
+                }
+            } catch (err) {
+                console.warn("Could not load wish tree items:", err);
+                document.getElementById("treeCount").textContent = "couldn't load wish tree right now ♡";
+            }
+        }
+
+        document.getElementById("ornamentForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const message = noteMessage.value.trim();
+            if (!message) {
+                alert("please write a wish or gratitude message first! ♡");
+                noteMessage.focus();
+                return;
+            }
+
+            const selectedFile = presentFile.files && presentFile.files[0];
+            if (currentMode === "present" && !selectedFile) {
+                alert("please choose a picture to put inside your present! 🎁");
+                return;
+            }
+
+            const client = getClient();
+            if (!client) {
+                alert("connection unavailable right now ♡");
+                return;
+            }
+
+            const is_anonymous = anonCheck.checked;
+            const author_name = is_anonymous ? "anonymous" : (nameInput.value.trim() || "anonymous");
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = "saving... ♡";
+
+            let present_url = null;
+
+            try {
+                if (currentMode === "present" && selectedFile) {
+                    present_url = await fileToCompressedDataUrl(selectedFile, 720, 0.65);
+                }
+
+                const chosenStyle = currentMode === "present" ? presentStyle : ornamentStyle;
+                const chosenColor = currentMode === "present" ? presentColor : ornamentColor;
+
+                const { error } = await client.from("tree_ornaments").insert([{
+                    entry_type: currentMode,
+                    author_name,
+                    is_anonymous,
+                    shape: chosenStyle,
+                    color: chosenColor,
+                    message,
+                    present_url
+                }]);
+
+                if (error) {
+                    alert("couldn't post right now: " + error.message);
+                } else {
+                    resetAddForm();
+                    closeModal("addModal");
+                    await loadItems();
+                }
+            } catch (err) {
+                alert("couldn't save right now: " + (err && err.message ? err.message : err));
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = currentMode === "present" ? "leave present under tree 🎁" : "hang ornament ♡";
+            }
+        });
+
+ function renderOurWishes() {
+            const container = document.getElementById("ourWishesList");
+            if (!OUR_WISHES.length) {
+                container.innerHTML = `<p style="text-align:center; font-size:0.86rem; opacity:0.75;">no wishes written yet ♡</p>`;
+                return;
+            }
+
+            container.innerHTML = OUR_WISHES.map(wish => `
+                <div class="our-wish-item">
+                    <div>${escapeHtml(wish.text)}</div>
+                    <div class="our-wish-meta">
+                        <span>★ ${escapeHtml(wish.author)}</span>
+                        <span style="opacity: 0.85;">${escapeHtml(wish.role)}</span>
+                    </div>
+                </div>
+            `).join("");
+        }
+        
+        document.getElementById("topStarBtn").addEventListener("click", () => {
+            renderOurWishes();
+            openModal("ourWishesModal");
+        });
+
+        loadItems();
+    </script>
+</body>
+</html>

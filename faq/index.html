@@ -1,0 +1,1293 @@
+<!--
+╭──────────────────────────────────────────────────────────────╮
+│                                                              │
+│       🍓        (\_/)         🍦         (\_/)       🍫       │
+│                (｡ᵔ ᵕ ᵔ｡)               (｡•ᴗ•｡)                │
+│                 /づ♡                  ♡⊂\                   │
+│                                                              │
+│       ╭───╮  ╭───╮  ╭───╮  ╭───╮  ╭───╮                     │
+│       │ B │  │ U │  │ N │  │ N │  │ Y │                     │
+│       ╰───╯  ╰───╯  ╰───╯  ╰───╯  ╰───╯                     │
+│                                                              │
+│             B U N N Y - F L A V O U R E D                    │
+│                   I C E C R E A M                            │
+│                                                              │
+│               ♡  a duo sweeter than ever  ♡                  │
+│                                                              │
+│             🍓  K A I R I  ×  Z Y I C H E N  🍫              │
+│                                                              │
+│                  strawberry · vanilla · choco                │
+│                                                              │
+│             ૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა  made with love ♡                 │
+│                                                              │
+╰──────────────────────────────────────────────────────────────╯
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="page_title_faq">all night thinking of you ♡ frequently asked questions</title>
+
+    <link rel="icon" type="image/png" href="/LOGO.png">
+    <link rel="shortcut icon" type="image/png" href="/LOGO.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/supabase-client.js"></script>
+    <script src="/lang-switch.js"></script>
+    <script src="/site-header.js"></script>
+
+    <style>
+        :root {
+            --porcelain: var(--bg-porcelain, #FFF6F0);
+            --cream: #FFFAF2;
+            --blush: #F1DCD9;
+            --blush-soft: #F7E4E1;
+            --blush-deep: #E8C5C2;
+            --mauve: var(--type-dusty-mauve, #90766D);
+            --mauve-dark: #6D554E;
+            --rose: var(--accent-antique-rose, #9E7D7E);
+            --ink: #533F3A;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body, button, input, select, textarea, h1, h2, h3, p, span, a {
+            font-family: 'Fredoka', sans-serif !important;
+        }
+
+        body {
+            background-color: var(--porcelain);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(241, 220, 217, 0.72) 0%, transparent 40%),
+                radial-gradient(circle at 88% 18%, rgba(247, 228, 225, 0.62) 0%, transparent 44%),
+                radial-gradient(circle at 50% 85%, rgba(241, 220, 217, 0.35) 0%, transparent 48%);
+            color: var(--mauve);
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .main-container {
+            max-width: 1040px;
+            width: 100%;
+            margin: 0 auto 4.5rem auto;
+            padding: 2rem 1.5rem 0;
+            box-sizing: border-box;
+        }
+
+        .washi-tape {
+            position: absolute;
+            height: 20px;
+            width: 78px;
+            background: repeating-linear-gradient(
+                -45deg,
+                rgba(241, 220, 217, 0.92) 0px,
+                rgba(241, 220, 217, 0.92) 7px,
+                rgba(255, 250, 242, 0.85) 7px,
+                rgba(255, 250, 242, 0.85) 14px
+            );
+            border-top: 1px dashed rgba(144, 118, 109, 0.45);
+            border-bottom: 1px dashed rgba(144, 118, 109, 0.45);
+            box-shadow: 0 3px 8px rgba(144, 118, 109, 0.12);
+            pointer-events: none;
+            z-index: 4;
+            border-radius: 3px;
+        }
+
+        /* Compact Scrapbook Hero + Live Search */
+        .faq-hero-frame {
+            position: relative;
+            background: linear-gradient(155deg, rgba(255, 250, 242, 0.96) 0%, rgba(247, 228, 225, 0.78) 100%);
+            border: 1.5px solid rgba(144, 118, 109, 0.28);
+            border-radius: 26px;
+            padding: 1.35rem 1.7rem;
+            margin-bottom: 1.35rem;
+            box-shadow: 0 12px 28px rgba(144, 118, 109, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .faq-hero-frame::before {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 1px dashed rgba(144, 118, 109, 0.28);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+
+        .faq-hero-left {
+            position: relative;
+            z-index: 2;
+            max-width: 520px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--cream);
+            color: var(--ink);
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            padding: 0.26rem 0.85rem;
+            border-radius: 999px;
+            border: 1.5px dashed rgba(144, 118, 109, 0.45);
+            margin-bottom: 0.45rem;
+        }
+
+        .editorial-title {
+            font-weight: 700 !important;
+            font-size: 1.85rem;
+            line-height: 1.12;
+            color: var(--ink);
+            margin: 0 0 0.25rem 0;
+        }
+
+        .editorial-title::before {
+            display: none !important;
+        }
+
+        .faq-subtext {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--mauve);
+            line-height: 1.4;
+        }
+
+        .faq-search-box {
+            position: relative;
+            z-index: 2;
+            flex: 1 1 260px;
+            max-width: 340px;
+        }
+
+        .faq-search-input {
+            width: 100%;
+            box-sizing: border-box;
+            background: var(--cream) !important;
+            border: 1.5px solid rgba(144, 118, 109, 0.38) !important;
+            border-radius: 999px !important;
+            padding: 0.68rem 2.4rem 0.68rem 1.1rem !important;
+            font-size: 0.86rem;
+            color: var(--ink);
+            outline: none;
+            box-shadow: 0 4px 12px rgba(144, 118, 109, 0.06);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .faq-search-input:focus {
+            background: #FFFFFF !important;
+            border-color: var(--mauve) !important;
+            box-shadow: 0 0 0 4px rgba(241, 220, 217, 0.75);
+        }
+
+        .faq-search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--blush-soft);
+            border: 1px solid rgba(144, 118, 109, 0.3);
+            color: var(--ink);
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            font-size: 0.7rem;
+            line-height: 1;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .faq-search-clear.visible {
+            display: inline-flex;
+        }
+
+        .hero-stamp-deco {
+            position: absolute;
+            top: -14px;
+            right: 18px;
+            z-index: 3;
+            pointer-events: none;
+            animation: bob 5.5s ease-in-out infinite;
+            filter: drop-shadow(0 6px 10px rgba(109, 85, 78, 0.15));
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0) rotate(6deg); }
+            50% { transform: translateY(-6px) rotate(-4deg); }
+        }
+
+        /* Binder Folder Tabs Bar */
+        .binder-tabs-bar {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.45rem;
+            padding: 0 0.9rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            position: relative;
+            z-index: 5;
+        }
+
+        .binder-tabs-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .binder-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--blush-soft);
+            border: 1.5px solid rgba(144, 118, 109, 0.28);
+            border-bottom: none;
+            border-radius: 18px 18px 0 0;
+            padding: 0.62rem 1.15rem;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--mauve);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+        }
+
+        .binder-tab:hover {
+            background: var(--blush);
+            color: var(--ink);
+            transform: translateY(-2px);
+        }
+
+        .binder-tab.active {
+            background: var(--cream);
+            color: var(--ink);
+            border-color: rgba(144, 118, 109, 0.35);
+            padding-bottom: 0.75rem;
+            margin-bottom: -1.5px;
+            box-shadow: 0 -4px 12px rgba(144, 118, 109, 0.06);
+        }
+
+        .tab-count {
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: rgba(144, 118, 109, 0.14);
+            color: var(--ink);
+            padding: 0.12rem 0.48rem;
+            border-radius: 999px;
+        }
+
+        .binder-tab.active .tab-count {
+            background: var(--mauve);
+            color: var(--cream);
+        }
+
+        /* Main Binder Sheet Container */
+        .binder-sheet {
+            position: relative;
+            background: var(--cream);
+            border: 1.5px solid rgba(144, 118, 109, 0.32);
+            border-radius: 28px;
+            padding: 1.85rem 1.85rem 2.1rem;
+            box-shadow: 0 18px 40px rgba(109, 85, 78, 0.08);
+        }
+
+        .faq-category-panel {
+            display: none;
+            animation: panelFade 0.24s ease;
+        }
+
+        .faq-category-panel.is-visible {
+            display: block;
+        }
+
+        .binder-sheet.show-all .faq-category-panel {
+            display: block;
+            margin-bottom: 2.4rem;
+            padding-bottom: 2.2rem;
+            border-bottom: 1.5px dashed var(--blush-deep);
+        }
+
+        .binder-sheet.show-all .faq-category-panel:last-of-type {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Category Showcase Header inside Binder */
+        .category-showcase-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.2rem;
+            background: linear-gradient(135deg, var(--porcelain) 0%, var(--blush-soft) 100%);
+            border: 1.5px dashed rgba(144, 118, 109, 0.38);
+            border-radius: 22px;
+            padding: 1.05rem 1.35rem;
+            margin-bottom: 1.4rem;
+            flex-wrap: wrap;
+        }
+
+        .category-showcase-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            max-width: 540px;
+        }
+
+        .category-kicker {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--rose);
+        }
+
+        .category-title {
+            font-weight: 700;
+            font-size: 1.42rem;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .category-actions-row {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-top: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .mini-action-btn {
+            background: var(--cream);
+            border: 1px solid rgba(144, 118, 109, 0.38);
+            color: var(--ink);
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.28rem 0.78rem;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.18s ease;
+        }
+
+        .mini-action-btn:hover {
+            background: var(--blush);
+            transform: translateY(-1px);
+        }
+
+        .category-showcase-media {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 240px;
+        }
+
+        .category-showcase-media img {
+            max-height: 115px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 14px;
+            display: block;
+        }
+
+        /* 2-Column Masonry-Style Q&A Grid */
+        .faq-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.95rem;
+            align-items: start;
+        }
+
+        .faq-card-item {
+            background: var(--porcelain);
+            border: 1.5px solid rgba(144, 118, 109, 0.26);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .faq-card-item:hover {
+            border-color: rgba(144, 118, 109, 0.5);
+            box-shadow: 0 8px 20px rgba(144, 118, 109, 0.08);
+        }
+
+        .faq-card-item[open] {
+            background: #FFFFFF;
+            border-color: var(--mauve);
+            box-shadow: 0 10px 24px rgba(109, 85, 78, 0.1);
+        }
+
+        .faq-card-item.full-span {
+            grid-column: 1 / -1;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--ink);
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.95rem 1.1rem;
+            user-select: none;
+            list-style: none;
+            line-height: 1.4;
+        }
+
+        .faq-question::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-q-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .faq-q-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--blush-soft);
+            border: 1px solid rgba(144, 118, 109, 0.35);
+            color: var(--ink);
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-top: 1px;
+            flex-shrink: 0;
+        }
+
+        .faq-card-item[open] .faq-q-badge {
+            background: var(--mauve);
+            color: var(--cream);
+            border-color: var(--mauve);
+        }
+
+        .faq-arrow {
+            font-size: 0.75rem;
+            color: var(--rose);
+            background: var(--cream);
+            border: 1px solid rgba(144, 118, 109, 0.25);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        details[open] .faq-arrow {
+            transform: rotate(180deg);
+            background: var(--blush-soft);
+            color: var(--ink);
+        }
+
+        .faq-answer-body {
+            border-top: 1.5px dashed var(--blush-deep);
+            padding: 0.95rem 1.15rem 1.1rem;
+            font-size: 0.89rem;
+            color: var(--mauve-dark);
+            line-height: 1.62;
+        }
+
+        .faq-answer-body p {
+            margin: 0;
+        }
+
+        /* Step Images & Map Grid inside Shipping Cards */
+        .step-media-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+            margin-top: 0.9rem;
+        }
+
+        .step-media-card {
+            background: var(--porcelain);
+            border: 1.5px dashed rgba(144, 118, 109, 0.35);
+            border-radius: 16px;
+            padding: 0.55rem;
+            text-align: center;
+        }
+
+        .step-media-card img {
+            width: 100%;
+            max-height: 260px;
+            object-fit: contain;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .pickup-split-box {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 1rem;
+            align-items: stretch;
+            margin-top: 0.9rem;
+        }
+
+        .address-quote {
+            margin: 0;
+            padding: 1rem 1.1rem;
+            background: linear-gradient(145deg, var(--blush-soft) 0%, var(--porcelain) 100%);
+            border: 1.5px dashed var(--mauve);
+            border-radius: 18px;
+            font-size: 0.88rem;
+            color: var(--ink);
+            line-height: 1.55;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .address-quote strong {
+            color: var(--mauve-dark);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .map-container {
+            width: 100%;
+            min-height: 220px;
+            border: 1.5px solid rgba(144, 118, 109, 0.35);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 220px;
+            border: 0;
+            display: block;
+        }
+
+        /* Empty Search State */
+        .faq-empty-state {
+            display: none;
+            text-align: center;
+            padding: 2.2rem 1rem;
+            background: var(--porcelain);
+            border: 1.5px dashed rgba(144, 118, 109, 0.35);
+            border-radius: 22px;
+            color: var(--mauve);
+            font-size: 0.92rem;
+        }
+
+        .faq-empty-state.visible {
+            display: block;
+        }
+
+        /* Bottom Help Strip */
+        .contact-cta-strip {
+            margin-top: 1.8rem;
+            background: linear-gradient(135deg, var(--blush-soft) 0%, var(--blush) 100%);
+            border: 1.5px dashed var(--mauve);
+            border-radius: 24px;
+            padding: 1.25rem 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-cta-text strong {
+            display: block;
+            font-size: 1rem;
+            color: var(--ink);
+        }
+
+        .contact-cta-text span {
+            font-size: 0.82rem;
+            color: var(--mauve-dark);
+        }
+
+        .contact-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--mauve);
+            border: 1.5px solid var(--mauve);
+            color: var(--cream);
+            padding: 0.68rem 1.5rem;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 999px;
+            box-shadow: 0 4px 0 var(--blush-deep);
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .contact-cta-btn:hover {
+            background: var(--mauve-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Floating SFX Toggle Pill */
+        .sfx-pill {
+            position: fixed;
+            left: 16px;
+            bottom: 20px;
+            z-index: 9997;
+            background: rgba(255, 250, 242, 0.95);
+            backdrop-filter: blur(8px);
+            color: var(--ink);
+            border: 1.5px solid rgba(144, 118, 109, 0.45);
+            border-radius: 999px;
+            padding: 0.4rem 0.88rem;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(109, 85, 78, 0.14);
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+
+        .sfx-pill:hover {
+            transform: translateY(-2px);
+            background: var(--blush-soft);
+        }
+
+        .site-footer {
+            background-color: var(--mauve);
+            padding: 18px 10px;
+            border-top: 1.5px solid var(--mauve);
+            font-size: 12px;
+            text-align: center;
+            position: relative;
+            z-index: 100;
+        }
+
+        .site-footer p {
+            color: var(--blush) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 12px !important;
+        }
+
+        @media (max-width: 780px) {
+            .faq-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .pickup-split-box,
+            .step-media-grid {
+                grid-template-columns: 1fr;
+            }
+            .faq-hero-frame {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                padding: 1.3rem 1.15rem;
+            }
+            .faq-search-box {
+                max-width: 100%;
+            }
+            .binder-tabs-bar {
+                padding: 0 0.35rem;
+                gap: 0.3rem;
+            }
+            .binder-tab {
+                padding: 0.52rem 0.85rem;
+                font-size: 0.78rem;
+            }
+            .binder-sheet {
+                padding: 1.35rem 1.1rem 1.6rem;
+                border-radius: 22px;
+            }
+            .editorial-title {
+                font-size: 1.6rem;
+            }
+            .contact-cta-strip {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-stamp-deco { animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="global-header" class="site-header"></header>
+
+    <main class="main-container">
+
+        <!-- Compact Scrapbook Hero + Live Search -->
+        <section class="faq-hero-frame fade-up delay-1">
+            <span class="washi-tape" style="top: -7px; left: 28px; transform: rotate(-11deg);"></span>
+            <span class="washi-tape" style="bottom: -7px; right: 36px; transform: rotate(9deg);"></span>
+
+            <span class="hero-stamp-deco" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="27" fill="#FFFAF2" stroke="#90766D" stroke-width="2" stroke-dasharray="3.5 2.5"/>
+                    <circle cx="32" cy="32" r="21" fill="#F7E4E1" stroke="#90766D" stroke-width="1.5"/>
+                    <text x="32" y="25" text-anchor="middle" font-size="7.5" font-weight="700" fill="#533F3A" letter-spacing="0.8">HELP</text>
+                    <text x="32" y="42" text-anchor="middle" font-size="7" font-weight="600" fill="#90766D">GUIDE ♡</text>
+                </svg>
+            </span>
+
+            <div class="faq-hero-left">
+                <span class="hero-badge">✿ customer handbook • proxy guide ✿</span>
+                <h1 class="editorial-title" data-i18n="faq_main_title">frequently asked questions</h1>
+                <p class="faq-subtext" data-i18n="faq_main_subtitle">everything you need to know about your orders (˶ᵔ ᵕ ᵔ˶)</p>
+            </div>
+
+            <div class="faq-search-box">
+                <input type="text" id="faqSearchInput" class="faq-search-input" placeholder="search a question or keyword... ✦" aria-label="Search frequently asked questions">
+                <button type="button" id="faqSearchClear" class="faq-search-clear" aria-label="Clear search">✕</button>
+            </div>
+        </section>
+
+        <!-- Folder Binder Tabs -->
+        <div class="binder-tabs-bar fade-up delay-2" role="tablist" aria-label="FAQ Categories">
+            <button type="button" class="binder-tab active sfx-soft" role="tab" aria-selected="true" data-tab="about">
+                <span>♡</span>
+                <span data-i18n="faq_aboutus">about us</span>
+                <span class="tab-count">3</span>
+            </button>
+            <button type="button" class="binder-tab sfx-soft" role="tab" aria-selected="false" data-tab="general">
+                <span>✦</span>
+                <span data-i18n="faq_general">general</span>
+                <span class="tab-count">4</span>
+            </button>
+            <button type="button" class="binder-tab sfx-soft" role="tab" aria-selected="false" data-tab="shipping">
+                <span>✈</span>
+                <span data-i18n="faq_shipping">shipping</span>
+                <span class="tab-count">5</span>
+            </button>
+            <button type="button" class="binder-tab sfx-soft" role="tab" aria-selected="false" data-tab="payment">
+                <span>♡</span>
+                <span data-i18n="faq_payment">payment</span>
+                <span class="tab-count">3</span>
+            </button>
+            <button type="button" class="binder-tab sfx-soft" role="tab" aria-selected="false" data-tab="cancel">
+                <span>✿</span>
+                <span data-i18n="faq_cancel">cancellation</span>
+                <span class="tab-count">3</span>
+            </button>
+            <button type="button" class="binder-tab sfx-soft" role="tab" aria-selected="false" data-tab="all">
+                <span>view all</span>
+                <span class="tab-count">18</span>
+            </button>
+        </div>
+
+        <!-- Binder Sheet Body -->
+        <section class="binder-sheet fade-up delay-2" id="binderSheet">
+
+            <div id="faqEmptyState" class="faq-empty-state">
+                no matching questions found ₍ᐢ._.ᐢ₎ — try another keyword or clear your search!
+            </div>
+
+            <!-- TAB 1: ABOUT US -->
+            <div class="faq-category-panel is-visible" data-panel="about">
+                <div class="category-showcase-bar">
+                    <div class="category-showcase-info">
+                        <span class="category-kicker">section 01 • proxy desk</span>
+                        <h2 class="category-title" data-i18n="faq_aboutus">about us</h2>
+                        <div class="category-actions-row">
+                            <button type="button" class="mini-action-btn" onclick="toggleAllInPanel('about', true)">expand all</button>
+                            <button type="button" class="mini-action-btn" onclick="toggleAllInPanel('about', false)">collapse all</button>
+                        </div>
+                    </div>
+                    <div class="category-showcase-media">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDuJn2i3AUgJ35mVC1eGpRaZE6YK9L4Gl9YW5hc7Rd0cVs2cqAPlYb1v4NgumOwZqAurLtEcpSKXiI5H9PrTh_UZx-SjkOqGoCYSuNPTUwpNSO7U6bO-aIIUkD0sriewQ9GR-boeo6VUA/s180-c/face_night.png" alt="About Us Visual">
+                    </div>
+                </div>
+
+                <div class="faq-cards-grid">
+                    <details class="faq-card-item" open>
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">1</span><span data-i18n="faq_q1">Question 1 goes here?</span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a1">Answer 1 goes here.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">2</span><span data-i18n="faq_q12">Question 12 goes here?</span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a12">Answer 12 goes here.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item full-span">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">3</span><span data-i18n="faq_q13">Question 13 goes here?</span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a13">Answer 13 goes here.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- TAB 2: GENERAL -->
+            <div class="faq-category-panel" data-panel="general">
+                <div class="category-showcase-bar">
+                    <div class="category-showcase-info">
+                        <span class="category-kicker">section 02 • how proxy ordering works</span>
+                        <h2 class="category-title" data-i18n="faq_general">general</h2>
+                        <div class="category-actions-row">
+                            <button type="button" class="mini-action-btn" onclick="toggleAllInPanel('general', true)">expand all</button>
+                            <button type="button" class="mini-action-btn" onclick="toggleAllInPanel('general', false)">collapse all</button>
+                        </div>
+                    </div>
+                    <div class="category-showcase-media">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuDc36HHajnT-QQcL4XYC5p37zTH_qXdHmL5Br_wL6WzZxe_6-mWVp5tK_FkQrYTYMNgesKTwGtGIKRjugKrmlk7A9HhIWkaAQMTNjet3EwUL4_-mWvXyQwcsK-cvCPqlPCH5HhVyWCIZRFlUD6r-c9afE8ohN6OMgCuwGYPF6XqbYZ6jYZHHESTTkeJOE/s942/animal_azarashi_businessman.png" alt="General Visual">
+                    </div>
+                </div>
+
+                <div class="faq-cards-grid">
+                    <details class="faq-card-item" open>
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">1</span><span data-i18n="faq_q2"></span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a2"></p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">2</span><span data-i18n="faq_q8"></span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a8"></p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">3</span><span data-i18n="faq_q9"></span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a9"></p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">4</span><span data-i18n="faq_q10"></span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a10"></p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- TAB 3: SHIPPING -->
+            <div class="faq-category-panel" data-panel="shipping">
+                <div class="category-showcase-bar">
+                    <div class="category-showcase-info">
+                        <span class="category-kicker">section 03 • air cargo &amp; yangon pickup</span>
+                        <h2 class="category-title" data-i18n="faq_shipping">shipping</h2>
+                        <div class="category-actions-row">
+                            <button type="button" class="mini-action-btn" onclick="toggleAllInPanel('shipping', true)">expand all</button>
+                            <button type="button" class="mini-action-btn" onclick="toggleAllInPanel('shipping', false)">collapse all</button>
+                        </div>
+                    </div>
+                    <div class="category-showcase-media">
+                    
+                    </div>
+                </div>
+
+                <div class="faq-cards-grid">
+                    <details class="faq-card-item" open>
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">1</span><span data-i18n="faq_q3"></span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a3"></p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">2</span><span data-i18n="faq_q4"></span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a4"></p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item full-span">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">3</span><span data-i18n="faq_q5"></span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a5"></p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item full-span">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">4</span><span data-i18n="faq_q6"></span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a6"></p>
+                            <div class="step-media-grid">
+                                <div class="step-media-card"><img src="/IMG_1799.JPG" alt="Info Step 1"></div>
+                                <div class="step-media-card"><img src="/IMG_1798.JPG" alt="Info Step 2"></div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item full-span" open>
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">5</span><span data-i18n="faq_q7"></span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a7"></p>
+                            <div class="pickup-split-box">
+                                <blockquote class="address-quote">
+                                    <strong>📍 pickup address:</strong>
+                                    <span data-i18n="faq_address_text"></span>
+                                </blockquote>
+
+                                <div class="map-container">
+                                    <iframe
+                                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1562.8497311984481!2d96.15226085598921!3d16.789323371141094!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30c1eb6362d983c5%3A0xc22615a7b7a09d06!2sMawgun%20Taik%20Street%2C%20Yangon%2C%20Myanmar%20(Burma)!5e0!3m2!1sen!2sjp!4v1787516770507!5m2!1sen!2sjp"
+                                        allowfullscreen=""
+                                        loading="lazy"
+                                        referrerpolicy="strict-origin-when-cross-origin">
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- TAB 4: PAYMENT -->
+            <div class="faq-category-panel" data-panel="payment">
+                <div class="category-showcase-bar">
+                    <div class="category-showcase-info">
+                        <span class="category-kicker">section 04 • rates &amp; transfers</span>
+                        <h2 class="category-title" data-i18n="faq_payment">payment</h2>
+                        <div class="category-actions-row">
+                            <button type="button" class="mini-action-btn" onclick="toggleAllInPanel('payment', true)">expand all</button>
+                            <button type="button" class="mini-action-btn" onclick="toggleAllInPanel('payment', false)">collapse all</button>
+                        </div>
+                    </div>
+                    <div class="category-showcase-media">
+                    
+                    </div>
+                </div>
+
+                <div class="faq-cards-grid">
+                    <details class="faq-card-item" open>
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">1</span><span data-i18n="faq_q17"></span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a17"></p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">2</span><span data-i18n="faq_q15">Question 15 goes here?</span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a15">Answer 15 goes here.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item full-span">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">3</span><span data-i18n="faq_q16">Question 16 goes here?</span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a16">Answer 16 goes here.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- TAB 5: CANCELLATION -->
+            <div class="faq-category-panel" data-panel="cancel">
+                <div class="category-showcase-bar">
+                    <div class="category-showcase-info">
+                        <span class="category-kicker">section 05 • changes &amp; refunds</span>
+                        <h2 class="category-title" data-i18n="faq_cancel">cancellation</h2>
+                        <div class="category-actions-row">
+                            <button type="button" class="mini-action-btn" onclick="toggleAllInPanel('cancel', true)">expand all</button>
+                            <button type="button" class="mini-action-btn" onclick="toggleAllInPanel('cancel', false)">collapse all</button>
+                        </div>
+                    </div>
+                    <div class="category-showcase-media">
+                   
+                    </div>
+                </div>
+
+                <div class="faq-cards-grid">
+                    <details class="faq-card-item" open>
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">1</span><span data-i18n="faq_q18">Question 18 goes here?</span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a18">Answer 18 goes here.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">2</span><span data-i18n="faq_q19">Question 19 goes here?</span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a19">Answer 19 goes here.</p>
+                        </div>
+                    </details>
+
+                    <details class="faq-card-item full-span">
+                        <summary class="faq-question">
+                            <span class="faq-q-left"><span class="faq-q-badge">3</span><span data-i18n="faq_q20">Question 20 goes here?</span></span>
+                            <span class="faq-arrow">▼</span>
+                        </summary>
+                        <div class="faq-answer-body">
+                            <p data-i18n="faq_a20">Answer 20 goes here.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Contact CTA Strip -->
+            <div class="contact-cta-strip">
+                <div class="contact-cta-text">
+                    <strong data-i18n="faq_cta_text">still have questions? write to us ♡</strong>
+                    <span>reach out directly and nyima will get back to you soon!</span>
+                </div>
+                <a href="/contactus" class="contact-cta-btn sfx-chime" data-i18n="faq_cta_btn">send a message ♡</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <button type="button" class="sfx-pill" id="sfxToggle" aria-label="Toggle subtle sound effects">🔊 sfx: on</button>
+
+    <footer class="site-footer fade-up delay-2">
+        <p data-i18n="global_footer_info">happy shopping (˶◜ᵕ◝˶) • allnightthinkingofyou@gmail.com • yangon, myanmar</p>
+    </footer>
+
+    <script>
+        const muteKey = 'anty_sfx_muted';
+        let audioCtx = null;
+        let isMuted = localStorage.getItem(muteKey) === '1';
+
+        const toggleBtn = document.getElementById('sfxToggle');
+        const updatePill = () => {
+            if (toggleBtn) toggleBtn.textContent = isMuted ? '🔇 sfx: off' : '🔊 sfx: on';
+        };
+        updatePill();
+
+        function tone(freq, duration, volume = 0.032, delay = 0) {
+            if (isMuted) return;
+            try {
+                if (!audioCtx) {
+                    const Ctx = window.AudioContext || window.webkitAudioContext;
+                    if (!Ctx) return;
+                    audioCtx = new Ctx();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const start = audioCtx.currentTime + delay;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, start);
+                gain.gain.setValueAtTime(0.0001, start);
+                gain.gain.exponentialRampToValueAtTime(volume, start + 0.014);
+                gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(start);
+                osc.stop(start + duration + 0.03);
+            } catch (_) {}
+        }
+
+        const playChime = () => {
+            tone(659.25, 0.28, 0.032, 0);
+            tone(987.77, 0.36, 0.028, 0.065);
+        };
+
+        const playSoft = () => {
+            tone(587.33, 0.22, 0.026, 0);
+        };
+
+        const playPop = () => {
+            tone(740, 0.14, 0.022, 0);
+        };
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                localStorage.setItem(muteKey, isMuted ? '1' : '0');
+                updatePill();
+                if (!isMuted) playChime();
+            });
+        }
+
+        const tabs = document.querySelectorAll('.binder-tab');
+        const panels = document.querySelectorAll('.faq-category-panel');
+        const binderSheet = document.getElementById('binderSheet');
+        const searchInput = document.getElementById('faqSearchInput');
+        const searchClear = document.getElementById('faqSearchClear');
+        const emptyState = document.getElementById('faqEmptyState');
+        let activeTab = 'about';
+
+        function selectTab(tabName) {
+            activeTab = tabName;
+            tabs.forEach(t => {
+                const isMatch = t.dataset.tab === tabName;
+                t.classList.toggle('active', isMatch);
+                t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+            });
+
+            if (tabName === 'all') {
+                binderSheet.classList.add('show-all');
+                panels.forEach(p => p.classList.add('is-visible'));
+            } else {
+                binderSheet.classList.remove('show-all');
+                panels.forEach(p => {
+                    p.classList.toggle('is-visible', p.dataset.panel === tabName);
+                });
+            }
+        }
+
+        function toggleAllInPanel(panelName, shouldOpen) {
+            const panel = document.querySelector(`.faq-category-panel[data-panel="${panelName}"]`);
+            if (!panel) return;
+            panel.querySelectorAll('.faq-card-item').forEach(d => {
+                d.open = shouldOpen;
+            });
+            playPop();
+        }
+
+        function filterFaqs(rawQuery) {
+            const q = rawQuery.trim().toLowerCase();
+            searchClear.classList.toggle('visible', q.length > 0);
+
+            if (!q) {
+                emptyState.classList.remove('visible');
+                document.querySelectorAll('.faq-card-item').forEach(card => {
+                    card.style.display = '';
+                });
+                selectTab(activeTab === 'all' ? 'about' : activeTab);
+                return;
+            }
+
+            // Show all matching cards across all sections when searching
+            binderSheet.classList.add('show-all');
+            let totalMatches = 0;
+
+            panels.forEach(panel => {
+                let panelMatches = 0;
+                panel.querySelectorAll('.faq-card-item').forEach(card => {
+                    const text = card.innerText.toLowerCase();
+                    const hit = text.includes(q);
+                    card.style.display = hit ? '' : 'none';
+                    if (hit) {
+                        card.open = true;
+                        panelMatches++;
+                        totalMatches++;
+                    }
+                });
+                panel.classList.toggle('is-visible', panelMatches > 0);
+            });
+
+            emptyState.classList.toggle('visible', totalMatches === 0);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    if (searchInput.value.trim()) {
+                        searchInput.value = '';
+                        searchClear.classList.remove('visible');
+                        document.querySelectorAll('.faq-card-item').forEach(c => c.style.display = '');
+                        emptyState.classList.remove('visible');
+                    }
+                    selectTab(tab.dataset.tab);
+                });
+            });
+
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => filterFaqs(e.target.value));
+            }
+
+            if (searchClear) {
+                searchClear.addEventListener('click', () => {
+                    searchInput.value = '';
+                    filterFaqs('');
+                    searchInput.focus();
+                    playPop();
+                });
+            }
+
+            document.querySelectorAll('.faq-question').forEach(summary => {
+                summary.addEventListener('click', playPop);
+            });
+
+            document.querySelectorAll('.sfx-chime').forEach(el => {
+                el.addEventListener('pointerenter', playSoft);
+                el.addEventListener('click', playChime);
+            });
+
+            document.querySelectorAll('.sfx-soft').forEach(el => {
+                el.addEventListener('pointerenter', playPop);
+                el.addEventListener('click', playSoft);
+            });
+        });
+    </script>
+</body>
+</html>
