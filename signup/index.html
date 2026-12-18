@@ -842,15 +842,13 @@
     <footer class="site-footer fade-up delay-2">
         <p data-i18n="global_footer_info">happy shopping (˶◜ᵕ◝˶) • allnightthinkingofyou@gmail.com • yangon, myanmar</p>
     </footer>
-
-    <script>
-        const SUPABASE_URL = 'https://allnightthinkingofyou.store/supabase';
+<script>
+        const SUPABASE_URL = 'https://bpuszhsbuvnqtytohlev.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJwdXN6aHNidXZucXR5dG9obGV2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc0NDk3MjUsImV4cCI6MjEwMzAyNTcyNX0.senKTdmTXVnfkO2ZU5wSbIJlDRIMqDH5Khg1a3b0XNU';
 
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         let currentAuthMode = 'login';
 
-        // Sound effects
         const muteKey = 'anty_sfx_muted';
         let audioCtx = null;
         let isMuted = localStorage.getItem(muteKey) === '1';
@@ -889,14 +887,8 @@
             tone(659.25, 0.28, 0.032, 0);
             tone(987.77, 0.36, 0.028, 0.065);
         };
-
-        const playSoft = () => {
-            tone(587.33, 0.22, 0.026, 0);
-        };
-
-        const playPop = () => {
-            tone(740, 0.14, 0.022, 0);
-        };
+        const playSoft = () => tone(587.33, 0.22, 0.026, 0);
+        const playPop = () => tone(740, 0.14, 0.022, 0);
 
         if (toggleBtn) {
             toggleBtn.addEventListener('click', () => {
@@ -1013,6 +1005,12 @@
             syncPassPreview();
         }
 
+        function getSafeRedirectPath() {
+            const params = new URLSearchParams(window.location.search);
+            const raw = params.get('redirect') || '/myorders';
+            return raw.startsWith('/') && !raw.startsWith('//') ? raw : '/myorders';
+        }
+
         async function handleLogin(event) {
             event.preventDefault();
             clearMessage();
@@ -1029,20 +1027,16 @@
             }
 
             try {
-                const { data, error } = await client.auth.signInWithPassword({
-                    email: email,
-                    password: password
-                });
-
+                const { error } = await client.auth.signInWithPassword({ email, password });
                 if (error) throw error;
 
                 showMessage(window.t ? window.t('login_success') : 'Welcome back! Redirecting... ♡', false);
-
-                const urlParams = new URLSearchParams(window.location.search);
-                const targetPath = urlParams.get('redirect') || (localStorage.getItem('cart_summary') ? '/checkout' : '/myorder');
+                const targetPath = new URLSearchParams(window.location.search).get('redirect')
+                    || (localStorage.getItem('cart_summary') ? '/checkout' : '/myorders');
+                const safeTarget = targetPath.startsWith('/') && !targetPath.startsWith('//') ? targetPath : '/myorders';
 
                 setTimeout(() => {
-                    window.location.href = targetPath;
+                    window.location.href = safeTarget;
                 }, 1000);
             } catch (error) {
                 showMessage(error.message, true);
@@ -1078,15 +1072,13 @@
             }
 
             try {
-                const urlParams = new URLSearchParams(window.location.search);
-                const targetPath = urlParams.get('redirect') || '/myorder';
-
-                const { data, error } = await client.auth.signUp({
-                    email: email,
-                    password: password,
+                const targetPath = getSafeRedirectPath();
+                const { error } = await client.auth.signUp({
+                    email,
+                    password,
                     options: {
                         data: { full_name: fullName },
-                        emailRedirectTo: window.location.origin + targetPath
+                        emailRedirectTo: `${window.location.origin}${targetPath}`
                     }
                 });
 
