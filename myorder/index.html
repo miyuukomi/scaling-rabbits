@@ -709,7 +709,7 @@
 
         const { data: { session } } = await client.auth.getSession();
         if (!session) {
-            window.location.href = '/signup?redirect=/myorders';
+            window.location.href = '/signup?redirect=/myorder';
             return;
         }
 

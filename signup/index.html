@@ -1007,8 +1007,8 @@
 
         function getSafeRedirectPath() {
             const params = new URLSearchParams(window.location.search);
-            const raw = params.get('redirect') || '/myorders';
-            return raw.startsWith('/') && !raw.startsWith('//') ? raw : '/myorders';
+            const raw = params.get('redirect') || '/myorder';
+            return raw.startsWith('/') && !raw.startsWith('//') ? raw : '/myorder';
         }
 
         async function handleLogin(event) {
@@ -1032,8 +1032,8 @@
 
                 showMessage(window.t ? window.t('login_success') : 'Welcome back! Redirecting... ♡', false);
                 const targetPath = new URLSearchParams(window.location.search).get('redirect')
-                    || (localStorage.getItem('cart_summary') ? '/checkout' : '/myorders');
-                const safeTarget = targetPath.startsWith('/') && !targetPath.startsWith('//') ? targetPath : '/myorders';
+                    || (localStorage.getItem('cart_summary') ? '/checkout' : '/myorder');
+                const safeTarget = targetPath.startsWith('/') && !targetPath.startsWith('//') ? targetPath : '/myorder';
 
                 setTimeout(() => {
                     window.location.href = safeTarget;
